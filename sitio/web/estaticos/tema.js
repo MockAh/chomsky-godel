@@ -15,7 +15,13 @@ if (!tema) {
   location.replace(INICIO);
 } else {
   document.title = `chomsky-godel · ${loc(tema, 'corto')}`;
-  document.getElementById('tema-nombre').textContent = loc(tema, 'nombre');
+  // Las Fases (grupo «claude») solo dicen «Fase N»; los demás temas, su nombre completo en escritorio
+  // y el corto en teléfono, para que la barra quepa en una línea.
+  const corto = loc(tema, 'corto');
+  const nombre = tema.grupo === 'claude' ? corto : loc(tema, 'nombre');
+  document.getElementById('tema-nombre').replaceChildren(...(corto === nombre
+    ? [el('span', { texto: nombre })]
+    : [el('span', { clase: 'solo-ancho', texto: nombre }), el('span', { clase: 'solo-angosto', texto: corto })]));
   await montar(tema);
 }
 
@@ -73,6 +79,20 @@ async function montar(tema) {
           src: `${BASE}/contenido/${encodeURIComponent(tema.id)}/${encodeURIComponent(pid)}`,
           title: `${loc(tema, 'corto')} · ${loc(info.pestana, 'etiqueta')}`,
         });
+        // Mientras carga (las lecciones 3D tardan un poco más): una animación ligera hecha con CSS,
+        // que solo aparece si la espera pasa de un instante.
+        const cargando = el('div', { clase: 'cargando', role: 'status' },
+          el('span', { clase: 'cargando-esfera', 'aria-hidden': 'true' }),
+          el('span', { clase: 'cargando-texto', texto: t('Cargando…') }));
+        iframe.addEventListener('load', () => {
+          try {  // mismo origen (P-1): un toque en la lección cierra el menú de la barra
+            iframe.contentDocument.addEventListener('pointerdown',
+              () => document.dispatchEvent(new Event('toque-contenido')));
+          } catch { /* nada */ }
+          cargando.classList.add('listo');
+          setTimeout(() => cargando.remove(), 300);
+        }, { once: true });
+        info.panel.append(cargando);
         const aviso = [info.pestana.aviso && loc(info.pestana, 'aviso'), soloEs(info.pestana) && t('Solo en español')]
           .filter(Boolean).join(' · ');
         if (aviso) iframe.addEventListener('load', () => ponerAviso(iframe, aviso));

@@ -11,14 +11,21 @@
 </head>
 <body class="tema">
 <header class="barra">
-  <a class="volver" href="/" data-i18n>‹ Temas</a>
+  <a class="volver" href="/" aria-label="Temas"><span aria-hidden="true">‹</span> <span class="solo-ancho" data-i18n>Temas</span></a>
   <span id="tema-nombre"></span>
   <div id="pestanas" class="pestanas" role="tablist" aria-label="Contenido del tema"></div>
-  <button type="button" id="btn-anotaciones" class="boton" aria-controls="cajon-notas" aria-expanded="false" hidden data-i18n>Anotaciones</button>
+  <!-- En escritorio flota abajo a la derecha; en teléfono es un botón más de la barra. -->
+  <button type="button" id="btn-anotar-elemento" class="boton boton-principal flotante" hidden></button>
+  <button type="button" id="btn-anotaciones" class="boton" aria-controls="cajon-notas" aria-expanded="false"
+          aria-label="Anotaciones" title="Anotaciones" hidden><span class="solo-angosto" aria-hidden="true">☰</span><span class="solo-ancho" data-i18n>Anotaciones</span></button>
   <div class="cuenta">
     <span id="cuenta-correo"></span>
-    <button type="button" id="cuenta-contrasena" class="boton boton-texto" data-i18n>Cambiar contraseña</button>
-    <button type="button" id="cuenta-salir" class="boton" data-i18n>Salir</button>
+    <button type="button" id="cuenta-menu" class="boton boton-texto menu-cuenta" aria-expanded="false"
+            aria-controls="cuenta-acciones" aria-label="Cuenta" title="Cuenta">⋯</button>
+    <div id="cuenta-acciones" class="cuenta-acciones">
+      <button type="button" id="cuenta-contrasena" class="boton boton-texto" data-i18n>Cambiar contraseña</button>
+      <button type="button" id="cuenta-salir" class="boton" data-i18n>Salir</button>
+    </div>
   </div>
 </header>
 <div class="cuerpo-tema">
@@ -36,7 +43,6 @@
   </aside>
 </div>
 
-<button type="button" id="btn-anotar-elemento" class="boton boton-principal flotante" hidden></button>
 <p id="aviso-sesion" class="aviso-sesion" role="alert" hidden></p>
 
 <dialog id="dlg-elemento" class="tarjeta tarjeta-ancha" aria-labelledby="dlg-elemento-titulo">

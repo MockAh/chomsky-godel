@@ -105,3 +105,16 @@ def test_una_nota_vale_en_los_dos_idiomas(cliente):
     assert cliente.put("/api/anotaciones/logica/practica/s1", json={"texto": "hola"}).status_code == 200
     cliente.get("/en/contenido/logica/practica")
     assert [n["texto"] for n in cliente.get("/api/anotaciones/logica").json()["mias"]] == ["hola"]
+
+
+def test_three_se_guarda_y_se_comprime(cliente):
+    """Las lecciones 3D no deben volver a bajar Three.js cada vez."""
+    ruta = "/estaticos/vendor/three-0.160.0/three.module.min.js"
+    r = cliente.get(ruta, headers={"Accept-Encoding": "gzip"})
+    assert r.status_code == 200 and r.headers["content-encoding"] == "gzip"
+    assert r.headers["cache-control"] == "public, max-age=31536000, immutable"
+    assert r.headers["content-security-policy"] == CSP_SITIO
+    assert r.num_bytes_downloaded < 250_000 and len(r.content) > 600_000
+    assert cliente.get("/estaticos/vendor/no-existe.js").headers["cache-control"] == "no-store"
+    r = cliente.get("/estaticos/comun.js", headers={"Accept-Encoding": "gzip"})
+    assert r.headers["cache-control"] == "no-store" and "content-encoding" not in r.headers

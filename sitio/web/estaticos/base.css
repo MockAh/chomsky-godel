@@ -90,3 +90,10 @@ dialog.tarjeta::backdrop { background: rgba(5, 5, 16, 0.55); }
   position: absolute; width: 1px; height: 1px; overflow: hidden;
   clip: rect(0 0 0 0); white-space: nowrap;
 }
+
+/* Texto largo en pantallas anchas, corto (o un ícono) en el teléfono. */
+.solo-angosto { display: none; }
+@media (max-width: 640px) {
+  .solo-ancho { display: none; }
+  .solo-angosto { display: inline; }
+}

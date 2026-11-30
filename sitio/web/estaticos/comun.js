@@ -29,6 +29,8 @@ const EN = {
   'ARRASTRAR: MIRAR · FLECHAS: MOVER': 'DRAG: LOOK · ARROWS: MOVE',
   'Volver al centro': 'Back to center',
   Entrar: 'Enter',
+  Cuenta: 'Account',
+  'Cargando…': 'Loading…',
   // cuenta y entrada
   'Iniciar sesión': 'Sign in',
   Usuario: 'Username',
@@ -101,6 +103,7 @@ export function traducirPagina() {
     if (nodo.title) nodo.title = t(nodo.title);
   }
   for (const nodo of document.querySelectorAll('[aria-label]')) nodo.setAttribute('aria-label', t(nodo.getAttribute('aria-label')));
+  for (const nodo of document.querySelectorAll('[title]:not([data-i18n])')) nodo.title = t(nodo.title);
 }
 
 const CLAVE_IDIOMA = 'idioma';
@@ -113,11 +116,13 @@ export function enlaceIdioma(clase = 'boton boton-texto idioma') {
   let resto = location.pathname.slice(BASE.length);
   if (resto === '/') resto = '';
   const ruta = `${raiz}${otro === 'en' ? '/en' : ''}${resto}` || '/';
+  // En la barra del teléfono se ve solo «EN» / «ES» (CSS: .solo-ancho / .solo-angosto).
   const a = el('a', {
-    clase, id: 'idioma', lang: otro, hreflang: otro,
-    href: `${ruta}${location.hash}`,
-    texto: otro === 'en' ? 'English' : 'Español',
-  });
+    clase, id: 'idioma', lang: otro, hreflang: otro, href: `${ruta}${location.hash}`,
+    'aria-label': otro === 'en' ? 'English' : 'Español',
+  },
+  el('span', { clase: 'solo-ancho', texto: otro === 'en' ? 'English' : 'Español' }),
+  el('span', { clase: 'solo-angosto', texto: otro.toUpperCase(), 'aria-hidden': 'true' }));
   a.addEventListener('click', () => {
     try { localStorage.setItem(CLAVE_IDIOMA, otro); } catch { /* sin almacenamiento: no pasa nada */ }
   });
@@ -246,6 +251,19 @@ export function iniciarCuenta() {
   }
   document.querySelector('.cuenta')?.prepend(enlaceIdioma());
   const abrir = dialogoContrasena();
-  document.getElementById('cuenta-contrasena').addEventListener('click', abrir);
+  // En teléfono, «Cambiar contraseña» y «Salir» van en un menú «⋯» (en escritorio se ven siempre).
+  const cuenta = document.querySelector('.cuenta');
+  const menu = document.getElementById('cuenta-menu');
+  const cerrarMenu = () => { cuenta.classList.remove('abierta'); menu.setAttribute('aria-expanded', 'false'); };
+  menu.addEventListener('click', (e) => {
+    e.stopPropagation();
+    menu.setAttribute('aria-expanded', String(cuenta.classList.toggle('abierta')));
+  });
+  document.addEventListener('click', (e) => { if (!cuenta.contains(e.target)) cerrarMenu(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') cerrarMenu(); });
+  // Un toque dentro de la lección (iframe) no llega como clic aquí: la página de tema avisa con este evento.
+  addEventListener('blur', cerrarMenu);
+  document.addEventListener('toque-contenido', cerrarMenu);
+  document.getElementById('cuenta-contrasena').addEventListener('click', () => { cerrarMenu(); abrir(); });
   document.getElementById('cuenta-salir').addEventListener('click', salir);
 }

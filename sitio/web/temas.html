@@ -14,8 +14,12 @@
   <a class="marca" href="/">chomsky-godel</a>
   <div class="cuenta">
     <span id="cuenta-correo"></span>
-    <button type="button" id="cuenta-contrasena" class="boton boton-texto" data-i18n>Cambiar contraseña</button>
-    <button type="button" id="cuenta-salir" class="boton" data-i18n>Salir</button>
+    <button type="button" id="cuenta-menu" class="boton boton-texto menu-cuenta" aria-expanded="false"
+            aria-controls="cuenta-acciones" aria-label="Cuenta" title="Cuenta">⋯</button>
+    <div id="cuenta-acciones" class="cuenta-acciones">
+      <button type="button" id="cuenta-contrasena" class="boton boton-texto" data-i18n>Cambiar contraseña</button>
+      <button type="button" id="cuenta-salir" class="boton" data-i18n>Salir</button>
+    </div>
   </div>
 </header>
 <main class="principal">

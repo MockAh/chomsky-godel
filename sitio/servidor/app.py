@@ -14,6 +14,7 @@ from typing import Callable, Literal
 from urllib.parse import urlsplit
 
 from fastapi import FastAPI, Request
+from starlette.middleware.gzip import GZipMiddleware
 from fastapi.responses import FileResponse, JSONResponse, RedirectResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
@@ -45,6 +46,11 @@ ENCABEZADOS = {
     "Referrer-Policy": "same-origin",
     "Strict-Transport-Security": "max-age=31536000",
 }
+
+# Bibliotecas de terceros (Three.js, P-7): la versión va en la ruta y nunca cambian, así que el
+# navegador puede guardarlas; sin esto cada lección 3D volvía a bajar 670 KB.
+RUTA_VENDOR = "/estaticos/vendor/"
+CACHE_VENDOR = "public, max-age=31536000, immutable"
 
 MSG_CREDENCIALES = "Usuario o contraseña incorrectos."
 MSG_DEMASIADOS = "Demasiados intentos. Espera 15 minutos."
@@ -154,6 +160,8 @@ def crear_app(almacen, dir_contenido, reloj: Callable[[], float] = time.time,
         if "content-security-policy" not in respuesta.headers:
             respuesta.headers["Content-Security-Policy"] = CSP_SITIO
         respuesta.headers.update(ENCABEZADOS)
+        if request.url.path.startswith(RUTA_VENDOR) and respuesta.status_code == 200:
+            respuesta.headers["Cache-Control"] = CACHE_VENDOR
         return respuesta
 
     # --- sesión ---
@@ -418,5 +426,8 @@ def crear_app(almacen, dir_contenido, reloj: Callable[[], float] = time.time,
                     "titulo": datos.titulo, "tipo": datos.tipo, "estado": datos.estado}
         return guardar_nota(request, tema, pestana, seccion, datos.texto, elemento)
 
+    # Comprimidas solo las bibliotecas públicas (≈670 KB → ≈170 KB); nada con datos de sesión.
+    app.mount(RUTA_VENDOR.rstrip("/"), GZipMiddleware(StaticFiles(directory=DIR_WEB / "estaticos" / "vendor"),
+                                                      minimum_size=1024), name="vendor")
     app.mount("/estaticos", StaticFiles(directory=DIR_WEB / "estaticos"), name="estaticos")
     return app

@@ -24,7 +24,9 @@ body {
   background: radial-gradient(circle at 35% 35%, #f0b8ff, var(--magenta) 55%, #441144);
   box-shadow: 0 0 12px rgba(221, 68, 255, 0.6);
 }
-.cuenta { margin-left: auto; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.cuenta { margin-left: auto; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; position: relative; }
+.cuenta-acciones { display: flex; align-items: center; gap: 6px; }
+.menu-cuenta { display: none; }
 #cuenta-correo { color: var(--texto-suave); font-size: 12px; margin-right: 6px; overflow-wrap: anywhere; }
 
 /* «Elige un tema» */
@@ -85,18 +87,56 @@ body.tema { display: flex; flex-direction: column; height: 100vh; height: 100dvh
 .panel iframe { width: 100%; height: 100%; border: 0; background: #fff; display: block; }
 .vacio { padding: 48px 20px; color: var(--texto-suave); text-align: center; }
 
+/* Mientras carga una pestaña: aparece tras un instante (las Fases cargan antes y no se ve). */
+.cargando {
+  position: absolute; inset: 0; z-index: 1;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+  background: var(--fondo); opacity: 0; pointer-events: none;
+  animation: aparecer .3s ease .25s forwards;
+}
+.cargando.listo { animation: none; opacity: 0; transition: opacity .25s; }
+.cargando-esfera {
+  width: 34px; height: 34px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #f0b8ff, var(--magenta) 55%, #441144);
+  box-shadow: 0 0 24px rgba(221, 68, 255, 0.6);
+  animation: latir 1.4s ease-in-out infinite;
+}
+.cargando-texto { font-size: 11px; letter-spacing: 4px; text-transform: uppercase; color: var(--cian); }
+@keyframes aparecer { to { opacity: 1; } }
+@keyframes latir {
+  0%, 100% { transform: scale(.85); box-shadow: 0 0 14px rgba(221, 68, 255, 0.4); }
+  50% { transform: scale(1.1); box-shadow: 0 0 34px rgba(221, 68, 255, 0.8), 0 0 60px rgba(120, 200, 255, 0.25); }
+}
+@media (prefers-reduced-motion: reduce) { .cargando-esfera { animation: none; } }
+
+/* Teléfono: una sola línea. Pestañas con desplazamiento lateral si no caben; «Cambiar contraseña» y
+   «Salir» en el menú «⋯»; idioma, anotar y anotaciones como botones cortos. */
 @media (max-width: 640px) {
-  .barra { padding: 10px 16px; gap: 10px; }
+  .barra { padding: 8px 12px; gap: 8px; flex-wrap: nowrap; }
   .principal { padding: 32px 16px 48px; }
-  body.tema .barra { flex-wrap: wrap; gap: 6px 8px; padding: 8px 12px; }
-  body.tema .volver { order: 1; }
-  body.tema .cuenta { order: 2; }
-  body.tema .cuenta .boton { padding: 5px 8px; font-size: 10px; letter-spacing: 1px; }
-  #tema-nombre { order: 3; width: 100%; font-size: 13px; }
-  .pestanas { order: 4; flex: 1; }
-  .pestana { flex: 1; padding: 6px 8px; }
-  #btn-anotaciones { order: 5; padding: 6px 10px; font-size: 11px; letter-spacing: 1px; }
+  body.tema .barra { gap: 6px; padding: 5px 8px; }
+  body.tema .volver { font-size: 18px; letter-spacing: 0; padding: 0 4px; line-height: 1; }
+  #tema-nombre { font-size: 12px; white-space: nowrap; }
+  .pestanas {
+    flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none;
+    mask-image: linear-gradient(to right, #000 85%, transparent);
+  }
+  .pestanas::-webkit-scrollbar { display: none; }
+  .pestana { flex: none; padding: 5px 8px; font-size: 10px; letter-spacing: 1px; white-space: nowrap; }
+  #btn-anotaciones, body.tema .flotante { flex: none; padding: 4px 8px; font-size: 14px; letter-spacing: 0; line-height: 1.2; }
+  body.tema .flotante { position: static; box-shadow: none; }
+  .cuenta { flex: none; flex-wrap: nowrap; gap: 4px; }
+  body.tema .cuenta { margin-left: 0; }
+  .cuenta .idioma, .menu-cuenta { padding: 4px 6px; font-size: 11px; letter-spacing: 1px; }
+  .menu-cuenta { display: inline-flex; font-size: 16px; line-height: 1; }
   #cuenta-correo { display: none; }
+  .cuenta-acciones {
+    display: none; position: absolute; right: 0; top: calc(100% + 10px); z-index: 50;
+    flex-direction: column; align-items: stretch; gap: 8px; min-width: 210px; padding: 10px;
+    background: #05081a; border: 1px solid var(--linea-fuerte); border-radius: var(--radio);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+  }
+  .cuenta.abierta .cuenta-acciones { display: flex; }
 }
 
 /* ── Anotaciones ── */

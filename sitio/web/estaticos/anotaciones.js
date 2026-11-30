@@ -262,7 +262,13 @@ export async function iniciarAnotaciones({ tema, sesion, iframeDe }) {
   function actualizarFlotante() {
     const info = elementoAnunciado.get(pestanaActiva);
     flotante.hidden = !info;
-    if (info) flotante.textContent = `${dos('Anotar', 'Note on')} ${TIPOS[info.tipo]}`;
+    if (!info) return;
+    const texto = `${dos('Anotar', 'Note on')} ${TIPOS[info.tipo]}`;
+    // En la barra del teléfono se ve solo el ícono; el nombre completo queda en aria-label y title.
+    flotante.replaceChildren(el('span', { clase: 'solo-angosto', 'aria-hidden': 'true', texto: '✎+' }),
+      el('span', { clase: 'solo-ancho', texto }));
+    flotante.setAttribute('aria-label', texto);
+    flotante.title = texto;
   }
 
   // Contrato postMessage: solo del mismo origen y del iframe de una pestaña anotable
