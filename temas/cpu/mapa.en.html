@@ -119,7 +119,7 @@
   /* ---------- the plate ---------- */
   .scroller{overflow-x:auto; overflow-y:hidden; padding-bottom:6px}
   .plate{
-    min-width:880px;
+    max-width:580px; margin:0 auto;
     background:linear-gradient(180deg,#0C2436 0%,#0A1E31 100%);
     border:1px solid var(--rule);
     border-radius:3px;
@@ -132,12 +132,12 @@
     position:absolute; inset:0; pointer-events:none; border-radius:3px; overflow:hidden;
   }
   .sweep::after{
-    content:""; position:absolute; top:0; bottom:0; width:38%;
-    background:linear-gradient(90deg,transparent,rgba(123,230,220,.14),transparent);
-    transform:translateX(-120%);
+    content:""; position:absolute; left:0; right:0; top:0; height:38%;
+    background:linear-gradient(180deg,transparent,rgba(123,230,220,.14),transparent);
+    transform:translateY(-120%);
     animation:sweep 1.5s cubic-bezier(.4,0,.2,1) .25s 1 forwards;
   }
-  @keyframes sweep{to{transform:translateX(360%)}}
+  @keyframes sweep{to{transform:translateY(360%)}}
 
   /* svg block styling */
   .blk{cursor:pointer}
@@ -346,145 +346,145 @@
 <div class="scroller">
   <div class="plate">
     <div class="sweep" aria-hidden="true"></div>
-    <svg class="diagram" id="diagram" viewBox="0 0 1000 560" role="img"
+    <svg class="diagram" id="diagram" viewBox="0 0 580 1010" role="img"
          aria-label="Datapath diagram of a processor, with combinational blocks and stateful blocks">
 
-      <!-- ============ wires ============ -->
+      <!-- ============ wires (de arriba abajo: la instrucción entra por el PC) ============ -->
       <g id="wires">
         <!-- PC -> instruction memory -->
-        <path class="wire" d="M104 270 H150"/>
+        <path class="wire" d="M270 100 V140"/>
         <!-- PC -> adder -->
-        <path class="wire" d="M78 240 V150 H92"/>
-        <!-- adder -> back to PC (feedback, drawn around the left) -->
-        <path class="wire" d="M162 150 H186 V96 H24 V270 H50"/>
+        <path class="wire" d="M243 78 H180"/>
+        <!-- adder -> back to PC (feedback, drawn over the top) -->
+        <path class="wire" d="M145 46 V20 H270 V40"/>
         <!-- imem -> decoder -->
-        <path class="wire" d="M270 260 H300"/>
+        <path class="wire" d="M270 236 V276"/>
         <!-- decoder -> control unit -->
-        <path class="wire ctrl-wire" d="M350 210 V150 H392"/>
+        <path class="wire ctrl-wire" d="M220 326 H184"/>
         <!-- decoder -> register file -->
-        <path class="wire" d="M400 260 H436"/>
+        <path class="wire" d="M270 372 V412"/>
         <!-- control unit fan-out -->
-        <path class="wire ctrl-wire" d="M540 150 H600 V236"/>
-        <path class="wire ctrl-wire" d="M540 162 H676 V216"/>
-        <path class="wire ctrl-wire" d="M540 174 H944 V236"/>
+        <path class="wire ctrl-wire" d="M80 358 V586 H183"/>
+        <path class="wire ctrl-wire" d="M100 358 V700 H213"/>
+        <path class="wire ctrl-wire" d="M60 358 V950 H229"/>
         <!-- regfile -> mux A -->
-        <path class="wire" d="M556 244 H592"/>
+        <path class="wire" d="M224 532 V572"/>
         <!-- regfile -> alu direct (second operand path) -->
-        <path class="wire" d="M556 290 H610 V286 H648"/>
+        <path class="wire" d="M316 532 V648"/>
         <!-- mux A -> alu -->
-        <path class="wire" d="M622 262 H648"/>
+        <path class="wire" d="M224 600 V648"/>
         <!-- alu -> data memory -->
-        <path class="wire" d="M760 268 H802"/>
+        <path class="wire" d="M270 748 V800"/>
         <!-- alu -> mux writeback (bypass) -->
-        <path class="wire" d="M776 268 V352 H944 V286"/>
+        <path class="wire" d="M270 774 H360 V920 H296 V936"/>
         <!-- dmem -> mux writeback -->
-        <path class="wire" d="M906 262 H942"/>
+        <path class="wire" d="M250 896 V936"/>
         <!-- mux writeback -> back to register file -->
-        <path class="wire" d="M958 300 V418 H496 V326"/>
-        <text class="tick" x="700" y="410">write-back to the register file</text>
+        <path class="wire" d="M270 964 V990 H500 V472 H330"/>
+        <text class="tick" x="512" y="560" transform="rotate(90 512 560)">write-back to the register file</text>
 
         <!-- clock rail -->
-        <path class="wire" d="M24 486 H976" style="opacity:.3"/>
+        <path class="wire" d="M480 88 V110 H548 V996" style="opacity:.3"/>
       </g>
 
       <!-- ============ blocks ============ -->
 
       <!-- PC -->
       <g class="blk state" data-id="pc" tabindex="0" role="button" aria-label="Program counter">
-        <rect class="body" x="50" y="240" width="54" height="60" rx="2"/>
-        <text class="lbl" x="77" y="266" text-anchor="middle">PC</text>
-        <text class="sub" x="77" y="282" text-anchor="middle">STATE</text>
+        <rect class="body" x="243" y="40" width="54" height="60" rx="2"/>
+        <text class="lbl" x="270" y="66" text-anchor="middle">PC</text>
+        <text class="sub" x="270" y="82" text-anchor="middle">STATE</text>
       </g>
 
       <!-- adder +4 -->
       <g class="blk comb" data-id="add4" tabindex="0" role="button" aria-label="Plus-four adder">
-        <rect class="body" x="92" y="126" width="70" height="48" rx="2"/>
-        <text class="lbl" x="127" y="150" text-anchor="middle">+4</text>
-        <text class="sub" x="127" y="165" text-anchor="middle">ADDER</text>
+        <rect class="body" x="110" y="46" width="70" height="48" rx="2"/>
+        <text class="lbl" x="145" y="70" text-anchor="middle">+4</text>
+        <text class="sub" x="145" y="85" text-anchor="middle">ADDER</text>
       </g>
 
       <!-- instruction memory -->
       <g class="blk state" data-id="imem" tabindex="0" role="button" aria-label="Instruction memory">
-        <rect class="body" x="150" y="216" width="120" height="96" rx="2"/>
-        <text class="lbl" x="210" y="256" text-anchor="middle">Instruction</text>
-        <text class="lbl" x="210" y="273" text-anchor="middle">memory</text>
-        <text class="sub" x="210" y="292" text-anchor="middle">STATE</text>
+        <rect class="body" x="210" y="140" width="120" height="96" rx="2"/>
+        <text class="lbl" x="270" y="180" text-anchor="middle">Instruction</text>
+        <text class="lbl" x="270" y="197" text-anchor="middle">memory</text>
+        <text class="sub" x="270" y="216" text-anchor="middle">STATE</text>
       </g>
 
       <!-- decoder -->
       <g class="blk comb starred" data-id="dec" tabindex="0" role="button" aria-label="Instruction decoder">
-        <rect class="halo" x="294" y="210" width="112" height="108" rx="4"/>
-        <rect class="body" x="300" y="216" width="100" height="96" rx="2"/>
-        <text class="lbl" x="350" y="266" text-anchor="middle">Decoder</text>
-        <text class="sub" x="350" y="294" text-anchor="middle">COMBINATIONAL</text>
+        <rect class="halo" x="214" y="270" width="112" height="108" rx="4"/>
+        <rect class="body" x="220" y="276" width="100" height="96" rx="2"/>
+        <text class="lbl" x="270" y="326" text-anchor="middle">Decoder</text>
+        <text class="sub" x="270" y="354" text-anchor="middle">COMBINATIONAL</text>
       </g>
 
       <!-- control unit -->
       <g class="blk comb starred" data-id="ctrl" tabindex="0" role="button" aria-label="Control logic">
-        <rect class="halo" x="386" y="112" width="160" height="76" rx="4"/>
-        <rect class="body" x="392" y="118" width="148" height="64" rx="2"/>
-        <text class="lbl" x="466" y="146" text-anchor="middle">Control logic</text>
-        <text class="sub" x="466" y="164" text-anchor="middle">COMBINATIONAL</text>
+        <rect class="halo" x="30" y="288" width="160" height="76" rx="4"/>
+        <rect class="body" x="36" y="294" width="148" height="64" rx="2"/>
+        <text class="lbl" x="110" y="322" text-anchor="middle">Control logic</text>
+        <text class="sub" x="110" y="340" text-anchor="middle">COMBINATIONAL</text>
       </g>
 
       <!-- register file -->
       <g class="blk state" data-id="regs" tabindex="0" role="button" aria-label="Register file">
-        <rect class="body" x="436" y="206" width="120" height="120" rx="2"/>
-        <text class="lbl" x="496" y="256" text-anchor="middle">Register</text>
-        <text class="lbl" x="496" y="273" text-anchor="middle">file</text>
-        <text class="sub" x="496" y="292" text-anchor="middle">STATE</text>
+        <rect class="body" x="210" y="412" width="120" height="120" rx="2"/>
+        <text class="lbl" x="270" y="462" text-anchor="middle">Register</text>
+        <text class="lbl" x="270" y="479" text-anchor="middle">file</text>
+        <text class="sub" x="270" y="498" text-anchor="middle">STATE</text>
       </g>
 
       <!-- mux A -->
       <g class="blk comb starred" data-id="muxA" tabindex="0" role="button" aria-label="Operand multiplexer">
-        <path class="halo" d="M586 208 L626 226 L626 300 L586 318 Z"/>
-        <path class="body" d="M592 214 L620 230 L620 296 L592 312 Z"/>
-        <text class="lbl" x="606" y="268" text-anchor="middle" style="font-size:11px">MUX</text>
+        <path class="halo" d="M169 566 H279 L261 606 H187 Z"/>
+        <path class="body" d="M175 572 H273 L257 600 H191 Z"/>
+        <text class="lbl" x="224" y="590" text-anchor="middle" style="font-size:11px">MUX</text>
       </g>
 
-      <!-- ALU -->
+      <!-- ALU (entradas arriba, con la muesca; salida abajo) -->
       <g class="blk comb starred" data-id="alu" tabindex="0" role="button" aria-label="Arithmetic logic unit">
-        <path class="halo" d="M642 200 L754 234 L754 266 L754 302 L642 336 L642 284 L662 268 L642 252 Z"/>
-        <path class="body" d="M648 206 L748 238 L748 268 L748 298 L648 330 L648 282 L666 268 L648 254 Z"/>
-        <text class="lbl" x="704" y="264" text-anchor="middle">ALU</text>
-        <text class="sub" x="704" y="280" text-anchor="middle">COMBINATIONAL</text>
+        <path class="halo" d="M186 642 L227 754 L313 754 L354 642 L282 642 L270 659 L258 642 Z"/>
+        <path class="body" d="M194 648 L232 748 L308 748 L346 648 L287 648 L270 666 L253 648 Z"/>
+        <text class="lbl" x="270" y="694" text-anchor="middle">ALU</text>
+        <text class="sub" x="270" y="710" text-anchor="middle">COMBINATIONAL</text>
       </g>
 
       <!-- data memory -->
       <g class="blk state" data-id="dmem" tabindex="0" role="button" aria-label="Data memory">
-        <rect class="body" x="802" y="216" width="104" height="96" rx="2"/>
-        <text class="lbl" x="854" y="256" text-anchor="middle">Data</text>
-        <text class="lbl" x="854" y="273" text-anchor="middle">memory</text>
-        <text class="sub" x="854" y="292" text-anchor="middle">STATE</text>
+        <rect class="body" x="218" y="800" width="104" height="96" rx="2"/>
+        <text class="lbl" x="270" y="840" text-anchor="middle">Data</text>
+        <text class="lbl" x="270" y="857" text-anchor="middle">memory</text>
+        <text class="sub" x="270" y="876" text-anchor="middle">STATE</text>
       </g>
 
       <!-- mux writeback -->
       <g class="blk comb starred" data-id="muxWB" tabindex="0" role="button" aria-label="Write-back multiplexer">
-        <path class="halo" d="M936 230 L976 248 L976 302 L936 320 Z"/>
-        <path class="body" d="M942 236 L970 252 L970 298 L942 314 Z"/>
-        <text class="lbl" x="956" y="280" text-anchor="middle" style="font-size:11px">MUX</text>
+        <path class="halo" d="M215 930 H325 L307 970 H233 Z"/>
+        <path class="body" d="M221 936 H319 L303 964 H237 Z"/>
+        <text class="lbl" x="270" y="954" text-anchor="middle" style="font-size:11px">MUX</text>
       </g>
 
       <!-- clock -->
       <g class="blk state" data-id="clk" tabindex="0" role="button" aria-label="Clock">
-        <rect class="body" x="24" y="462" width="120" height="48" rx="2"/>
-        <text class="lbl" x="84" y="486" text-anchor="middle">Clock</text>
-        <text class="sub" x="84" y="501" text-anchor="middle">TIMING</text>
+        <rect class="body" x="420" y="40" width="120" height="48" rx="2"/>
+        <text class="lbl" x="480" y="64" text-anchor="middle">Clock</text>
+        <text class="sub" x="480" y="79" text-anchor="middle">TIMING</text>
       </g>
 
       <!-- clock waveform along the rail -->
-      <path d="M160 498 h22 v-24 h22 v24 h22 v-24 h22 v24 h22 v-24 h22 v24 h22 v-24 h22 v24 h22"
+      <path d="M560 130 v22 h-24 v22 h24 v22 h-24 v22 h24 v22 h-24 v22 h24 v22 h-24 v22 h24 v22"
             fill="none" stroke="var(--state)" stroke-width="1.3" opacity=".55"/>
-      <text class="tick" x="418" y="502">on each edge, the registers capture what the cloud has just computed</text>
+      <text class="tick" x="568" y="350" transform="rotate(90 568 350)">on each edge, the registers capture what the cloud has just computed</text>
 
       <!-- travelling pulse -->
       <circle id="pulse" r="5" fill="var(--comb)">
         <animateMotion id="pulseMotion" dur="2.6s" begin="indefinite"
-          path="M77 270 H210 H350 H496 H606 H704 H854 H956 V352 H496 V300"/>
+          path="M270 70 V188 V324 V472 V552 H224 V586 V660 H270 V698 V848 V950 V990 H500 V472 H330"/>
       </circle>
       <circle id="pulseGlow" r="11" fill="var(--comb)" opacity="0">
         <animateMotion dur="2.6s" begin="indefinite"
-          path="M77 270 H210 H350 H496 H606 H704 H854 H956 V352 H496 V300"/>
+          path="M270 70 V188 V324 V472 V552 H224 V586 V660 H270 V698 V848 V950 V990 H500 V472 H330"/>
       </circle>
     </svg>
   </div>
@@ -496,7 +496,7 @@
     <span class="chip comb" id="d-chip" style="display:none"></span>
   </div>
   <p id="d-body">
-    What we call a "processor" is this circuit, traversed from left to right once
+    What we call a "processor" is this circuit, traversed from top to bottom once
     per cycle. The amber blocks hold values from one cycle to the next; the cyan blocks
     transform them. Four of them —the ALU, the multiplexers, the decoder and the
     control logic— have a dotted outline: they are the computing heart of the machine.
@@ -601,7 +601,7 @@ const DATA = {
     name:"Register file",
     kind:"state",
     body:"A handful of very fast slots where the processor keeps the values it is working with right now. They are read at the start of the cycle and written at the end. Among them are rsi (a shelf number) and rflags (the ALU's notebook): see them from the inside in \"In the workshop\", below.",
-    why:"<b>Why it is state:</b> it is exactly the point where one cycle passes information to the next. The long arrow coming back from the right ends here: that is the machine remembering."
+    why:"<b>Why it is state:</b> it is exactly the point where one cycle passes information to the next. The long arrow coming back from below ends here: that is the machine remembering."
   },
   muxA: {
     name:"Operand multiplexer",
