@@ -2,9 +2,11 @@
 
     python sitio/armar_contenido.py [--salida DIR] [--permitir-sucio]
 
-Copia cada archivo declarado como {tema}-{pestana}.html (y su versión en inglés, si
-la hay, como {tema}-{pestana}.en.html; P-35), calcula su sha256 y escribe
-manifiesto.json (sin las rutas internas `archivo`). Solo lee las fuentes.
+Copia cada archivo declarado como {tema}-{pestana}.html y su versión en inglés como
+{tema}-{pestana}.en.html, calcula su sha256 y escribe manifiesto.json (sin las rutas
+internas `archivo`). Solo lee las fuentes.
+El contenido es bilingüe por regla (P-36): se niega si un tema, pestaña o sección no
+tiene su bloque «en», o si una lección y su .en.html anuncian elementos distintos.
 Sin --permitir-sucio se niega si algún archivo tiene cambios sin commit.
 Siempre se niega si algún HTML no cumple temas/instrucciones-html.md (revisar_html).
 """
@@ -23,6 +25,8 @@ from revisar_html import revisar
 
 RAIZ = Path(__file__).resolve().parent.parent
 ID_VALIDO = re.compile(r"^[a-z0-9-]+$")
+# Clave estable de un elemento anotable (P-24, P-36): igual en el .html y en el .en.html.
+DATA_TITULO = re.compile(r'data-titulo="([^"]*)"')
 
 
 class ErrorArmado(Exception):
@@ -54,27 +58,35 @@ def leer_temas(raiz: Path) -> list[dict]:
         for s in t.get("secciones", []):
             if not ID_VALIDO.match(s["id"]):
                 raise ErrorArmado(f"id de sección inválido en {t['id']!r}: {s['id']!r}")
+            if not _texto((s.get("en") or {}).get("nombre")):
+                raise ErrorArmado(f"falta «en.nombre» en la sección {t['id']}/{s['id']} (P-36)")
         en = t.get("en")
-        if en is not None and not (isinstance(en, dict) and isinstance(en.get("corto"), str)
-                                   and isinstance(en.get("nombre"), str)):
-            raise ErrorArmado(f"el bloque «en» del tema {t['id']!r} necesita corto y nombre")
+        if not (isinstance(en, dict) and _texto(en.get("corto")) and _texto(en.get("nombre"))):
+            raise ErrorArmado(f"el tema {t['id']!r} necesita «en» con corto y nombre (P-36)")
         for p in t["pestanas"]:
             pen = p.get("en")
-            if pen is not None and not (isinstance(pen, dict) and isinstance(pen.get("etiqueta"), str)):
-                raise ErrorArmado(f"el bloque «en» de {t['id']}/{p['id']} necesita etiqueta")
-            for archivo in (p["archivo"], (pen or {}).get("archivo")):
-                if archivo is None:
-                    continue
+            if not (isinstance(pen, dict) and _texto(pen.get("etiqueta")) and _texto(pen.get("archivo"))):
+                raise ErrorArmado(f"la pestaña {t['id']}/{p['id']} necesita «en» con etiqueta y "
+                                  "archivo (su .en.html; P-36)")
+            for archivo in (p["archivo"], pen["archivo"]):
                 ruta = (raiz / archivo).resolve()
                 if not ruta.is_relative_to(raiz) or not ruta.is_file():
                     raise ErrorArmado(f"no existe el archivo {archivo!r}")
+            es_ = DATA_TITULO.findall((raiz / p["archivo"]).read_text("utf-8"))
+            en_ = DATA_TITULO.findall((raiz / pen["archivo"]).read_text("utf-8"))
+            if es_ != en_:
+                raise ErrorArmado(f"{t['id']}/{p['id']}: los data-titulo del .html y del .en.html "
+                                  "no coinciden; son la clave de las anotaciones y deben ser iguales (P-36)")
     return temas
 
 
+def _texto(v) -> bool:
+    return isinstance(v, str) and bool(v.strip())
+
+
 def archivos_de(temas: list[dict]) -> list[str]:
-    """Todos los HTML declarados: el de cada pestaña y, si existe, su versión en inglés."""
-    return [a for t in temas for p in t["pestanas"]
-            for a in (p["archivo"], (p.get("en") or {}).get("archivo")) if a]
+    """Todos los HTML declarados: el de cada pestaña y su versión en inglés."""
+    return [a for t in temas for p in t["pestanas"] for a in (p["archivo"], p["en"]["archivo"])]
 
 
 def armar(raiz: Path, salida: Path, permitir_sucio: bool = False) -> dict:
@@ -105,19 +117,17 @@ def armar(raiz: Path, salida: Path, permitir_sucio: bool = False) -> dict:
                 "version": p["version"], "sha256": hashlib.sha256(datos).hexdigest(),
                 "aviso": p.get("aviso", ""),
             }
-            if p.get("en"):
-                pen = p["en"]
-                pestana["en"] = {"etiqueta": pen["etiqueta"], "aviso": pen.get("aviso", "")}
-                if pen.get("archivo"):
-                    datos_en = (raiz / pen["archivo"]).read_bytes()
-                    (salida / f"{t['id']}-{p['id']}.en.html").write_bytes(datos_en)
-                    pestana["en"]["sha256"] = hashlib.sha256(datos_en).hexdigest()
+            pen = p["en"]
+            datos_en = (raiz / pen["archivo"]).read_bytes()
+            (salida / f"{t['id']}-{p['id']}.en.html").write_bytes(datos_en)
+            pestana["en"] = {"etiqueta": pen["etiqueta"], "aviso": pen.get("aviso", ""),
+                             "sha256": hashlib.sha256(datos_en).hexdigest()}
             pestanas.append(pestana)
         tema = {"id": t["id"], "corto": t["corto"], "nombre": t["nombre"],
                 "grupo": t.get("grupo", ""),
-                "secciones": t.get("secciones", []), "pestanas": pestanas}
-        if t.get("en"):
-            tema["en"] = {"corto": t["en"]["corto"], "nombre": t["en"]["nombre"]}
+                "secciones": [{"id": x["id"], "nombre": x["nombre"], "en": {"nombre": x["en"]["nombre"]}}
+                              for x in t.get("secciones", [])],
+                "pestanas": pestanas, "en": {"corto": t["en"]["corto"], "nombre": t["en"]["nombre"]}}
         manifiesto["temas"].append(tema)
     (salida / "manifiesto.json").write_text(json.dumps(manifiesto, ensure_ascii=False, indent=1), "utf-8")
     return manifiesto
@@ -133,7 +143,7 @@ def main() -> int:
     except ErrorArmado as e:
         print(f"armar_contenido: {e}", file=sys.stderr)
         return 1
-    n = sum(1 + bool(p.get("en", {}).get("sha256")) for t in m["temas"] for p in t["pestanas"])
+    n = sum(2 for t in m["temas"] for p in t["pestanas"])
     print(f"Contenido armado en {args.salida}: {len(m['temas'])} temas, {n} archivos, commit {m['commit']}")
     return 0
 

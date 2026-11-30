@@ -2,7 +2,7 @@
 // Clic en la esfera → diálogo de credenciales → POST /api/login.
 // En el museo (/m/<clave>, P-34) el clic se salta el diálogo y vuela directo a los temas.
 import * as THREE from '/estaticos/vendor/three-0.160.0/three.module.min.js';
-import { MUSEO, BASE, t, traducirPagina, enlaceIdioma, idiomaRecordado } from '/estaticos/comun.js';
+import { MUSEO, INICIO, t, dos, traducirPagina, enlaceIdioma, idiomaRecordado, mensajeServidor } from '/estaticos/comun.js';
 
 const dialogo = document.getElementById('credenciales');
 const form = document.getElementById('form-login');
@@ -13,7 +13,7 @@ const botonEntrar = document.getElementById('entrar');
 const reducirMovimiento = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const museo = MUSEO;
-const destino = museo ? `${BASE}/temas` : '/';
+const destino = INICIO;
 let alEntrar = () => { location.replace(destino); };  // la escena 3D lo reemplaza por un vuelo
 
 function abrirDialogo() {
@@ -25,12 +25,15 @@ function abrirDialogo() {
 }
 
 document.getElementById('abrir').addEventListener('click', abrirDialogo);
+idiomaRecordado();
+traducirPagina();
+document.body.append(enlaceIdioma('boton boton-texto idioma-esfera'));
 if (museo) {  // el diálogo nunca se abre
-  idiomaRecordado();
-  traducirPagina();
   document.title = `chomsky-godel · ${t('Entrar')}`;
   document.getElementById('abrir').textContent = t('Entrar');
-  document.body.append(enlaceIdioma('boton boton-texto idioma-esfera'));
+} else {
+  document.title = `chomsky-godel · ${t('Iniciar sesión')}`;
+  correo.placeholder = dos('correo@ejemplo.org', 'email@example.org');
 }
 document.getElementById('cancelar').addEventListener('click', () => dialogo.close());
 
@@ -38,7 +41,7 @@ form.addEventListener('submit', async (e) => {
   e.preventDefault();
   mensaje.textContent = '';
   if (!correo.value.trim() || !contrasena.value) {
-    mensaje.textContent = 'Escribe tu correo y tu contraseña.';
+    mensaje.textContent = t('Escribe tu correo y tu contraseña.');
     return;
   }
   botonEntrar.disabled = true;
@@ -54,15 +57,15 @@ form.addEventListener('submit', async (e) => {
       return;
     }
     const datos = await r.json().catch(() => ({}));
-    mensaje.textContent = r.status === 422 ? 'Usuario o contraseña incorrectos.'
-      : (typeof datos.detalle === 'string' ? datos.detalle : 'No se pudo iniciar sesión.');
+    mensaje.textContent = r.status === 422 ? t('Usuario o contraseña incorrectos.')
+      : mensajeServidor({ detalle: datos.detalle }, 'No se pudo iniciar sesión.');
     contrasena.value = '';
     contrasena.focus();
     dialogo.classList.remove('sacudir');
     void dialogo.offsetWidth;  // reinicia la animación
     dialogo.classList.add('sacudir');
   } catch {
-    mensaje.textContent = 'Sin conexión con el servidor. Intenta de nuevo.';
+    mensaje.textContent = t('Sin conexión con el servidor. Intenta de nuevo.');
   } finally {
     botonEntrar.disabled = false;
   }

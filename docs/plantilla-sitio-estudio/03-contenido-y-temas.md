@@ -38,6 +38,9 @@ Reglas:
   la sección «Lecciones de Claude» (una por fase, P-24); sin él, en la lista de siempre.
 - `secciones` son las casillas fijas de anotaciones del tema. Si un tema no las
   tiene, se usa una sola sección implícita `general`.
+- **Bilingüe (P-36):** cada tema lleva `"en": {"corto", "nombre"}`, cada sección `"en": {"nombre"}` y cada
+  pestaña `"en": {"etiqueta", "archivo"}` (su `*.en.html`). `armar_contenido.py` se niega si falta alguno.
+  El sitio con login y el museo sirven el inglés bajo `/en/`. Detalle en `temas/instrucciones-html.md` §5.
 - Para agregar un tema: crear `temas/{id}/…html`, añadirlo aquí, hacer commit y desplegar. No se toca el código.
 
 Fuentes del contenido sugeridas en el repositorio nuevo:

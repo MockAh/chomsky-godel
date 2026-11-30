@@ -18,10 +18,13 @@ def repo(tmp_path):
     (tmp_path / "sitio").mkdir()
     (tmp_path / "temas" / "a").mkdir(parents=True)
     (tmp_path / "temas" / "a" / "p.html").write_text("<p>hola</p>", "utf-8")
+    (tmp_path / "temas" / "a" / "p.en.html").write_text("<p>hello</p>", "utf-8")
     (tmp_path / "sitio" / "temas.json").write_text(json.dumps({"temas": [
-        {"id": "a", "corto": "A", "nombre": "Tema A", "secciones": [],
+        {"id": "a", "corto": "A", "nombre": "Tema A", "en": {"corto": "A", "nombre": "Topic A"},
+         "secciones": [{"id": "s1", "nombre": "Uno", "en": {"nombre": "One"}}],
          "pestanas": [{"id": "p", "etiqueta": "Práctica", "anotable": True,
-                       "archivo": "temas/a/p.html", "version": "v0.1"}]}]}), "utf-8")
+                       "archivo": "temas/a/p.html", "version": "v0.1",
+                       "en": {"etiqueta": "Practice", "archivo": "temas/a/p.en.html"}}]}]}), "utf-8")
     git(tmp_path, "init", "-q")
     git(tmp_path, "add", "-A")
     git(tmp_path, "commit", "-q", "-m", "inicio")
@@ -106,7 +109,7 @@ def test_imagen_es_lista_cerrada(repo_sitio):
     m = armar_imagen(repo_sitio, salida)
     assert not m["commit"].endswith("-sucio")
     archivos = sorted(str(p.relative_to(salida)) for p in salida.rglob("*") if p.is_file())
-    assert archivos == ["Dockerfile", "cloudbuild.yaml", "contenido/a-p.html",
+    assert archivos == ["Dockerfile", "cloudbuild.yaml", "contenido/a-p.en.html", "contenido/a-p.html",
                         "contenido/manifiesto.json", "requirements.txt", "servidor/app.py",
                         "web/estaticos/base.css", "web/login.html"]
 
@@ -133,38 +136,62 @@ def test_imagen_no_borra_salidas_peligrosas(repo_sitio):
     assert (repo_sitio / "sitio" / "servidor" / "app.py").exists()
 
 
-def _con_ingles(repo, archivo_en="temas/a/p.en.html"):
-    datos = json.loads((repo / "sitio" / "temas.json").read_text("utf-8"))
-    datos["temas"][0]["en"] = {"corto": "A", "nombre": "Topic A"}
-    datos["temas"][0]["pestanas"][0]["en"] = {"etiqueta": "Practice", "archivo": archivo_en}
+def _temas(repo):
+    return json.loads((repo / "sitio" / "temas.json").read_text("utf-8"))
+
+
+def _guardar(repo, datos):
     (repo / "sitio" / "temas.json").write_text(json.dumps(datos), "utf-8")
 
 
 def test_arma_la_version_en_ingles(repo):
-    (repo / "temas" / "a" / "p.en.html").write_text("<p>hello</p>", "utf-8")
-    _con_ingles(repo)
-    git(repo, "add", "-A")
-    git(repo, "commit", "-q", "-m", "en")
     m = armar(repo, repo / "salida")
     t = m["temas"][0]
     assert t["en"] == {"corto": "A", "nombre": "Topic A"}
+    assert t["secciones"] == [{"id": "s1", "nombre": "Uno", "en": {"nombre": "One"}}]
     pen = t["pestanas"][0]["en"]
     assert pen["etiqueta"] == "Practice" and len(pen["sha256"]) == 64 and "archivo" not in pen
     assert (repo / "salida" / "a-p.en.html").read_text("utf-8") == "<p>hello</p>"
 
 
-def test_ingles_sin_commit_o_inexistente(repo):
-    _con_ingles(repo)
-    with pytest.raises(ErrorArmado, match="no existe"):
+@pytest.mark.parametrize("quitar", [
+    lambda t: t.pop("en"),
+    lambda t: t["en"].pop("nombre"),
+    lambda t: t["secciones"][0].pop("en"),
+    lambda t: t["secciones"][0]["en"].update(nombre=" "),
+    lambda t: t["pestanas"][0].pop("en"),
+    lambda t: t["pestanas"][0]["en"].pop("archivo"),
+    lambda t: t["pestanas"][0]["en"].pop("etiqueta"),
+])
+def test_el_ingles_es_obligatorio(repo, quitar):
+    datos = _temas(repo)
+    quitar(datos["temas"][0])
+    _guardar(repo, datos)
+    with pytest.raises(ErrorArmado, match="P-36"):
         armar(repo, repo / "salida", permitir_sucio=True)
-    (repo / "temas" / "a" / "p.en.html").write_text("<p>hello</p>", "utf-8")
+
+
+def test_ingles_sin_commit_o_inexistente(repo):
+    (repo / "temas" / "a" / "p.en.html").write_text("<p>hello!</p>", "utf-8")
     with pytest.raises(ErrorArmado, match="sin commit"):
         armar(repo, repo / "salida")
+    (repo / "temas" / "a" / "p.en.html").unlink()
+    with pytest.raises(ErrorArmado, match="no existe"):
+        armar(repo, repo / "salida", permitir_sucio=True)
 
 
 def test_ingles_tambien_se_revisa(repo):
     (repo / "temas" / "a" / "p.en.html").write_text(
         '<script src="https://cdn.jsdelivr.net/x.js"></script>', "utf-8")
-    _con_ingles(repo)
     with pytest.raises(ErrorArmado, match="no cumplen"):
+        armar(repo, repo / "salida", permitir_sucio=True)
+
+
+def test_las_claves_de_elementos_coinciden_en_ambos_idiomas(repo):
+    (repo / "temas" / "a" / "p.html").write_text('<b data-titulo="Ejercicio 1"></b>', "utf-8")
+    (repo / "temas" / "a" / "p.en.html").write_text(
+        '<b data-titulo="Ejercicio 1" data-etiqueta="Exercise 1"></b>', "utf-8")
+    armar(repo, repo / "salida", permitir_sucio=True)
+    (repo / "temas" / "a" / "p.en.html").write_text('<b data-titulo="Exercise 1"></b>', "utf-8")
+    with pytest.raises(ErrorArmado, match="data-titulo"):
         armar(repo, repo / "salida", permitir_sucio=True)

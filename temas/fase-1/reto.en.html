@@ -228,11 +228,11 @@
 </div>
 
 <nav class="tabs" role="tablist">
-  <button class="tab-btn active" role="tab" data-target="t1" data-seccion="mt1" data-titulo="Mini-tarea 1 · Preparar el taller"><span class="num">I.</span><span class="name">The workshop</span><span class="marker">→</span></button>
-  <button class="tab-btn" role="tab" data-target="t2" data-seccion="mt2" data-titulo="Mini-tarea 2 · Primer programa verificable"><span class="num">II.</span><span class="name">First program</span><span class="marker">→</span></button>
-  <button class="tab-btn" role="tab" data-target="t3" data-seccion="mt3" data-titulo="Mini-tarea 3 · Traducir el trazado A.1"><span class="num">III.</span><span class="name">Branches</span><span class="marker">→</span></button>
-  <button class="tab-btn" role="tab" data-target="t4" data-seccion="mt4" data-titulo="Mini-tarea 4 · Paso a paso en gdb"><span class="num">IV.</span><span class="name">gdb</span><span class="marker">→</span></button>
-  <button class="tab-btn" role="tab" data-target="t5" data-seccion="mt5" data-titulo="Mini-tarea 5 · Bucle con indirección"><span class="num">V.</span><span class="name">Loop</span><span class="marker">→</span></button>
+  <button class="tab-btn active" role="tab" data-target="t1" data-seccion="mt1" data-titulo="Mini-tarea 1 · Preparar el taller" data-etiqueta="Mini-task 1 · Set up the workshop"><span class="num">I.</span><span class="name">The workshop</span><span class="marker">→</span></button>
+  <button class="tab-btn" role="tab" data-target="t2" data-seccion="mt2" data-titulo="Mini-tarea 2 · Primer programa verificable" data-etiqueta="Mini-task 2 · First verifiable program"><span class="num">II.</span><span class="name">First program</span><span class="marker">→</span></button>
+  <button class="tab-btn" role="tab" data-target="t3" data-seccion="mt3" data-titulo="Mini-tarea 3 · Traducir el trazado A.1" data-etiqueta="Mini-task 3 · Translate trace A.1"><span class="num">III.</span><span class="name">Branches</span><span class="marker">→</span></button>
+  <button class="tab-btn" role="tab" data-target="t4" data-seccion="mt4" data-titulo="Mini-tarea 4 · Paso a paso en gdb" data-etiqueta="Mini-task 4 · Step by step in gdb"><span class="num">IV.</span><span class="name">gdb</span><span class="marker">→</span></button>
+  <button class="tab-btn" role="tab" data-target="t5" data-seccion="mt5" data-titulo="Mini-tarea 5 · Bucle con indirección" data-etiqueta="Mini-task 5 · Loop with indirection"><span class="num">V.</span><span class="name">Loop</span><span class="marker">→</span></button>
 </nav>
 
 <!-- ===== I. PREPARAR EL TALLER ===== -->
@@ -641,7 +641,7 @@ done:
   function avisar(btn) {
     if (window.parent === window) return;
     parent.postMessage({ tipo: 'elemento', seccion: btn.dataset.seccion, titulo: btn.dataset.titulo,
-                         clase: 'lectura' }, location.origin);
+                         etiqueta: btn.dataset.etiqueta, clase: 'lectura' }, location.origin);
   }
   buttons.forEach(btn => {
     btn.addEventListener('click', () => {

@@ -227,13 +227,13 @@
 </div>
 
 <nav class="tabs" role="tablist">
-  <button class="tab-btn active" role="tab" data-target="t1" data-seccion="l1" data-titulo="Fase 1 · La CPU y la mesa"><span class="num">I.</span><span class="name">The CPU</span><span class="marker">→</span></button>
-  <button class="tab-btn" role="tab" data-target="t2" data-seccion="l2" data-titulo="Fase 1 · Von Neumann y la hoja"><span class="num">II.</span><span class="name">The sheet</span><span class="marker">→</span></button>
-  <button class="tab-btn" role="tab" data-target="t3" data-seccion="l3" data-titulo="Fase 1 · Jerarquía de memoria y caché"><span class="num">III.</span><span class="name">Cache</span><span class="marker">→</span></button>
-  <button class="tab-btn" role="tab" data-target="t4" data-seccion="l4" data-titulo="Fase 1 · El ciclo fetch-decode-execute"><span class="num">IV.</span><span class="name">The cycle</span><span class="marker">→</span></button>
-  <button class="tab-btn" role="tab" data-target="t5" data-seccion="l5" data-titulo="Fase 1 · Saltos y banderas"><span class="num">V.</span><span class="name">Jumps</span><span class="marker">→</span></button>
-  <button class="tab-btn" role="tab" data-target="t6" data-seccion="l6" data-titulo="Fase 1 · Pila e indirección"><span class="num">VI.</span><span class="name">Stack and pointers</span><span class="marker">→</span></button>
-  <button class="tab-btn" role="tab" data-target="t7" data-seccion="l7" data-titulo="Fase 1 · Assembly y el taller"><span class="num">VII.</span><span class="name">Assembly</span><span class="marker">→</span></button>
+  <button class="tab-btn active" role="tab" data-target="t1" data-seccion="l1" data-titulo="Fase 1 · La CPU y la mesa" data-etiqueta="Phase 1 · The CPU and the table"><span class="num">I.</span><span class="name">The CPU</span><span class="marker">→</span></button>
+  <button class="tab-btn" role="tab" data-target="t2" data-seccion="l2" data-titulo="Fase 1 · Von Neumann y la hoja" data-etiqueta="Phase 1 · Von Neumann and the sheet"><span class="num">II.</span><span class="name">The sheet</span><span class="marker">→</span></button>
+  <button class="tab-btn" role="tab" data-target="t3" data-seccion="l3" data-titulo="Fase 1 · Jerarquía de memoria y caché" data-etiqueta="Phase 1 · Memory hierarchy and cache"><span class="num">III.</span><span class="name">Cache</span><span class="marker">→</span></button>
+  <button class="tab-btn" role="tab" data-target="t4" data-seccion="l4" data-titulo="Fase 1 · El ciclo fetch-decode-execute" data-etiqueta="Phase 1 · The fetch-decode-execute cycle"><span class="num">IV.</span><span class="name">The cycle</span><span class="marker">→</span></button>
+  <button class="tab-btn" role="tab" data-target="t5" data-seccion="l5" data-titulo="Fase 1 · Saltos y banderas" data-etiqueta="Phase 1 · Jumps and flags"><span class="num">V.</span><span class="name">Jumps</span><span class="marker">→</span></button>
+  <button class="tab-btn" role="tab" data-target="t6" data-seccion="l6" data-titulo="Fase 1 · Pila e indirección" data-etiqueta="Phase 1 · Stack and indirection"><span class="num">VI.</span><span class="name">Stack and pointers</span><span class="marker">→</span></button>
+  <button class="tab-btn" role="tab" data-target="t7" data-seccion="l7" data-titulo="Fase 1 · Assembly y el taller" data-etiqueta="Phase 1 · Assembly and the workshop"><span class="num">VII.</span><span class="name">Assembly</span><span class="marker">→</span></button>
 </nav>
 
 <!-- ===== I. LA CPU ===== -->
@@ -614,7 +614,7 @@ pass 3:  dec → rcx = 0   ZF = 1   je JUMPS → done</pre>
   function avisar(btn) {
     if (window.parent === window) return;
     parent.postMessage({ tipo: 'elemento', seccion: btn.dataset.seccion, titulo: btn.dataset.titulo,
-                         clase: 'lectura' }, location.origin);
+                         etiqueta: btn.dataset.etiqueta, clase: 'lectura' }, location.origin);
   }
   buttons.forEach(btn => {
     btn.addEventListener('click', () => {

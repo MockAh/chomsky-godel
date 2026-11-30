@@ -2,7 +2,7 @@
 // Los iframes se quedan montados al cambiar de pestaña para no perder el avance;
 // las que no son la inicial se cargan la primera vez que se abren.
 // En el museo (P-34) no se cargan las anotaciones.
-import { cargarSesion, iniciarCuenta, el, t, BASE, INICIO, MUSEO } from '/estaticos/comun.js';
+import { cargarSesion, iniciarCuenta, el, t, loc, soloEs, BASE, INICIO, MUSEO } from '/estaticos/comun.js';
 
 iniciarCuenta();
 const sesion = await cargarSesion();
@@ -14,8 +14,8 @@ const paneles = document.getElementById('paneles');
 if (!tema) {
   location.replace(INICIO);
 } else {
-  document.title = `chomsky-godel · ${tema.corto}`;
-  document.getElementById('tema-nombre').textContent = tema.nombre;
+  document.title = `chomsky-godel · ${loc(tema, 'corto')}`;
+  document.getElementById('tema-nombre').textContent = loc(tema, 'nombre');
   await montar(tema);
 }
 
@@ -46,7 +46,7 @@ async function montar(tema) {
   tema.pestanas.forEach((p) => {
     const boton = el('button', {
       type: 'button', role: 'tab', clase: 'pestana', id: `tab-${p.id}`,
-      'aria-controls': `panel-${p.id}`, 'aria-selected': 'false', tabindex: '-1', texto: p.etiqueta,
+      'aria-controls': `panel-${p.id}`, 'aria-selected': 'false', tabindex: '-1', texto: loc(p, 'etiqueta'),
     });
     boton.dataset.pestana = p.id;
     boton.addEventListener('click', () => activar(p.id));
@@ -71,9 +71,10 @@ async function montar(tema) {
       if (pid === id && !info.iframe) {
         const iframe = el('iframe', {
           src: `${BASE}/contenido/${encodeURIComponent(tema.id)}/${encodeURIComponent(pid)}`,
-          title: `${tema.corto} · ${info.pestana.etiqueta}`,
+          title: `${loc(tema, 'corto')} · ${loc(info.pestana, 'etiqueta')}`,
         });
-        const aviso = [info.pestana.aviso, info.pestana.solo_es && t('Solo en español')].filter(Boolean).join(' · ');
+        const aviso = [info.pestana.aviso && loc(info.pestana, 'aviso'), soloEs(info.pestana) && t('Solo en español')]
+          .filter(Boolean).join(' · ');
         if (aviso) iframe.addEventListener('load', () => ponerAviso(iframe, aviso));
         info.panel.append(iframe);
         info.iframe = iframe;

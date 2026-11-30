@@ -7,11 +7,11 @@
       "nombre": "Lógica booleana y circuitos lógicos",
       "en": {"corto": "Boolean logic", "nombre": "Boolean logic and logic circuits"},
       "secciones": [
-        {"id": "s1", "nombre": "Álgebra de Boole"},
-        {"id": "s2", "nombre": "Completitud funcional: Post y NAND"},
-        {"id": "s3", "nombre": "Sintaxis y semántica (⊢ = ⊨)"},
-        {"id": "s4", "nombre": "Del transistor a la compuerta"},
-        {"id": "s5", "nombre": "Circuitos combinacionales"}
+        {"id": "s1", "nombre": "Álgebra de Boole", "en": {"nombre": "Boolean algebra"}},
+        {"id": "s2", "nombre": "Completitud funcional: Post y NAND", "en": {"nombre": "Functional completeness: Post and NAND"}},
+        {"id": "s3", "nombre": "Sintaxis y semántica (⊢ = ⊨)", "en": {"nombre": "Syntax and semantics (⊢ = ⊨)"}},
+        {"id": "s4", "nombre": "Del transistor a la compuerta", "en": {"nombre": "From transistor to gate"}},
+        {"id": "s5", "nombre": "Circuitos combinacionales", "en": {"nombre": "Combinational circuits"}}
       ],
       "pestanas": [
         {"id": "practica", "etiqueta": "Práctica", "anotable": true,
@@ -28,11 +28,11 @@
       "nombre": "Unidad aritmético-lógica",
       "en": {"corto": "ALU", "nombre": "Arithmetic logic unit"},
       "secciones": [
-        {"id": "s1", "nombre": "Representación posicional: binario y hexadecimal"},
-        {"id": "s2", "nombre": "Suma binaria: half adder y full adder"},
-        {"id": "s3", "nombre": "Complemento a dos"},
-        {"id": "s4", "nombre": "Palabra, bytes y atomicidad"},
-        {"id": "s5", "nombre": "La ALU como circuito"}
+        {"id": "s1", "nombre": "Representación posicional: binario y hexadecimal", "en": {"nombre": "Positional notation: binary and hexadecimal"}},
+        {"id": "s2", "nombre": "Suma binaria: half adder y full adder", "en": {"nombre": "Binary addition: half adder and full adder"}},
+        {"id": "s3", "nombre": "Complemento a dos", "en": {"nombre": "Two's complement"}},
+        {"id": "s4", "nombre": "Palabra, bytes y atomicidad", "en": {"nombre": "Words, bytes and atomicity"}},
+        {"id": "s5", "nombre": "La ALU como circuito", "en": {"nombre": "The ALU as a circuit"}}
       ],
       "pestanas": [
         {"id": "practica", "etiqueta": "Práctica", "anotable": true,
@@ -49,12 +49,12 @@
       "nombre": "La CPU a alto nivel",
       "en": {"corto": "CPU", "nombre": "The CPU at a high level"},
       "secciones": [
-        {"id": "s1", "nombre": "Anatomía: Unidad de Control, ALU y registros"},
-        {"id": "s2", "nombre": "Jerarquía de memoria y caché"},
-        {"id": "s3", "nombre": "Fetch-decode-execute y la Máquina de Turing"},
-        {"id": "s4", "nombre": "Saltos y banderas"},
-        {"id": "s5", "nombre": "Pila, direcciones e indirección"},
-        {"id": "s6", "nombre": "Assembly x86 básico"}
+        {"id": "s1", "nombre": "Anatomía: Unidad de Control, ALU y registros", "en": {"nombre": "Anatomy: Control Unit, ALU and registers"}},
+        {"id": "s2", "nombre": "Jerarquía de memoria y caché", "en": {"nombre": "Memory hierarchy and cache"}},
+        {"id": "s3", "nombre": "Fetch-decode-execute y la Máquina de Turing", "en": {"nombre": "Fetch-decode-execute and the Turing Machine"}},
+        {"id": "s4", "nombre": "Saltos y banderas", "en": {"nombre": "Jumps and flags"}},
+        {"id": "s5", "nombre": "Pila, direcciones e indirección", "en": {"nombre": "Stack, addresses and indirection"}},
+        {"id": "s6", "nombre": "Assembly x86 básico", "en": {"nombre": "Basic x86 Assembly"}}
       ],
       "pestanas": [
         {"id": "practica", "etiqueta": "Práctica", "anotable": true,
@@ -72,25 +72,25 @@
       "en": {"corto": "Phase 0", "nombre": "The bridge: from mathematics to machine logic"},
       "grupo": "claude",
       "secciones": [
-        {"id": "l1", "nombre": "Lección I · Álgebra de Boole"},
-        {"id": "l2", "nombre": "Lección II · Completitud funcional"},
-        {"id": "l3", "nombre": "Lección III · Del transistor a la compuerta"},
-        {"id": "l4", "nombre": "Lección IV · Representación posicional"},
-        {"id": "l5", "nombre": "Lección V · Aritmética y complemento a dos"},
-        {"id": "l6", "nombre": "Lección VI · Texto: ASCII y Unicode"},
-        {"id": "l7", "nombre": "Lección VII · Palabra, memoria y atomicidad"},
-        {"id": "s1", "nombre": "Ejercicios · Lógica y completitud"},
-        {"id": "s2", "nombre": "Ejercicios · Bases"},
-        {"id": "s3", "nombre": "Ejercicios · Aritmética"},
-        {"id": "s4", "nombre": "Ejercicios · Texto y memoria"},
-        {"id": "s5", "nombre": "Ejercicios · Transistores"}
+        {"id": "l1", "nombre": "Lección I · Álgebra de Boole", "en": {"nombre": "Lesson I · Boolean algebra"}},
+        {"id": "l2", "nombre": "Lección II · Completitud funcional", "en": {"nombre": "Lesson II · Functional completeness"}},
+        {"id": "l3", "nombre": "Lección III · Del transistor a la compuerta", "en": {"nombre": "Lesson III · From transistor to gate"}},
+        {"id": "l4", "nombre": "Lección IV · Representación posicional", "en": {"nombre": "Lesson IV · Positional notation"}},
+        {"id": "l5", "nombre": "Lección V · Aritmética y complemento a dos", "en": {"nombre": "Lesson V · Arithmetic and two's complement"}},
+        {"id": "l6", "nombre": "Lección VI · Texto: ASCII y Unicode", "en": {"nombre": "Lesson VI · Text: ASCII and Unicode"}},
+        {"id": "l7", "nombre": "Lección VII · Palabra, memoria y atomicidad", "en": {"nombre": "Lesson VII · Words, memory and atomicity"}},
+        {"id": "s1", "nombre": "Ejercicios · Lógica y completitud", "en": {"nombre": "Exercises · Logic and completeness"}},
+        {"id": "s2", "nombre": "Ejercicios · Bases", "en": {"nombre": "Exercises · Bases"}},
+        {"id": "s3", "nombre": "Ejercicios · Aritmética", "en": {"nombre": "Exercises · Arithmetic"}},
+        {"id": "s4", "nombre": "Ejercicios · Texto y memoria", "en": {"nombre": "Exercises · Text and memory"}},
+        {"id": "s5", "nombre": "Ejercicios · Transistores", "en": {"nombre": "Exercises · Transistors"}}
       ],
       "pestanas": [
         {"id": "lecciones", "etiqueta": "Lecciones", "anotable": true,
-         "archivo": "temas/fase-0/lecciones.html", "version": "v0.1",
+         "archivo": "temas/fase-0/lecciones.html", "version": "v0.2",
          "en": {"etiqueta": "Lessons", "archivo": "temas/fase-0/lecciones.en.html"}},
         {"id": "ejercicios", "etiqueta": "Ejercicios", "anotable": true,
-         "archivo": "temas/fase-0/ejercicios.html", "version": "v0.1",
+         "archivo": "temas/fase-0/ejercicios.html", "version": "v0.2",
          "en": {"etiqueta": "Exercises", "archivo": "temas/fase-0/ejercicios.en.html"}}
       ]
     },
@@ -101,25 +101,25 @@
       "en": {"corto": "Phase 1", "nombre": "The bare machine: architecture and x86 Assembly"},
       "grupo": "claude",
       "secciones": [
-        {"id": "l1", "nombre": "Lección I · La CPU"},
-        {"id": "l2", "nombre": "Lección II · Von Neumann y la hoja"},
-        {"id": "l3", "nombre": "Lección III · Jerarquía de memoria y caché"},
-        {"id": "l4", "nombre": "Lección IV · El ciclo fetch-decode-execute"},
-        {"id": "l5", "nombre": "Lección V · Saltos y banderas"},
-        {"id": "l6", "nombre": "Lección VI · Pila e indirección"},
-        {"id": "l7", "nombre": "Lección VII · Assembly y el taller"},
-        {"id": "mt1", "nombre": "Mini-tarea 1 · Preparar el taller"},
-        {"id": "mt2", "nombre": "Mini-tarea 2 · Primer programa verificable"},
-        {"id": "mt3", "nombre": "Mini-tarea 3 · Traducir el trazado A.1"},
-        {"id": "mt4", "nombre": "Mini-tarea 4 · Paso a paso en gdb"},
-        {"id": "mt5", "nombre": "Mini-tarea 5 · Bucle con indirección"}
+        {"id": "l1", "nombre": "Lección I · La CPU", "en": {"nombre": "Lesson I · The CPU"}},
+        {"id": "l2", "nombre": "Lección II · Von Neumann y la hoja", "en": {"nombre": "Lesson II · Von Neumann and the sheet"}},
+        {"id": "l3", "nombre": "Lección III · Jerarquía de memoria y caché", "en": {"nombre": "Lesson III · Memory hierarchy and cache"}},
+        {"id": "l4", "nombre": "Lección IV · El ciclo fetch-decode-execute", "en": {"nombre": "Lesson IV · The fetch-decode-execute cycle"}},
+        {"id": "l5", "nombre": "Lección V · Saltos y banderas", "en": {"nombre": "Lesson V · Jumps and flags"}},
+        {"id": "l6", "nombre": "Lección VI · Pila e indirección", "en": {"nombre": "Lesson VI · Stack and indirection"}},
+        {"id": "l7", "nombre": "Lección VII · Assembly y el taller", "en": {"nombre": "Lesson VII · Assembly and the workshop"}},
+        {"id": "mt1", "nombre": "Mini-tarea 1 · Preparar el taller", "en": {"nombre": "Mini-task 1 · Set up the workshop"}},
+        {"id": "mt2", "nombre": "Mini-tarea 2 · Primer programa verificable", "en": {"nombre": "Mini-task 2 · First verifiable program"}},
+        {"id": "mt3", "nombre": "Mini-tarea 3 · Traducir el trazado A.1", "en": {"nombre": "Mini-task 3 · Translate trace A.1"}},
+        {"id": "mt4", "nombre": "Mini-tarea 4 · Paso a paso en gdb", "en": {"nombre": "Mini-task 4 · Step by step in gdb"}},
+        {"id": "mt5", "nombre": "Mini-tarea 5 · Bucle con indirección", "en": {"nombre": "Mini-task 5 · Loop with indirection"}}
       ],
       "pestanas": [
         {"id": "lecciones", "etiqueta": "Lecciones", "anotable": true,
-         "archivo": "temas/fase-1/lecciones.html", "version": "v0.1",
+         "archivo": "temas/fase-1/lecciones.html", "version": "v0.2",
          "en": {"etiqueta": "Lessons", "archivo": "temas/fase-1/lecciones.en.html"}},
         {"id": "reto", "etiqueta": "Reto de cierre", "anotable": true,
-         "archivo": "temas/fase-1/reto.html", "version": "v0.1",
+         "archivo": "temas/fase-1/reto.html", "version": "v0.2",
          "en": {"etiqueta": "Final challenge", "archivo": "temas/fase-1/reto.en.html"}}
       ]
     },
@@ -130,13 +130,13 @@
       "en": {"corto": "Phase 2", "nombre": "The systems language: C"},
       "grupo": "claude",
       "secciones": [
-        {"id": "s1", "nombre": "El plan"},
-        {"id": "s2", "nombre": "Los siete temas"},
-        {"id": "s3", "nombre": "Lo que viene de la Fase 1"}
+        {"id": "s1", "nombre": "El plan", "en": {"nombre": "The plan"}},
+        {"id": "s2", "nombre": "Los siete temas", "en": {"nombre": "The seven topics"}},
+        {"id": "s3", "nombre": "Lo que viene de la Fase 1", "en": {"nombre": "What carries over from Phase 1"}}
       ],
       "pestanas": [
         {"id": "leccion", "etiqueta": "Lección", "anotable": true,
-         "archivo": "temas/fase-2/leccion.html", "version": "v0.1",
+         "archivo": "temas/fase-2/leccion.html", "version": "v0.2",
          "en": {"etiqueta": "Lesson", "archivo": "temas/fase-2/leccion.en.html"}}
       ]
     }

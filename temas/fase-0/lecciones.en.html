@@ -227,13 +227,13 @@
 </div>
 
 <nav class="tabs" role="tablist">
-  <button class="tab-btn active" role="tab" data-target="t1" data-seccion="l1" data-titulo="Fase 0 · Álgebra de Boole"><span class="num">I.</span><span class="name">Boole</span><span class="marker">→</span></button>
-  <button class="tab-btn" role="tab" data-target="t2" data-seccion="l2" data-titulo="Fase 0 · Completitud funcional"><span class="num">II.</span><span class="name">Completeness</span><span class="marker">→</span></button>
-  <button class="tab-btn" role="tab" data-target="t3" data-seccion="l3" data-titulo="Fase 0 · Del transistor a la compuerta"><span class="num">III.</span><span class="name">Transistors</span><span class="marker">→</span></button>
-  <button class="tab-btn" role="tab" data-target="t4" data-seccion="l4" data-titulo="Fase 0 · Representación posicional"><span class="num">IV.</span><span class="name">Bases</span><span class="marker">→</span></button>
-  <button class="tab-btn" role="tab" data-target="t5" data-seccion="l5" data-titulo="Fase 0 · Aritmética y complemento a dos"><span class="num">V.</span><span class="name">Arithmetic</span><span class="marker">→</span></button>
-  <button class="tab-btn" role="tab" data-target="t6" data-seccion="l6" data-titulo="Fase 0 · Texto: ASCII y Unicode"><span class="num">VI.</span><span class="name">Text</span><span class="marker">→</span></button>
-  <button class="tab-btn" role="tab" data-target="t7" data-seccion="l7" data-titulo="Fase 0 · Palabra, memoria y atomicidad"><span class="num">VII.</span><span class="name">Word</span><span class="marker">→</span></button>
+  <button class="tab-btn active" role="tab" data-target="t1" data-seccion="l1" data-titulo="Fase 0 · Álgebra de Boole" data-etiqueta="Phase 0 · Boolean algebra"><span class="num">I.</span><span class="name">Boole</span><span class="marker">→</span></button>
+  <button class="tab-btn" role="tab" data-target="t2" data-seccion="l2" data-titulo="Fase 0 · Completitud funcional" data-etiqueta="Phase 0 · Functional completeness"><span class="num">II.</span><span class="name">Completeness</span><span class="marker">→</span></button>
+  <button class="tab-btn" role="tab" data-target="t3" data-seccion="l3" data-titulo="Fase 0 · Del transistor a la compuerta" data-etiqueta="Phase 0 · From transistor to gate"><span class="num">III.</span><span class="name">Transistors</span><span class="marker">→</span></button>
+  <button class="tab-btn" role="tab" data-target="t4" data-seccion="l4" data-titulo="Fase 0 · Representación posicional" data-etiqueta="Phase 0 · Positional notation"><span class="num">IV.</span><span class="name">Bases</span><span class="marker">→</span></button>
+  <button class="tab-btn" role="tab" data-target="t5" data-seccion="l5" data-titulo="Fase 0 · Aritmética y complemento a dos" data-etiqueta="Phase 0 · Arithmetic and two's complement"><span class="num">V.</span><span class="name">Arithmetic</span><span class="marker">→</span></button>
+  <button class="tab-btn" role="tab" data-target="t6" data-seccion="l6" data-titulo="Fase 0 · Texto: ASCII y Unicode" data-etiqueta="Phase 0 · Text: ASCII and Unicode"><span class="num">VI.</span><span class="name">Text</span><span class="marker">→</span></button>
+  <button class="tab-btn" role="tab" data-target="t7" data-seccion="l7" data-titulo="Fase 0 · Palabra, memoria y atomicidad" data-etiqueta="Phase 0 · Words, memory and atomicity"><span class="num">VII.</span><span class="name">Word</span><span class="marker">→</span></button>
 </nav>
 
 <!-- ===== I. BOOLE ===== -->
@@ -489,7 +489,7 @@ x → y = ¬(x · ¬y) = ¬x + y</div>
   function avisar(btn) {
     if (window.parent === window) return;
     parent.postMessage({ tipo: 'elemento', seccion: btn.dataset.seccion, titulo: btn.dataset.titulo,
-                         clase: 'lectura' }, location.origin);
+                         etiqueta: btn.dataset.etiqueta, clase: 'lectura' }, location.origin);
   }
   buttons.forEach(btn => {
     btn.addEventListener('click', () => {

@@ -1,20 +1,25 @@
 // Lo que comparten «Elige un tema» y la página de tema: sesión, salir y cambiar contraseña.
 // Todo texto que viene del servidor se pone con textContent.
+// Idiomas (P-36): español en /…, inglés en /en/…, con login o sin él.
 // Museo (P-34): bajo /m/<clave>/ es la versión de solo lectura, sin cuenta ni anotaciones;
-// bajo /m/<clave>/en/ la misma en inglés (P-35). El sitio con login sigue solo en español.
+// bajo /m/<clave>/en/ la misma en inglés (P-35).
 
 const enMuseo = location.pathname.match(/^\/m\/([^/]+)(\/en)?(?=\/|$)/);
+const enIngles = !enMuseo && /^\/en(?=\/|$)/.test(location.pathname);
 export const MUSEO = Boolean(enMuseo);
-export const IDIOMA = enMuseo && enMuseo[2] ? 'en' : 'es';
-export const BASE = enMuseo ? enMuseo[0] : '';
-export const INICIO = MUSEO ? `${BASE}/temas` : '/';
+export const IDIOMA = (enMuseo ? enMuseo[2] : enIngles) ? 'en' : 'es';
+export const BASE = enMuseo ? enMuseo[0] : (enIngles ? '/en' : '');
+export const INICIO = MUSEO ? `${BASE}/temas` : (BASE || '/');
+export const LOGIN = `${BASE}/login`;
+export const LOCALE = IDIOMA === 'en' ? 'en-US' : 'es-MX';
 
-// Textos fijos del sitio en inglés, por su texto en español.
+// Textos fijos del sitio en inglés, por su texto en español (también los mensajes del servidor).
 const EN = {
   'Elige un tema': 'Choose a topic',
   'Lecciones de Claude': 'Lessons by Claude',
   '‹ Temas': '‹ Topics',
   Temas: 'Topics',
+  Tema: 'Topic',
   'Contenido del tema': 'Topic content',
   'Este tema todavía no tiene contenido.': 'This topic has no content yet.',
   'Sin contenido aún': 'No content yet',
@@ -24,9 +29,68 @@ const EN = {
   'ARRASTRAR: MIRAR · FLECHAS: MOVER': 'DRAG: LOOK · ARROWS: MOVE',
   'Volver al centro': 'Back to center',
   Entrar: 'Enter',
+  // cuenta y entrada
+  'Iniciar sesión': 'Sign in',
+  Usuario: 'Username',
+  Contraseña: 'Password',
+  Volver: 'Back',
+  'Cambiar contraseña': 'Change password',
+  Salir: 'Sign out',
+  'Contraseña actual': 'Current password',
+  'Contraseña nueva': 'New password',
+  'Repítela': 'Repeat it',
+  Cambiar: 'Change',
+  Cancelar: 'Cancel',
+  'Crear contraseña': 'Create password',
+  'Crea tu contraseña': 'Create your password',
+  'Crear y entrar': 'Create and enter',
+  '12 caracteres o más, con mayúscula, minúscula, número y símbolo.':
+    '12 characters or more, with an uppercase letter, a lowercase letter, a number and a symbol.',
+  '12 caracteres o más, con mayúscula, minúscula, número y símbolo. Se cerrarán tus otras sesiones.':
+    '12 characters or more, with an uppercase letter, a lowercase letter, a number and a symbol. Your other sessions will be closed.',
+  'Escribe tu correo y tu contraseña.': 'Enter your email and your password.',
+  'No se pudo iniciar sesión.': 'Could not sign in.',
+  'Sin conexión con el servidor. Intenta de nuevo.': 'No connection to the server. Try again.',
+  'Las contraseñas no coinciden.': 'The passwords do not match.',
+  'Las contraseñas nuevas no coinciden.': 'The new passwords do not match.',
+  'Listo. Tu contraseña cambió.': 'Done. Your password was changed.',
+  'No se pudo cambiar.': 'Could not change it.',
+  'No se pudo crear la contraseña.': 'Could not create the password.',
+  // mensajes del servidor
+  'Usuario o contraseña incorrectos.': 'Wrong username or password.',
+  'Demasiados intentos. Espera 15 minutos.': 'Too many attempts. Wait 15 minutes.',
+  'Este enlace ya se usó o venció.': 'This link was already used or has expired.',
+  'Sin sesión.': 'Not signed in.',
+  'La contraseña no cumple la regla.': 'The password does not meet the rule.',
+  'La contraseña actual no es correcta.': 'The current password is not correct.',
+  'Origen no permitido.': 'Origin not allowed.',
+  'Debe tener 12 caracteres o más.': 'It must have 12 characters or more.',
+  'Debe tener una mayúscula.': 'It must have an uppercase letter.',
+  'Debe tener una minúscula.': 'It must have a lowercase letter.',
+  'Debe tener un número.': 'It must have a number.',
+  'Debe tener un símbolo.': 'It must have a symbol.',
+  // anotaciones
+  Anotaciones: 'Notes',
+  'Todas las anotaciones': 'All notes',
+  'Bajar todas': 'Download all',
+  'Cerrar anotaciones': 'Close notes',
+  Listo: 'Done',
+  Editar: 'Edit',
+  'Sin guardar': 'Not saved',
+  'Guardando…': 'Saving…',
+  'No guardado: sesión terminada': 'Not saved: session ended',
+  'No se guardó; reintentando…': 'Not saved; retrying…',
+  'Tu sesión terminó y esto no se guardó. Copia tu texto, vuelve a entrar y pégalo aquí.':
+    'Your session ended and this was not saved. Copy your text, sign in again and paste it here.',
 };
 
 export const t = (texto) => (IDIOMA === 'en' && EN[texto]) || texto;
+/** Para textos con partes variables: el de español o el de inglés. */
+export const dos = (es, en) => (IDIOMA === 'en' ? en : es);
+/** Un campo de un tema, pestaña o sección en el idioma de la página (bloque «en» de temas.json). */
+export const loc = (obj, campo) => (IDIOMA === 'en' && obj.en?.[campo]) || obj[campo];
+/** La pestaña no tiene .en.html: en inglés se sirve la de español. */
+export const soloEs = (p) => Boolean(p.solo_es) || (IDIOMA === 'en' && !MUSEO && !p.en?.sha256);
 
 /** Traduce los elementos marcados con data-i18n (y su title) y pone el lang de la página. */
 export function traducirPagina() {
@@ -39,16 +103,19 @@ export function traducirPagina() {
   for (const nodo of document.querySelectorAll('[aria-label]')) nodo.setAttribute('aria-label', t(nodo.getAttribute('aria-label')));
 }
 
-const CLAVE_IDIOMA = 'museo-idioma';
+const CLAVE_IDIOMA = 'idioma';
+const CLAVE_VIEJA = 'museo-idioma';  // la del museo antes de P-36
 
 /** Enlace al mismo lugar en el otro idioma; recuerda la elección en este navegador. */
 export function enlaceIdioma(clase = 'boton boton-texto idioma') {
   const otro = IDIOMA === 'en' ? 'es' : 'en';
   const raiz = BASE.replace(/\/en$/, '');
-  const resto = location.pathname.slice(BASE.length);
+  let resto = location.pathname.slice(BASE.length);
+  if (resto === '/') resto = '';
+  const ruta = `${raiz}${otro === 'en' ? '/en' : ''}${resto}` || '/';
   const a = el('a', {
     clase, id: 'idioma', lang: otro, hreflang: otro,
-    href: `${raiz}${otro === 'en' ? '/en' : ''}${resto}${location.hash}`,
+    href: `${ruta}${location.hash}`,
     texto: otro === 'en' ? 'English' : 'Español',
   });
   a.addEventListener('click', () => {
@@ -57,13 +124,13 @@ export function enlaceIdioma(clase = 'boton boton-texto idioma') {
   return a;
 }
 
-/** En la entrada del museo en español, lleva al inglés si este navegador lo eligió antes. */
+/** En la entrada en español (museo o login), lleva al inglés si este navegador lo eligió antes. */
 export function idiomaRecordado() {
-  if (!MUSEO || IDIOMA === 'en' || location.pathname !== BASE) return false;
+  if (IDIOMA === 'en' || location.pathname !== (MUSEO ? BASE : LOGIN)) return false;
   let pedido = null;
-  try { pedido = localStorage.getItem(CLAVE_IDIOMA); } catch { /* nada */ }
+  try { pedido = localStorage.getItem(CLAVE_IDIOMA) ?? localStorage.getItem(CLAVE_VIEJA); } catch { /* nada */ }
   if (pedido !== 'en') return false;
-  location.replace(`${BASE}/en`);
+  location.replace(MUSEO ? `${BASE}/en` : '/en/login');
   return true;
 }
 
@@ -73,7 +140,7 @@ export async function api(ruta, opciones = {}) {
     headers: { 'Content-Type': 'application/json', ...(opciones.headers || {}) },
   });
   if (r.status === 401 && !opciones.permitir401) {
-    location.replace('/login');
+    location.replace(LOGIN);
     throw new Error('sin sesión');
   }
   return r;
@@ -107,7 +174,7 @@ async function salir() {
   try {
     await fetch('/api/logout', { method: 'POST' });
   } finally {
-    location.replace('/login');
+    location.replace(LOGIN);
   }
 }
 
@@ -117,18 +184,18 @@ function dialogoContrasena() {
     const input = el('input', { id, type: 'password', autocomplete: auto, required: '', maxlength: '256' });
     return [el('label', { clase: 'campo' }, el('span', { texto }), input), input];
   };
-  const [lActual, actual] = campo('cc-actual', 'Contraseña actual', 'current-password');
-  const [lNueva, nueva] = campo('cc-nueva', 'Contraseña nueva', 'new-password');
-  const [lRepetir, repetir] = campo('cc-repetir', 'Repítela', 'new-password');
-  const enviar = el('button', { type: 'submit', clase: 'boton boton-principal', texto: 'Cambiar' });
+  const [lActual, actual] = campo('cc-actual', t('Contraseña actual'), 'current-password');
+  const [lNueva, nueva] = campo('cc-nueva', t('Contraseña nueva'), 'new-password');
+  const [lRepetir, repetir] = campo('cc-repetir', t('Repítela'), 'new-password');
+  const enviar = el('button', { type: 'submit', clase: 'boton boton-principal', texto: t('Cambiar') });
   const dialogo = el('dialog', { clase: 'tarjeta', 'aria-labelledby': 'cc-titulo' });
   const form = el('form', { novalidate: '' },
-    el('h2', { id: 'cc-titulo', texto: 'Cambiar contraseña' }),
+    el('h2', { id: 'cc-titulo', texto: t('Cambiar contraseña') }),
     lActual, lNueva, lRepetir,
-    el('p', { clase: 'regla', texto: '12 caracteres o más, con mayúscula, minúscula, número y símbolo. Se cerrarán tus otras sesiones.' }),
+    el('p', { clase: 'regla', texto: t('12 caracteres o más, con mayúscula, minúscula, número y símbolo. Se cerrarán tus otras sesiones.') }),
     mensaje,
     el('div', { clase: 'acciones' },
-      el('button', { type: 'button', clase: 'boton boton-texto', texto: 'Cancelar', onclick: () => dialogo.close() }),
+      el('button', { type: 'button', clase: 'boton boton-texto', texto: t('Cancelar'), onclick: () => dialogo.close() }),
       enviar));
   dialogo.append(form);
   document.body.append(dialogo);
@@ -136,7 +203,7 @@ function dialogoContrasena() {
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     mensaje.className = 'mensaje';
-    if (nueva.value !== repetir.value) { mensaje.textContent = 'Las contraseñas nuevas no coinciden.'; return; }
+    if (nueva.value !== repetir.value) { mensaje.textContent = t('Las contraseñas nuevas no coinciden.'); return; }
     enviar.disabled = true;
     try {
       const r = await api('/api/contrasena', {
@@ -145,11 +212,11 @@ function dialogoContrasena() {
       const datos = await r.json().catch(() => ({}));
       if (r.ok) {
         mensaje.className = 'mensaje ok';
-        mensaje.textContent = 'Listo. Tu contraseña cambió.';
+        mensaje.textContent = t('Listo. Tu contraseña cambió.');
         form.reset();
         setTimeout(() => dialogo.close(), 1200);
       } else {
-        mensaje.textContent = (datos.errores || []).join(' ') || datos.detalle || 'No se pudo cambiar.';
+        mensaje.textContent = mensajeServidor(datos, 'No se pudo cambiar.');
       }
     } finally {
       enviar.disabled = false;
@@ -164,13 +231,20 @@ function dialogoContrasena() {
   };
 }
 
+/** El texto de error que mandó el servidor, en el idioma de la página. */
+export function mensajeServidor(datos, respaldo) {
+  const errores = (datos.errores || []).map(t).join(' ');
+  return errores || (typeof datos.detalle === 'string' ? t(datos.detalle) : '') || t(respaldo);
+}
+
 export function iniciarCuenta() {
   document.querySelectorAll('a.marca, a.volver').forEach((a) => { a.href = INICIO; });
+  traducirPagina();
   if (MUSEO) {
-    traducirPagina();
     document.querySelector('.cuenta')?.replaceChildren(enlaceIdioma());
     return;
   }
+  document.querySelector('.cuenta')?.prepend(enlaceIdioma());
   const abrir = dialogoContrasena();
   document.getElementById('cuenta-contrasena').addEventListener('click', abrir);
   document.getElementById('cuenta-salir').addEventListener('click', salir);

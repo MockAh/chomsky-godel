@@ -29,7 +29,7 @@ MAX_INTENTOS = 5
 VENTANA_INTENTOS = 15 * 60
 ROLES = ("admin", "tester")
 ID_VALIDO = re.compile(r"^[a-z0-9-]+$")
-SECCION_IMPLICITA = {"id": "general", "nombre": "General"}
+SECCION_IMPLICITA = {"id": "general", "nombre": "General", "en": {"nombre": "General"}}
 
 CSP_SITIO = ("default-src 'self'; frame-src 'self'; base-uri 'none'; "
              "form-action 'self'; frame-ancestors 'none'")
@@ -186,30 +186,6 @@ def crear_app(almacen, dir_contenido, reloj: Callable[[], float] = time.time,
     def pagina(nombre: str) -> FileResponse:
         return FileResponse(DIR_WEB / nombre, media_type="text/html")
 
-    @app.get("/login")
-    def ver_login(request: Request):
-        if sesion_actual(request):
-            return RedirectResponse("/", status_code=302)
-        return pagina("login.html")
-
-    @app.get("/activar")
-    def ver_activar():
-        return pagina("activar.html")
-
-    @app.get("/")
-    def ver_temas(request: Request):
-        if not sesion_actual(request):
-            return RedirectResponse("/login", status_code=302)
-        return pagina("temas.html")
-
-    @app.get("/t/{tema}")
-    def ver_tema(tema: str, request: Request):
-        if not sesion_actual(request):
-            return RedirectResponse("/login", status_code=302)
-        if tema not in temas:
-            return _error(404, "Ese tema no existe.")
-        return pagina("tema.html")
-
     def servir_contenido(tema: str, pestana: str, idioma: str = "es"):
         t = temas.get(tema)
         p = next((p for p in t["pestanas"] if p["id"] == pestana), None) if t else None
@@ -219,11 +195,42 @@ def crear_app(almacen, dir_contenido, reloj: Callable[[], float] = time.time,
         return FileResponse(dir_contenido / f"{tema}-{pestana}{sufijo}.html", media_type="text/html",
                             headers={"Content-Security-Policy": CSP_CONTENIDO})
 
-    @app.get("/contenido/{tema}/{pestana}")
-    def ver_contenido(tema: str, pestana: str, request: Request):
-        if not sesion_actual(request):
-            return _error(401, MSG_SIN_SESION)
-        return servir_contenido(tema, pestana)
+    def rutas_sitio(prefijo: str, idioma: str) -> None:
+        """Las páginas con login: español en /…, inglés en /en/… (P-36). La API es una sola."""
+        inicio = prefijo or "/"
+
+        @app.get(f"{prefijo}/login", name=f"login_{idioma}")
+        def ver_login(request: Request):
+            if sesion_actual(request):
+                return RedirectResponse(inicio, status_code=302)
+            return pagina("login.html")
+
+        @app.get(f"{prefijo}/activar", name=f"activar_{idioma}")
+        def ver_activar():
+            return pagina("activar.html")
+
+        @app.get(inicio, name=f"temas_{idioma}")
+        def ver_temas(request: Request):
+            if not sesion_actual(request):
+                return RedirectResponse(f"{prefijo}/login", status_code=302)
+            return pagina("temas.html")
+
+        @app.get(f"{prefijo}/t/{{tema}}", name=f"tema_{idioma}")
+        def ver_tema(tema: str, request: Request):
+            if not sesion_actual(request):
+                return RedirectResponse(f"{prefijo}/login", status_code=302)
+            if tema not in temas:
+                return _error(404, "Ese tema no existe.")
+            return pagina("tema.html")
+
+        @app.get(f"{prefijo}/contenido/{{tema}}/{{pestana}}", name=f"contenido_{idioma}")
+        def ver_contenido(tema: str, pestana: str, request: Request):
+            if not sesion_actual(request):
+                return _error(401, MSG_SIN_SESION)
+            return servir_contenido(tema, pestana, idioma)
+
+    rutas_sitio("", "es")
+    rutas_sitio("/en", "en")
 
     # --- museo: solo lectura con enlace secreto (P-34) ---
     # Solo GET, sin cookies y sin tocar el almacén. Clave equivocada = 404, igual que una ruta

@@ -1,6 +1,8 @@
 """Páginas, contenido, encabezados y manifiesto (spec 05 §1). Anotaciones: F3."""
-from conftest import entrar
-from servidor.app import CSP_CONTENIDO, CSP_SITIO, ENCABEZADOS
+import json
+
+from conftest import entrar, nuevo_cliente
+from servidor.app import CSP_CONTENIDO, CSP_SITIO, ENCABEZADOS, crear_app
 
 
 def test_tema_o_pestana_inexistentes(cliente):
@@ -29,7 +31,7 @@ def test_sesion_devuelve_temas_en_orden_y_sin_rutas(cliente):
     temas = cliente.get("/api/sesion").json()["temas"]
     assert [t["id"] for t in temas] == ["logica", "alu", "fase-1"]
     assert [t["grupo"] for t in temas] == ["", "", "claude"]
-    assert temas[1]["secciones"] == [{"id": "general", "nombre": "General"}]
+    assert temas[1]["secciones"] == [{"id": "general", "nombre": "General", "en": {"nombre": "General"}}]
     assert "archivo" not in str(temas)
     assert temas[0]["pestanas"][1]["aviso"] == "En revisión"
 
@@ -68,3 +70,38 @@ def test_contenido_puede_cargar_three_del_propio_sitio(cliente):
         r = cliente.get(base + archivo)
         assert r.status_code == 200, archivo
         assert "javascript" in r.headers["content-type"], archivo
+
+
+# ---------- inglés con sesión (P-36) ----------
+
+def test_ingles_con_sesion_pide_login(cliente):
+    for ruta in ("/en", "/en/t/logica"):
+        r = cliente.get(ruta)
+        assert r.status_code == 302 and r.headers["location"] == "/en/login", ruta
+    assert cliente.get("/en/contenido/logica/practica").status_code == 401
+    assert cliente.get("/en/login").status_code == 200
+    assert cliente.get("/en/activar").status_code == 200
+
+
+def test_ingles_con_sesion_sirve_paginas_y_contenido(almacen, contenido, reloj):
+    m = json.loads((contenido / "manifiesto.json").read_text("utf-8"))
+    m["temas"][0]["pestanas"][0]["en"] = {"etiqueta": "Practice", "aviso": "", "sha256": "e1"}
+    (contenido / "manifiesto.json").write_text(json.dumps(m), "utf-8")
+    (contenido / "logica-practica.en.html").write_text("<p>practice</p>", "utf-8")
+    c = nuevo_cliente(crear_app(almacen, contenido, reloj=reloj))
+    entrar(c)
+    assert c.get("/en/login").headers["location"] == "/en"
+    assert c.get("/login").headers["location"] == "/"
+    assert c.get("/en").status_code == 200 and c.get("/en/t/logica").status_code == 200
+    assert c.get("/en/t/nada").status_code == 404
+    r = c.get("/en/contenido/logica/practica")
+    assert r.text == "<p>practice</p>" and r.headers["content-security-policy"] == CSP_CONTENIDO
+    assert c.get("/contenido/logica/practica").text == (contenido / "logica-practica.html").read_text("utf-8")
+
+
+def test_una_nota_vale_en_los_dos_idiomas(cliente):
+    """La API es una sola: la nota no depende del idioma en que se lee la lección (P-36)."""
+    entrar(cliente)
+    assert cliente.put("/api/anotaciones/logica/practica/s1", json={"texto": "hola"}).status_code == 200
+    cliente.get("/en/contenido/logica/practica")
+    assert [n["texto"] for n in cliente.get("/api/anotaciones/logica").json()["mias"]] == ["hola"]

@@ -2,7 +2,7 @@
 
 > El Escriba anota aquí, al cierre de sesión, cuando un concepto consolidado debería reflejarse en una
 > lección del sitio (`temas/…`). Cada entrada: fecha, tema del sitio, qué cambiar y por qué. Se atienden
-> en una rama aparte y entran con aprobación del estudiante.
+> en una rama aparte, siempre en los dos idiomas (`.html` y `.en.html`, P-36), y entran con aprobación del estudiante.
 
 ## 2026-11-22 · Mapa de la CPU (`temas/cpu/mapa.html`): la libreta tiene varias marcas
 

@@ -31,21 +31,21 @@
 </div>
 
 <!-- Para teclado y lectores de pantalla: abre el mismo diálogo que la esfera. -->
-<button type="button" id="abrir" class="boton boton-principal salto">Iniciar sesión</button>
+<button type="button" id="abrir" class="boton boton-principal salto" data-i18n>Iniciar sesión</button>
 
 <dialog id="credenciales" class="tarjeta" aria-labelledby="titulo-dialogo">
   <form id="form-login" method="dialog" novalidate>
     <h1 id="titulo-dialogo">chomsky-godel</h1>
-    <label class="campo"><span>Usuario</span>
+    <label class="campo"><span data-i18n>Usuario</span>
       <input id="correo" name="correo" type="email" autocomplete="username" required maxlength="254" placeholder="correo@ejemplo.org">
     </label>
-    <label class="campo"><span>Contraseña</span>
+    <label class="campo"><span data-i18n>Contraseña</span>
       <input id="contrasena" name="contrasena" type="password" autocomplete="current-password" required maxlength="256">
     </label>
     <p id="mensaje" class="mensaje" role="alert"></p>
     <div class="acciones">
-      <button type="button" id="cancelar" class="boton boton-texto">Volver</button>
-      <button type="submit" id="entrar" class="boton boton-principal">Iniciar sesión</button>
+      <button type="button" id="cancelar" class="boton boton-texto" data-i18n>Volver</button>
+      <button type="submit" id="entrar" class="boton boton-principal" data-i18n>Iniciar sesión</button>
     </div>
   </form>
 </dialog>

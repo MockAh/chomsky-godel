@@ -3,15 +3,21 @@
 // - Guardado automático: 800 ms tras dejar de escribir y al salir del campo; reintento cada 5 s;
 //   envío final con keepalive al cerrar; aviso del navegador si queda algo sin guardar.
 // - Si la sesión venció (401) se avisa y nunca se borra lo escrito.
-import { api, el } from '/estaticos/comun.js';
+// - Una sola nota por sección o elemento, se lea la lección en español o en inglés (P-36): el elemento
+//   se identifica por `titulo` (igual en .html y .en.html); `etiqueta` es solo el nombre que se muestra.
+import { api, el, t, dos, loc, LOCALE } from '/estaticos/comun.js';
 
 const ESPERA = 800;
 const REINTENTO = 5000;
 const MAX_TEXTO = 20000;
-const TIPOS = { ejercicio: 'este ejercicio', circuito: 'este circuito', pregunta: 'esta pregunta', lectura: 'esta lectura' };
-const MSG_401 = 'Tu sesión terminó y esto no se guardó. Copia tu texto, vuelve a entrar y pégalo aquí.';
+const TIPOS = dos(
+  { ejercicio: 'este ejercicio', circuito: 'este circuito', pregunta: 'esta pregunta', lectura: 'esta lectura' },
+  { ejercicio: 'this exercise', circuito: 'this circuit', pregunta: 'this question', lectura: 'this reading' });
+const NOMBRE_TIPO = dos({}, { ejercicio: 'exercise', circuito: 'circuit', pregunta: 'question', lectura: 'reading' });
+const MSG_401 = t('Tu sesión terminó y esto no se guardó. Copia tu texto, vuelve a entrar y pégalo aquí.');
 
-const fecha = (s) => new Date(s * 1000).toLocaleString('es-MX', { dateStyle: 'medium', timeStyle: 'short' });
+const fecha = (s) => new Date(s * 1000).toLocaleString(LOCALE, { dateStyle: 'medium', timeStyle: 'short' });
+const tipo = (x) => NOMBRE_TIPO[x] || x;
 const ruta = (...partes) => partes.map(encodeURIComponent).join('/');
 
 // ─────────────────────────────────────────────────────────────────────────
@@ -38,7 +44,7 @@ class Campo {
     this.estado = el('span', { clase: 'nota-estado', 'aria-live': 'polite' });
     this.textarea.addEventListener('input', () => {
       this.sucio = true;
-      this.mostrar('Sin guardar');
+      this.mostrar(t('Sin guardar'));
       this.alCambiar(this.textarea.value);
       this.programar(ESPERA);
     });
@@ -62,26 +68,26 @@ class Campo {
 
   async guardar() {
     if (!this.sucio || this.guardando) return;
-    if (sesionTerminada) { this.mostrar('No guardado: sesión terminada', 'error'); return; }
+    if (sesionTerminada) { this.mostrar(t('No guardado: sesión terminada'), 'error'); return; }
     this.guardando = true;
     const enviado = this.textarea.value;
-    this.mostrar('Guardando…');
+    this.mostrar(t('Guardando…'));
     try {
       const r = await fetch(this.url, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: this.cuerpo() });
       if (r.status === 401) {
         avisarSesion();
-        this.mostrar('No guardado: sesión terminada', 'error');
+        this.mostrar(t('No guardado: sesión terminada'), 'error');
         return;  // no se reintenta ni se borra
       }
       if (!r.ok) throw new Error(String(r.status));
       if (this.textarea.value === enviado) {
         this.sucio = false;
-        this.mostrar(`Guardado ${new Date().toLocaleTimeString('es-MX', { timeStyle: 'short' })}`, 'ok');
+        this.mostrar(`${dos('Guardado', 'Saved')} ${new Date().toLocaleTimeString(LOCALE, { timeStyle: 'short' })}`, 'ok');
       } else {
         this.programar(ESPERA);  // se siguió escribiendo mientras se guardaba
       }
     } catch {
-      this.mostrar('No se guardó; reintentando…', 'error');
+      this.mostrar(t('No se guardó; reintentando…'), 'error');
       this.programar(REINTENTO);
     } finally {
       this.guardando = false;
@@ -126,27 +132,38 @@ export async function iniciarAnotaciones({ tema, sesion, iframeDe }) {
   let pestanaActiva = null;
   const vistas = new Map();        // pestaña → { nodo, secciones: Map(seccion → {nodo, lista}) }
   const elementos = new Map();     // `${pestana}|${seccion}|${titulo}` → { campo, info, vista }
+  const nombreSeccion = (id) => { const s = tema.secciones.find((x) => x.id === id); return s ? loc(s, 'nombre') : ''; };
+  // Lo que se muestra: la etiqueta que anunció la lección; si aún no la anuncia, en inglés el nombre de la sección.
+  const nombreElemento = (info) => info.etiqueta || dos(info.titulo, nombreSeccion(info.seccion) || info.titulo);
   const elementoAnunciado = new Map();  // pestaña → info del último elemento anunciado
 
   const vistaElemento = (info, campo) => {
     const vista = el('div', { clase: 'nota-elemento' },
       el('div', { clase: 'nota-elemento-titulo' },
-        el('span', { texto: info.titulo }),
-        el('span', { clase: 'nota-meta', texto: [info.tipo, info.estado].filter(Boolean).join(' · ') })),
+        el('span', { clase: 'nota-elemento-nombre', texto: nombreElemento(info) }),
+        el('span', { clase: 'nota-meta', texto: [tipo(info.tipo), info.estado].filter(Boolean).join(' · ') })),
       el('p', { clase: 'nota-vista', texto: campo.textarea.value || '—' }),
-      el('button', { type: 'button', clase: 'boton boton-texto', texto: 'Editar', onclick: () => abrirElemento(info) }));
+      el('button', { type: 'button', clase: 'boton boton-texto', texto: t('Editar'), onclick: () => abrirElemento(info) }));
     return vista;
   };
 
   function registrarElemento(pid, info, texto = '') {
     const clave = `${pid}|${info.seccion}|${info.titulo}`;
-    if (elementos.has(clave)) return elementos.get(clave);
+    if (elementos.has(clave)) {
+      const previo = elementos.get(clave);
+      if (info.etiqueta && !previo.info.etiqueta) {  // la lección acaba de anunciar su nombre visible
+        previo.info.etiqueta = info.etiqueta;
+        previo.vista.querySelector('.nota-elemento-nombre').textContent = info.etiqueta;
+        previo.campo.textarea.setAttribute('aria-label', `${dos('Nota', 'Note')}: ${info.etiqueta}`);
+      }
+      return previo;
+    }
     const registro = { info, vista: null, campo: null };
     registro.campo = new Campo({
       url: `/api/anotaciones/${ruta(tema.id, pid, info.seccion)}/elemento`,
       extra: { titulo: info.titulo, tipo: info.tipo, estado: info.estado || '' },
       texto,
-      etiqueta: `Nota: ${info.titulo}`,
+      etiqueta: `${dos('Nota', 'Note')}: ${nombreElemento(info)}`,
       alCambiar: (v) => { registro.vista.querySelector('.nota-vista').textContent = v || '—'; },
     });
     registro.vista = vistaElemento(info, registro.campo);
@@ -163,17 +180,17 @@ export async function iniciarAnotaciones({ tema, sesion, iframeDe }) {
       const campo = new Campo({
         url: `/api/anotaciones/${ruta(tema.id, p.id, s.id)}`,
         texto: mia ? mia.texto : '',
-        etiqueta: `Nota de la sección ${s.nombre}`,
+        etiqueta: dos(`Nota de la sección ${s.nombre}`, `Note for section ${loc(s, 'nombre')}`),
       });
       const lista = el('div', { clase: 'notas-elementos' });
       const bloque = el('section', { clase: 'nota-seccion', id: `nota-${p.id}-${s.id}` },
-        el('h3', { texto: s.nombre }), campo.textarea, campo.estado, lista);
+        el('h3', { texto: loc(s, 'nombre') }), campo.textarea, campo.estado, lista);
 
       const previas = datos.anteriores.filter((n) => n.pestana === p.id && n.seccion === s.id);
-      if (previas.length) bloque.append(listaLectura(`Mis notas de versiones anteriores (${previas.length})`, previas));
+      if (previas.length) bloque.append(listaLectura(`${dos('Mis notas de versiones anteriores', 'My notes on earlier versions')} (${previas.length})`, previas));
       if (esAdmin) {
         const otras = datos.de_otros.filter((n) => n.pestana === p.id && n.seccion === s.id);
-        if (otras.length) bloque.append(listaLectura(`Notas de otras cuentas (${otras.length})`, otras, true));
+        if (otras.length) bloque.append(listaLectura(`${dos('Notas de otras cuentas', 'Notes from other accounts')} (${otras.length})`, otras, true));
       }
       secciones.set(s.id, { nodo: bloque, lista });
       nodo.append(bloque);
@@ -200,7 +217,7 @@ export async function iniciarAnotaciones({ tema, sesion, iframeDe }) {
   function mostrarPestana(pid) {
     for (const [id, v] of vistas) v.nodo.hidden = id !== pid;
     const p = tema.pestanas.find((x) => x.id === pid);
-    subtitulo.textContent = p ? `${p.etiqueta} · ${p.version}` : '';
+    subtitulo.textContent = p ? `${loc(p, 'etiqueta')} · ${p.version}` : '';
   }
 
   function abrirCajon(seccion) {
@@ -230,9 +247,8 @@ export async function iniciarAnotaciones({ tema, sesion, iframeDe }) {
 
   function abrirElemento(info) {
     const registro = registrarElemento(pestanaActiva, info);
-    dlgTitulo.textContent = info.titulo;
-    dlgMeta.textContent = [info.tipo, info.estado, tema.secciones.find((s) => s.id === info.seccion)?.nombre]
-      .filter(Boolean).join(' · ');
+    dlgTitulo.textContent = nombreElemento(registro.info);
+    dlgMeta.textContent = [tipo(info.tipo), info.estado, nombreSeccion(info.seccion)].filter(Boolean).join(' · ');
     dlgCampo.replaceChildren(registro.campo.textarea, registro.campo.estado);
     dialogo.showModal();
     registro.campo.textarea.focus();
@@ -246,7 +262,7 @@ export async function iniciarAnotaciones({ tema, sesion, iframeDe }) {
   function actualizarFlotante() {
     const info = elementoAnunciado.get(pestanaActiva);
     flotante.hidden = !info;
-    if (info) flotante.textContent = `Anotar ${TIPOS[info.tipo]}`;
+    if (info) flotante.textContent = `${dos('Anotar', 'Note on')} ${TIPOS[info.tipo]}`;
   }
 
   // Contrato postMessage: solo del mismo origen y del iframe de una pestaña anotable
@@ -262,7 +278,11 @@ export async function iniciarAnotaciones({ tema, sesion, iframeDe }) {
     } else if (d.tipo === 'elemento') {
       if (!texto(d.titulo, 200) || !d.titulo.trim() || !(d.clase in TIPOS)) return;
       if (d.estado !== undefined && !texto(d.estado, 40)) return;
-      elementoAnunciado.set(p.id, { seccion: d.seccion, titulo: d.titulo.trim(), tipo: d.clase, estado: d.estado || '' });
+      if (d.etiqueta !== undefined && !texto(d.etiqueta, 200)) return;
+      const info = { seccion: d.seccion, titulo: d.titulo.trim(), tipo: d.clase, estado: d.estado || '',
+        etiqueta: (d.etiqueta || '').trim() };
+      elementoAnunciado.set(p.id, info);
+      if (elementos.has(`${p.id}|${info.seccion}|${info.titulo}`)) registrarElemento(p.id, info);
       actualizarFlotante();
     }
   });

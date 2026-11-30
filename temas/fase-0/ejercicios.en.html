@@ -227,11 +227,11 @@
 </div>
 
 <nav class="tabs" role="tablist">
-  <button class="tab-btn active" role="tab" data-target="t1" data-seccion="s1" data-titulo="Fase 0 · Ejercicios de lógica"><span class="num">I.</span><span class="name">Logic</span><span class="marker">→</span></button>
-  <button class="tab-btn" role="tab" data-target="t2" data-seccion="s2" data-titulo="Fase 0 · Ejercicios de bases"><span class="num">II.</span><span class="name">Bases</span><span class="marker">→</span></button>
-  <button class="tab-btn" role="tab" data-target="t3" data-seccion="s3" data-titulo="Fase 0 · Ejercicios de aritmética"><span class="num">III.</span><span class="name">Arithmetic</span><span class="marker">→</span></button>
-  <button class="tab-btn" role="tab" data-target="t4" data-seccion="s4" data-titulo="Fase 0 · Ejercicios de texto y memoria"><span class="num">IV.</span><span class="name">Text and memory</span><span class="marker">→</span></button>
-  <button class="tab-btn" role="tab" data-target="t5" data-seccion="s5" data-titulo="Fase 0 · Ejercicios de transistores"><span class="num">V.</span><span class="name">Transistors</span><span class="marker">→</span></button>
+  <button class="tab-btn active" role="tab" data-target="t1" data-seccion="s1" data-titulo="Fase 0 · Ejercicios de lógica" data-etiqueta="Phase 0 · Logic exercises"><span class="num">I.</span><span class="name">Logic</span><span class="marker">→</span></button>
+  <button class="tab-btn" role="tab" data-target="t2" data-seccion="s2" data-titulo="Fase 0 · Ejercicios de bases" data-etiqueta="Phase 0 · Base exercises"><span class="num">II.</span><span class="name">Bases</span><span class="marker">→</span></button>
+  <button class="tab-btn" role="tab" data-target="t3" data-seccion="s3" data-titulo="Fase 0 · Ejercicios de aritmética" data-etiqueta="Phase 0 · Arithmetic exercises"><span class="num">III.</span><span class="name">Arithmetic</span><span class="marker">→</span></button>
+  <button class="tab-btn" role="tab" data-target="t4" data-seccion="s4" data-titulo="Fase 0 · Ejercicios de texto y memoria" data-etiqueta="Phase 0 · Text and memory exercises"><span class="num">IV.</span><span class="name">Text and memory</span><span class="marker">→</span></button>
+  <button class="tab-btn" role="tab" data-target="t5" data-seccion="s5" data-titulo="Fase 0 · Ejercicios de transistores" data-etiqueta="Phase 0 · Transistor exercises"><span class="num">V.</span><span class="name">Transistors</span><span class="marker">→</span></button>
 </nav>
 
 <!-- ===== I. LÓGICA ===== -->
@@ -505,7 +505,7 @@
   function avisar(btn) {
     if (window.parent === window) return;
     parent.postMessage({ tipo: 'elemento', seccion: btn.dataset.seccion, titulo: btn.dataset.titulo,
-                         clase: 'lectura' }, location.origin);
+                         etiqueta: btn.dataset.etiqueta, clase: 'lectura' }, location.origin);
   }
   buttons.forEach(btn => {
     btn.addEventListener('click', () => {

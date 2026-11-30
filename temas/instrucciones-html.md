@@ -94,7 +94,8 @@ Si el archivo viene de fuera, al copiarlo a `temas/` Claude:
 ## 4. Lo que hace Claude para subirlo
 
 1. Crea una **rama** para el cambio.
-2. Si es una pestaña nueva, la agrega a `sitio/temas.json`. Si ya existía, **sube su `version`**
+2. Si es una pestaña nueva, la agrega a `sitio/temas.json` con su versión en inglés (§5). Si ya existía,
+   actualiza también el `.en.html` y **sube su `version`**
    (`v0.2` → `v0.3`). Así las anotaciones viejas quedan como «anteriores».
 3. Corre `revisar_html.py` y las pruebas (`cd sitio && .venv/bin/python -m pytest -q`).
    El armado se **niega** a construir si algún HTML rompe estas reglas.
@@ -104,22 +105,31 @@ Si el archivo viene de fuera, al copiarlo a `temas/` Claude:
 
 ---
 
-## 5. Versión en inglés (solo en el museo, P-35)
+## 5. Siempre en los dos idiomas (P-35, P-36)
 
-El museo (`/m/<clave>/`) tiene botón **English / Español**. Cada pestaña puede tener su versión en inglés:
+Todo el contenido es **bilingüe**: el sitio con login (`/` y `/en/`) y el museo (`/m/<clave>/` y
+`/m/<clave>/en/`) toman lo mismo de un solo núcleo, `sitio/temas.json` + `temas/`. El armado **se niega**
+si falta el inglés de algo. Vale igual para las pestañas de temas y para las «Lecciones de Claude» de
+cada Fase (P-24): cuando una Fase nueva o un pendiente de `estudio/pendientes-contenido.md` se forja como
+HTML, se forjan los dos archivos juntos.
 
-1. Copia el archivo con `.en` antes de `.html`: `temas/alu/practica.html` → `temas/alu/practica.en.html`.
-2. Traduce los textos (también los que están dentro del JavaScript: etiquetas, tooltips, mensajes),
-   pon `<html lang="en">` y deja igual todo lo demás. Términos técnicos en su forma estándar en inglés.
+1. Junto a cada `temas/<tema>/<pestaña>.html` va su `temas/<tema>/<pestaña>.en.html`.
+2. Para hacerlo: copia el archivo, traduce los textos (también los que están dentro del JavaScript:
+   etiquetas, tooltips, mensajes), pon `<html lang="en">` y deja igual todo lo demás. Términos técnicos
+   en su forma estándar en inglés.
 3. Cumple las mismas reglas de §2 (`revisar_html.py` también revisa el `.en.html`).
-4. Claude lo declara en `sitio/temas.json`, dentro de la pestaña:
+4. En `sitio/temas.json`, cada tema, pestaña y sección lleva su bloque `"en"`:
    ```json
-   "en": {"etiqueta": "Practice", "archivo": "temas/alu/practica.en.html"}
+   {"id": "alu", "corto": "ALU", "nombre": "Unidad aritmético-lógica",
+    "en": {"corto": "ALU", "nombre": "Arithmetic logic unit"},
+    "secciones": [{"id": "s1", "nombre": "Complemento a dos", "en": {"nombre": "Two's complement"}}],
+    "pestanas": [{"id": "practica", "etiqueta": "Práctica", "archivo": "temas/alu/practica.html", "version": "v0.2",
+                  "en": {"etiqueta": "Practice", "archivo": "temas/alu/practica.en.html"}}]}
    ```
-   Si la pestaña aún no tiene `archivo` en inglés, el museo en inglés muestra la de español con la etiqueta
-   «Spanish only».
-
-Si cambias la versión en español, conviene cambiar también la inglesa (las dos comparten `version`).
+5. Los dos archivos comparten `version`: si cambias uno, cambia el otro y sube la versión.
+6. Si la lección anuncia elementos (§6), el `data-titulo` (la clave de la nota) es **idéntico** en los dos
+   archivos —en español— y el `.en.html` añade `data-etiqueta` con el nombre en inglés. Así una nota es
+   la misma, se lea la lección en el idioma que se lea. El armado comprueba que coincidan.
 
 ---
 
@@ -132,6 +142,9 @@ puede avisarle con `postMessage` (detalle en `docs/plantilla-sitio-estudio/03-co
 parent.postMessage({ tipo: "seccion", seccion: "s2" }, location.origin);
 parent.postMessage({ tipo: "elemento", seccion: "s2", titulo: "Ejercicio 4: XOR con NAND",
                      clase: "ejercicio", estado: "resuelto" }, location.origin);
+// en el .en.html: el mismo titulo (es la clave) y, además, el nombre que se muestra
+parent.postMessage({ tipo: "elemento", seccion: "s2", titulo: "Ejercicio 4: XOR con NAND",
+                     etiqueta: "Exercise 4: XOR from NAND", clase: "ejercicio" }, location.origin);
 ```
 
 `seccion` debe ser una de las del tema en `sitio/temas.json`. Si la lección no envía nada, igual funciona:

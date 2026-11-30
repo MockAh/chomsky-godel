@@ -225,9 +225,9 @@
 <span class="estado curso">In progress · no sessions yet</span>
 
 <nav class="tabs" role="tablist">
-  <button class="tab-btn active" role="tab" data-target="t1" data-seccion="s1" data-titulo="Fase 2 · El plan"><span class="num">I.</span><span class="name">The plan</span><span class="marker">→</span></button>
-  <button class="tab-btn" role="tab" data-target="t2" data-seccion="s2" data-titulo="Fase 2 · Los siete temas"><span class="num">II.</span><span class="name">The seven topics</span><span class="marker">→</span></button>
-  <button class="tab-btn" role="tab" data-target="t3" data-seccion="s3" data-titulo="Fase 2 · Lo que viene de la Fase 1"><span class="num">III.</span><span class="name">What comes from Phase 1</span><span class="marker">→</span></button>
+  <button class="tab-btn active" role="tab" data-target="t1" data-seccion="s1" data-titulo="Fase 2 · El plan" data-etiqueta="Phase 2 · The plan"><span class="num">I.</span><span class="name">The plan</span><span class="marker">→</span></button>
+  <button class="tab-btn" role="tab" data-target="t2" data-seccion="s2" data-titulo="Fase 2 · Los siete temas" data-etiqueta="Phase 2 · The seven topics"><span class="num">II.</span><span class="name">The seven topics</span><span class="marker">→</span></button>
+  <button class="tab-btn" role="tab" data-target="t3" data-seccion="s3" data-titulo="Fase 2 · Lo que viene de la Fase 1" data-etiqueta="Phase 2 · What carries over from Phase 1"><span class="num">III.</span><span class="name">What comes from Phase 1</span><span class="marker">→</span></button>
 </nav>
 
 <!-- ===== I. EL PLAN ===== -->
@@ -303,7 +303,7 @@
   function avisar(btn) {
     if (window.parent === window) return;
     parent.postMessage({ tipo: 'elemento', seccion: btn.dataset.seccion, titulo: btn.dataset.titulo,
-                         clase: 'lectura' }, location.origin);
+                         etiqueta: btn.dataset.etiqueta, clase: 'lectura' }, location.origin);
   }
   buttons.forEach(btn => {
     btn.addEventListener('click', () => {
