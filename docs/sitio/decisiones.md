@@ -58,3 +58,4 @@ Registro de decisiones tomadas al construir el sitio desde las specs v0.2
 | 2026-11-25 | `sitio-00002-h8h` (F8: P-7, ALU, CPU, Lógica booleana v0.2) | `sitio:153809b` | Guillermo, en el chat |
 | 2026-11-26 | `sitio-00003-x4p` (museo, P-34) y `sitio-00004-sbt` (solo `MUSEO_HUELLA`, con `museo.py abrir`) | `sitio:86c2734` | Guillermo, en el chat |
 | 2026-11-26 | `sitio-00005-bxz` (museo en inglés, P-35; `MUSEO_HUELLA` se conservó al desplegar) | `sitio:28e83b8` | Guillermo, en el chat |
+| 2026-11-30 | `sitio-00006-k2l` (admin en inglés, P-36; barra del teléfono y Three.js en caché, P-37; Mapa de la CPU vertical, P-38; `MUSEO_HUELLA` se conservó) | `sitio:97d8a5c` | Guillermo, en el chat |
