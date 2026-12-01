@@ -198,3 +198,7 @@ body.con-cajon .flotante { right: calc(min(440px, 100vw) + 24px); }
   body.con-cajon .flotante { right: 16px; }
   .flotante { right: 16px; bottom: 16px; }
 }
+
+/* «Ver la esfera» (P-40): junto a la marca, en «Elige un tema» */
+.ir-esfera { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; }
+@media (max-width: 640px) { .ir-esfera { font-size: 16px; letter-spacing: 0; padding: 2px 6px; } }

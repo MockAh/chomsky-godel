@@ -75,7 +75,7 @@ def test_contenido_puede_cargar_three_del_propio_sitio(cliente):
 # ---------- inglés con sesión (P-36) ----------
 
 def test_ingles_con_sesion_pide_login(cliente):
-    for ruta in ("/en", "/en/t/logica"):
+    for ruta in ("/en", "/en/t/logica", "/en/esfera"):
         r = cliente.get(ruta)
         assert r.status_code == 302 and r.headers["location"] == "/en/login", ruta
     assert cliente.get("/en/contenido/logica/practica").status_code == 401
@@ -93,6 +93,7 @@ def test_ingles_con_sesion_sirve_paginas_y_contenido(almacen, contenido, reloj):
     assert c.get("/en/login").headers["location"] == "/en"
     assert c.get("/login").headers["location"] == "/"
     assert c.get("/en").status_code == 200 and c.get("/en/t/logica").status_code == 200
+    assert c.get("/esfera").status_code == 200 and c.get("/en/esfera").status_code == 200  # P-40
     assert c.get("/en/t/nada").status_code == 404
     r = c.get("/en/contenido/logica/practica")
     assert r.text == "<p>practice</p>" and r.headers["content-security-policy"] == CSP_CONTENIDO
@@ -118,3 +119,13 @@ def test_three_se_guarda_y_se_comprime(cliente):
     assert cliente.get("/estaticos/vendor/no-existe.js").headers["cache-control"] == "no-store"
     r = cliente.get("/estaticos/comun.js", headers={"Accept-Encoding": "gzip"})
     assert r.headers["cache-control"] == "no-store" and "content-encoding" not in r.headers
+
+
+def test_esfera_con_sesion(cliente):
+    """/esfera muestra la esfera de la entrada sin cerrar la sesión; sin sesión manda al login (P-40)."""
+    r = cliente.get("/esfera")
+    assert r.status_code == 302 and r.headers["location"] == "/login"
+    entrar(cliente)
+    r = cliente.get("/esfera")
+    assert r.status_code == 200 and "escena" in r.text
+    assert cliente.get("/api/sesion").status_code == 200  # la sesión sigue abierta

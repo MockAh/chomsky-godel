@@ -213,6 +213,13 @@ def crear_app(almacen, dir_contenido, reloj: Callable[[], float] = time.time,
                 return RedirectResponse(inicio, status_code=302)
             return pagina("login.html")
 
+        @app.get(f"{prefijo}/esfera", name=f"esfera_{idioma}")
+        def ver_esfera(request: Request):
+            """La esfera de la entrada, con sesión abierta: el clic vuelve directo a los temas (P-40)."""
+            if not sesion_actual(request):
+                return RedirectResponse(f"{prefijo}/login", status_code=302)
+            return pagina("login.html")
+
         @app.get(f"{prefijo}/activar", name=f"activar_{idioma}")
         def ver_activar():
             return pagina("activar.html")

@@ -33,6 +33,7 @@ const EN = {
   'Cargando…': 'Loading…',
   // cuenta y entrada
   'Iniciar sesión': 'Sign in',
+  'Ver la esfera': 'View the sphere',
   Usuario: 'Username',
   Contraseña: 'Password',
   Volver: 'Back',

@@ -1,6 +1,7 @@
 // Pantalla de entrada: espacio 3D navegable con una esfera al centro.
 // Clic en la esfera → diálogo de credenciales → POST /api/login.
-// En el museo (/m/<clave>, P-34) el clic se salta el diálogo y vuela directo a los temas.
+// En el museo (/m/<clave>, P-34) y en /esfera con la sesión abierta (P-40) el clic se salta el diálogo
+// y vuela directo a los temas.
 import * as THREE from '/estaticos/vendor/three-0.160.0/three.module.min.js';
 import { MUSEO, INICIO, t, dos, traducirPagina, enlaceIdioma, idiomaRecordado, mensajeServidor } from '/estaticos/comun.js';
 
@@ -12,7 +13,8 @@ const mensaje = document.getElementById('mensaje');
 const botonEntrar = document.getElementById('entrar');
 const reducirMovimiento = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-const museo = MUSEO;
+const conSesion = /\/esfera\/?$/.test(location.pathname);  // el servidor ya comprobó la sesión
+const museo = MUSEO || conSesion;  // sin diálogo: el clic vuela a los temas
 const destino = INICIO;
 let alEntrar = () => { location.replace(destino); };  // la escena 3D lo reemplaza por un vuelo
 

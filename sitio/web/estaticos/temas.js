@@ -3,6 +3,7 @@
 import { cargarSesion, iniciarCuenta, el, t, loc, soloEs, BASE } from '/estaticos/comun.js';
 
 iniciarCuenta();
+document.getElementById('ir-esfera').href = `${BASE}/esfera`;
 const sesion = await cargarSesion();
 document.title = `chomsky-godel · ${t('Temas')}`;
 const lista = document.getElementById('temas');
