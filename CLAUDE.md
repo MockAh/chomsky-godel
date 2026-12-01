@@ -55,7 +55,7 @@ Formato por defecto en sesiones de estudio: respuestas cortas, aptas para pantal
 Hecho: sitio F0–F6 (servidor, front con login 3D, anotaciones), capa de estudio (`estudio/`, skills),
 herramientas de retos (paso 2) y Fase 1 del estudio cerrada (2026-11-23; sigue Fase 2, C). Plan acordado con el estudiante, en orden:
 
-1. **Paso 3 · GitHub privado (P-20, P-22, P-23): hecho el 2026-11-23.** Repo privado
+1. **Paso 3 · GitHub (P-20, P-22, P-23): hecho el 2026-11-23.** Repo **público** (P-39, 2026-11-30: todo lo versionado se escribe como público)
    `MockAh/chomsky-godel`, autor «Guillermo» + noreply (config local). P-22: el `push` usa un token clásico en
    `~/.git-credentials`; el estudiante decidió conservarlo y autoriza el `push` desde Claude (el modo automático de Claude Code lo
    bloquea: el estudiante corre `! git push origin main`). No usar `gh auth login`.
