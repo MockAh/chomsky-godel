@@ -26,7 +26,7 @@ const EN = {
   'Solo en español': 'Spanish only',
   'CLIC EN LA ESFERA PARA ENTRAR': 'CLICK THE SPHERE TO ENTER',
   'ARRASTRAR: MIRAR · SCROLL: AVANZAR': 'DRAG: LOOK · SCROLL: MOVE',
-  'ARRASTRAR: MIRAR · FLECHAS: MOVER': 'DRAG: LOOK · ARROWS: MOVE',
+  'ARRASTRAR: MIRAR · FLECHAS Y + −: MOVER': 'DRAG: LOOK · ARROWS AND + −: MOVE',
   'Volver al centro': 'Back to center',
   Entrar: 'Enter',
   Cuenta: 'Account',
@@ -34,6 +34,8 @@ const EN = {
   // cuenta y entrada
   'Iniciar sesión': 'Sign in',
   'Ver la esfera': 'View the sphere',
+  'Acercar': 'Zoom in',
+  'Alejar': 'Zoom out',
   Usuario: 'Username',
   Contraseña: 'Password',
   Volver: 'Back',

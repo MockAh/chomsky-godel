@@ -94,7 +94,7 @@ if (!renderer) {
 
 function iniciarEscena(renderer) {
   if (matchMedia('(pointer: coarse)').matches) {
-    document.querySelector('#hud .hud-sec').textContent = t('ARRASTRAR: MIRAR · FLECHAS: MOVER');
+    document.querySelector('#hud .hud-sec').textContent = t('ARRASTRAR: MIRAR · FLECHAS Y + −: MOVER');
   }
   const contenedor = document.getElementById('escena');
   const lienzo = renderer.domElement;
@@ -230,6 +230,23 @@ function iniciarEscena(renderer) {
     for (const ev of ['pointerup', 'pointerleave', 'pointercancel']) el.addEventListener(ev, soltarBtn);
   }
 
+  // Acercar / alejar: mientras se presiona, avanza (o retrocede) hacia donde se mira, como el scroll
+  let zoom = 0;
+  const ZOOM_PASO = 0.006, ZOOM_MAX = 0.3;  // suave: un toque ≈ 1 unidad, 0,6 s ≈ 5
+  for (const [id, sentido] of [['btn-acercar', 1], ['btn-alejar', -1]]) {
+    const el = document.getElementById(id);
+    el.addEventListener('pointerdown', (e) => { e.preventDefault(); zoom = sentido; el.classList.add('presionado'); });
+    for (const ev of ['pointerup', 'pointerleave', 'pointercancel']) {
+      el.addEventListener(ev, () => { if (zoom === sentido) zoom = 0; el.classList.remove('presionado'); });
+    }
+  }
+  // Con teclado: «+» acerca y «−» aleja, un empujón como una vuelta de la rueda
+  addEventListener('keydown', (e) => {
+    if (dialogo.open || e.target !== document.body) return;
+    const s = e.key === '+' || e.key === '=' ? 1 : e.key === '-' ? -1 : 0;
+    if (s) velocidad = Math.max(-VEL_MAX, Math.min(VEL_MAX, velocidad + s * EMPUJE));
+  });
+
   // Volver al centro: la esfera siempre se puede encontrar
   let regreso = null;
   document.getElementById('btn-centro').addEventListener('click', () => {
@@ -277,6 +294,7 @@ function iniciarEscena(renderer) {
       camera.position.lerpVectors(vuelo.desde, esfera.position, k * 0.92);
       camera.lookAt(esfera.position);
     } else if (!regreso) {
+      if (zoom) velocidad = Math.max(-ZOOM_MAX, Math.min(ZOOM_MAX, velocidad + zoom * ZOOM_PASO));
       adelante.set(0, 0, -1).applyEuler(camera.rotation);
       camera.position.addScaledVector(adelante, velocidad);
       velocidad *= AMORT_MOV;
