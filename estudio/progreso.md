@@ -7,7 +7,8 @@
 ## Estado actual
 
 - **Fase actual:** 2 — El lenguaje del sistema: C. Plan aprobado el 2026-11-23 (`fases/fase-2.md`).
-- **Último tema:** ninguno de Fase 2 todavía.
+- **Último tema:** ninguno de Fase 2 todavía. Última sesión: Tutor Maestro 2026-12-03 (repaso de Fase 1:
+  Harvard modificado; `rip` apunta a la siguiente instrucción).
 - **Siguiente sesión:** Fase 2, tema 1 (de C a Assembly: `gcc -S -O0`, `objdump`). Escritorio (WSL) para
   compilar; requiere `gcc` (verificar que esté instalado).
 - **Nivel de dificultad actual:** alto al cierre de Fase 1 (escribe solo un bucle con indirección).
@@ -35,6 +36,9 @@
   sumó a la pieza en vez de al estante. Lo resolvió con direcciones concretas en hexadecimal. Clave para
   punteros (Fase 2, tema 3).
 - **Lectura de ZF** (2026-11-23): la lee como «son iguales» aun tras `dec`; matizado: «la última cuenta dio 0».
+- **`rip` y «la primera línea»** (2026-12-03): mezclaba el punto de entrada con el primer byte de cada
+  instrucción; aclarado (en x86-64, durante la ejecución `rip` ya apunta a la siguiente). Útil para
+  `call`/`ret` y direcciones de retorno.
 - Siguen abiertos de Fase 1: finitud, «el hardware se recupera solo», SF y CF sin ejercicio propio.
 
 ### Registro de Fase 1

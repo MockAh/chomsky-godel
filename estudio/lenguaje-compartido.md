@@ -15,6 +15,7 @@
 | La hoja de instrucciones | El código del programa, en memoria |
 | El dedo sobre el renglón | `rip` |
 | La mano que sostiene el renglón | Registro de instrucción (IR), invisible al programador |
+| Mientras la mano trabaja un renglón, el **dedo ya está en el siguiente** (2026-12-03) | En x86-64, durante la ejecución `rip` = dirección de la instrucción siguiente |
 | Los 16 huecos de la mesa | Registros de propósito general (16 × 8 bytes = 128 bytes) |
 | La libreta al margen | `rflags` (en Fase 1: ZF) |
 | La repisa pegada a la mesa | Caché L1 (separada: hoja = L1i, piezas = L1d) |
