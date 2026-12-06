@@ -243,7 +243,7 @@
   <p>Para pasar del papel a la máquina hacen falta tres piezas, y comprobar que el procesador es de verdad x86-64, la arquitectura que se estudió.</p>
   <ul class="props">
     <li><strong>nasm</strong> el ensamblador: traduce la hoja escrita en palabras (<code>mov rax, 60</code>) a bytes de máquina.</li>
-    <li><strong>ld</strong> el enlazador (viene en <code>binutils</code>): empaqueta esos bytes en un ejecutable.</li>
+    <li><strong>ld</strong> el enlazador, en el taller <em>el encuadernador</em> (viene en <code>binutils</code>): encuaderna esos bytes en un ejecutable y escribe en la portada dónde empezar. Trabaja antes de que abra el taller.</li>
     <li><strong>gdb</strong> el depurador: detiene la CPU entre renglón y renglón para mirar los registros.</li>
   </ul>
   <pre class="code">uname -m                 <span class="c"># debe decir x86_64</span>
@@ -298,7 +298,7 @@ GNU gdb (Ubuntu 15.1-1ubuntu1~24.04.1) 15.1</pre>
     <dt>¿Qué es <code>section .text</code>?</dt>
     <dd>La zona del almacén donde va la hoja de instrucciones. <code>.data</code> = piezas con valor inicial (se usa en la mini-tarea 5). Hoja y piezas en el mismo almacén, en estantes distintos: von Neumann.</dd>
     <dt>¿Qué son <code>_start:</code> y <code>global _start</code>?</dt>
-    <dd><code>_start:</code> es una etiqueta, una nota al margen: «aquí empieza». <code>global</code> la hace visible para que <code>ld</code> sepa dónde poner el dedo al arrancar.</dd>
+    <dd><code>_start:</code> es una etiqueta, una nota al margen: «aquí empieza». <code>global</code> la hace visible para que el encuadernador (<code>ld</code>) anote en la portada dónde empezar; al arrancar, el dueño lee esa portada y pone ahí el dedo.</dd>
     <dt>¿El SO es el Carpintero?</dt>
     <dd>No. Carpintero + Maestro Mayor = CPU. El SO es el <em>dueño del taller</em>: decide qué hoja entra, asigna estantes, pone el dedo en <code>_start</code> y, con <code>syscall</code>, cierra el taller.</dd>
     <dt>¿La libreta guarda el resultado?</dt>

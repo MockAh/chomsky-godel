@@ -243,7 +243,7 @@
   <p>Going from paper to the machine takes three pieces, plus checking that the processor really is x86-64, the architecture that was studied.</p>
   <ul class="props">
     <li><strong>nasm</strong> the assembler: translates the sheet written in words (<code>mov rax, 60</code>) into machine bytes.</li>
-    <li><strong>ld</strong> the linker (it comes in <code>binutils</code>): packs those bytes into an executable.</li>
+    <li><strong>ld</strong> the linker, in the workshop <em>the bookbinder</em> (it comes in <code>binutils</code>): binds those bytes into an executable and writes on the cover where to start. It works before the workshop opens.</li>
     <li><strong>gdb</strong> the debugger: stops the CPU between one line and the next to look at the registers.</li>
   </ul>
   <pre class="code">uname -m                 <span class="c"># should print x86_64</span>
@@ -298,7 +298,7 @@ GNU gdb (Ubuntu 15.1-1ubuntu1~24.04.1) 15.1</pre>
     <dt>What is <code>section .text</code>?</dt>
     <dd>The area of the storeroom where the instruction sheet goes. <code>.data</code> = pieces with an initial value (used in mini-task 5). Sheet and pieces in the same storeroom, on different shelves: von Neumann.</dd>
     <dt>What are <code>_start:</code> and <code>global _start</code>?</dt>
-    <dd><code>_start:</code> is a label, a note in the margin: «it starts here». <code>global</code> makes it visible so that <code>ld</code> knows where to put the finger at startup.</dd>
+    <dd><code>_start:</code> is a label, a note in the margin: «it starts here». <code>global</code> makes it visible so that the bookbinder (<code>ld</code>) writes on the cover where to start; at startup, the owner reads that cover and puts the finger there.</dd>
     <dt>Is the OS the Carpenter?</dt>
     <dd>No. Carpenter + Master Builder = CPU. The OS is the <em>owner of the workshop</em>: it decides which sheet comes in, assigns shelves, puts the finger on <code>_start</code> and, with <code>syscall</code>, closes the workshop.</dd>
     <dt>Does the notebook store the result?</dt>

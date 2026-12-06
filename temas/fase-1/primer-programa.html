@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Primer programa por la radiografía</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  /* Misma familia visual que «Radiografía de una computadora» (temas/cpu/mapa.html), Placa 01.
+     Este archivo es la Placa 02: el mismo camino de datos, recorrido por el primer programa. */
+  :root{
+    --plate:      #0A1E31;
+    --plate-deep: #071827;
+    --panel:      #0F2B42;
+    --rule:       #1C3D5A;
+    --rule-soft:  #16334C;
+    --comb:       #7BE6DC;
+    --comb-dim:   #2C6E70;
+    --comb-fill:  rgba(123,230,220,.10);
+    --state:      #F2B441;
+    --state-dim:  #7A5A21;
+    --state-fill: rgba(242,180,65,.10);
+    --owner:      #EE8FB4;
+    --owner-dim:  #7A3D57;
+    --owner-fill: rgba(238,143,180,.10);
+    --ink:        #DDEAF4;
+    --ink-soft:   #90AFC7;
+    --ink-faint:  #5F809A;
+  }
+
+  *{box-sizing:border-box}
+  html{ -webkit-text-size-adjust:100%; }
+
+  body{
+    margin:0;
+    background:
+      radial-gradient(1100px 700px at 50% -10%, #123A55 0%, transparent 60%),
+      var(--plate);
+    color:var(--ink);
+    font-family:"IBM Plex Serif",Georgia,serif;
+    font-size:16px;
+    line-height:1.65;
+    padding:0 0 96px;
+  }
+  code{font-family:"IBM Plex Mono",monospace; font-size:.9em; color:var(--ink)}
+
+  .plate-grid{
+    position:fixed; inset:0; pointer-events:none; z-index:0;
+    background-image:
+      linear-gradient(to right, var(--rule-soft) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--rule-soft) 1px, transparent 1px);
+    background-size:64px 64px;
+    opacity:.30;
+    mask-image:radial-gradient(1000px 800px at 50% 20%, #000 0%, transparent 78%);
+    -webkit-mask-image:radial-gradient(1000px 800px at 50% 20%, #000 0%, transparent 78%);
+  }
+
+  .wrap{position:relative; z-index:1; max-width:1180px; margin:0 auto; padding:0 24px}
+
+  /* ---------- header ---------- */
+  header{padding:76px 0 40px; border-bottom:1px solid var(--rule)}
+  .eyebrow{
+    font-family:"IBM Plex Mono",monospace;
+    font-size:11.5px; letter-spacing:.22em; text-transform:uppercase;
+    color:var(--ink-faint); margin:0 0 20px;
+    display:flex; gap:14px; align-items:center; flex-wrap:wrap;
+  }
+  .eyebrow span:not(:last-child)::after{content:" ／"; color:var(--rule)}
+  h1{
+    font-family:"IBM Plex Sans Condensed",sans-serif;
+    font-weight:700; font-size:clamp(2.6rem,7.2vw,4.6rem);
+    line-height:.96; letter-spacing:-.02em; margin:0 0 22px;
+  }
+  h1 em{font-style:normal; color:var(--comb)}
+  .standfirst{
+    font-size:clamp(1rem,2.2vw,1.16rem); color:var(--ink-soft);
+    max-width:64ch; margin:0 0 34px;
+  }
+  .standfirst b{color:var(--ink); font-weight:500}
+
+  .legend{display:grid; grid-template-columns:repeat(3,1fr); gap:18px; max-width:980px}
+  .legend-item{border-left:2px solid var(--rule); padding:2px 0 2px 16px}
+  .legend-item.is-comb{border-left-color:var(--comb)}
+  .legend-item.is-state{border-left-color:var(--state)}
+  .legend-item.is-owner{border-left-color:var(--owner)}
+  .legend-key{
+    font-family:"IBM Plex Mono",monospace; font-size:11.5px;
+    letter-spacing:.16em; text-transform:uppercase; margin-bottom:5px;
+  }
+  .is-comb .legend-key{color:var(--comb)}
+  .is-state .legend-key{color:var(--state)}
+  .is-owner .legend-key{color:var(--owner)}
+  .legend-item p{margin:0; font-size:14.5px; color:var(--ink-soft); line-height:1.5}
+
+  /* ---------- the source file ---------- */
+  .fuente{margin:44px 0 10px}
+  .fuente h2, .closer h2{
+    font-family:"IBM Plex Sans Condensed",sans-serif; font-weight:700;
+    font-size:clamp(1.5rem,3.4vw,2.1rem); letter-spacing:-.01em; margin:0 0 14px;
+  }
+  .fuente > p{color:var(--ink-soft); max-width:68ch; margin:0 0 20px}
+  .fuente > p b{color:var(--ink); font-weight:500}
+
+  /* ---------- sticky step bar ---------- */
+  .barra{
+    position:sticky; top:0; z-index:5;
+    display:flex; gap:10px; flex-wrap:wrap; align-items:center;
+    padding:14px 0 12px; margin:18px 0 18px;
+    background:linear-gradient(180deg, var(--plate) 82%, rgba(10,30,49,0));
+  }
+  button.ctl{
+    font-family:"IBM Plex Mono",monospace; font-size:12px; letter-spacing:.1em;
+    text-transform:uppercase; color:var(--ink-soft);
+    background:transparent; border:1px solid var(--rule);
+    padding:9px 15px; border-radius:2px; cursor:pointer;
+    transition:color .18s, border-color .18s, background .18s;
+  }
+  button.ctl:hover{color:var(--ink); border-color:var(--ink-faint)}
+  button.ctl:focus-visible{outline:2px solid var(--comb); outline-offset:2px}
+  button.ctl.prim{color:var(--plate-deep); background:var(--comb); border-color:var(--comb); font-weight:600}
+  button.ctl[disabled]{opacity:.35; cursor:default}
+  .paso-lbl{
+    font-family:"IBM Plex Mono",monospace; font-size:12.5px; color:var(--ink-soft);
+    margin-left:auto;
+  }
+  .paso-lbl b{color:var(--comb); font-weight:500}
+
+  /* ---------- scene: plate + side ---------- */
+  .escena{display:grid; grid-template-columns:minmax(0,580px) minmax(0,1fr); gap:28px; align-items:start}
+  .side{position:sticky; top:74px; display:flex; flex-direction:column; gap:16px}
+
+  .plate{
+    background:linear-gradient(180deg,#0C2436 0%,#0A1E31 100%);
+    border:1px solid var(--rule); border-radius:3px; position:relative;
+  }
+  svg.diagram{display:block; width:100%; height:auto}
+
+  .blk{cursor:pointer; transition:opacity .35s}
+  .blk rect, .blk polygon, .blk path.body{transition:fill .2s, stroke .2s, filter .2s}
+  .blk .body{stroke-width:1.4}
+  .blk.comb .body{fill:var(--comb-fill); stroke:var(--comb)}
+  .blk.state .body{fill:var(--state-fill); stroke:var(--state)}
+  .blk.owner .body{fill:var(--owner-fill); stroke:var(--owner)}
+  .blk .lbl{
+    font-family:"IBM Plex Sans Condensed",sans-serif; font-weight:600;
+    font-size:13.5px; fill:var(--ink); pointer-events:none;
+  }
+  .blk .sub{
+    font-family:"IBM Plex Mono",monospace; font-size:9.5px; letter-spacing:.1em; pointer-events:none;
+  }
+  .blk.comb .sub{fill:var(--comb-dim)}
+  .blk.state .sub{fill:var(--state-dim)}
+  .blk.owner .sub{fill:var(--owner)}
+  .blk:hover .body, .blk:focus-visible .body{filter:brightness(1.55)}
+  .blk:focus-visible{outline:none}
+  .blk:focus-visible .body{stroke-width:2.6}
+  .blk.selected .body{stroke-width:2.8; filter:brightness(1.6)}
+
+  .wire{stroke:var(--ink-faint); stroke-width:1.2; fill:none; opacity:.62; transition:opacity .35s, stroke .35s}
+  .wire.ctrl-wire{stroke:var(--comb); stroke-dasharray:2 5; opacity:.45}
+  .wire.owner-wire{stroke:var(--owner); stroke-dasharray:5 4; opacity:.5}
+  .tick{font-family:"IBM Plex Mono",monospace; font-size:9px; fill:var(--ink-faint); letter-spacing:.08em}
+  .tick.owner{fill:var(--owner)}
+
+  /* step mode: only what this line uses stays lit */
+  .diagram.en-paso .blk:not(.lit){opacity:.16}
+  .diagram.en-paso .wire:not(.lit){opacity:.08}
+  .diagram.en-paso .wire.lit{opacity:1; stroke-width:1.8}
+  .diagram.en-paso .wire.lit:not(.ctrl-wire):not(.owner-wire){stroke:var(--ink)}
+  .diagram.en-paso .blk.lit .body{filter:brightness(1.35)}
+
+  .val{font-family:"IBM Plex Mono",monospace; font-size:11px; fill:var(--state); transition:opacity .3s}
+  .val.owner{fill:var(--owner)}
+  .val.comb{fill:var(--comb)}
+
+  #pulse{opacity:0}
+  #pulse.run{opacity:1}
+
+  /* ---------- detail panel (under the plate) ---------- */
+  .detail{
+    margin-top:-1px;
+    border:1px solid var(--rule); border-radius:0 0 3px 3px;
+    background:var(--panel);
+    padding:22px 24px 24px; min-height:170px;
+  }
+  .detail-head{display:flex; gap:14px; align-items:baseline; flex-wrap:wrap; margin-bottom:4px}
+  .detail-name{
+    font-family:"IBM Plex Sans Condensed",sans-serif; font-weight:700;
+    font-size:1.4rem; letter-spacing:-.01em; margin:0;
+  }
+  .chip{
+    font-family:"IBM Plex Mono",monospace; font-size:10.5px; letter-spacing:.16em;
+    text-transform:uppercase; padding:3px 9px; border-radius:2px; border:1px solid;
+  }
+  .chip.comb{color:var(--comb); border-color:var(--comb-dim); background:var(--comb-fill)}
+  .chip.state{color:var(--state); border-color:var(--state-dim); background:var(--state-fill)}
+  .chip.owner{color:var(--owner); border-color:var(--owner-dim); background:var(--owner-fill)}
+  .detail p{margin:12px 0 0; max-width:70ch; color:var(--ink-soft)}
+  .detail .why{
+    margin-top:14px; padding-top:12px; border-top:1px solid var(--rule);
+    font-family:"IBM Plex Mono",monospace; font-size:13px; line-height:1.6; color:var(--ink-soft);
+  }
+  .detail .why b{color:var(--ink); font-weight:500}
+
+  /* ---------- side cards ---------- */
+  .card{border:1px solid var(--rule); background:var(--panel); border-radius:3px; padding:14px 16px; min-width:0}
+  .card h3{
+    font-family:"IBM Plex Mono",monospace; font-size:11.5px; letter-spacing:.18em;
+    text-transform:uppercase; color:var(--ink-faint); font-weight:500; margin:0 0 10px;
+  }
+  ol.lst{list-style:none; margin:0; padding:0; font-family:"IBM Plex Mono",monospace; font-size:13px}
+  ol.lst li{
+    display:grid; grid-template-columns:5.4em 9.6em minmax(0,1fr); gap:6px; padding:4px 8px;
+    border-left:2px solid transparent; border-radius:2px; color:var(--ink-soft); align-items:baseline;
+  }
+  ol.lst li .ad{color:var(--ink-faint)}
+  ol.lst li .by{color:var(--state-dim)}
+  ol.lst li .cm{grid-column:3; font-size:11.5px; color:var(--ink-faint)}
+  ol.lst li.dir{color:var(--ink-faint); font-style:italic}
+  ol.lst li.dir .cm{font-style:normal}
+  ol.lst li.hecho{color:var(--ink-soft)}
+  ol.lst li.actual{color:var(--ink); background:var(--comb-fill); border-left-color:var(--comb)}
+  ol.lst li.actual .by{color:var(--state)}
+  ol.lst li.nunca{opacity:.55}
+
+  .texto{
+    font-size:15px; color:var(--ink-soft); line-height:1.6;
+    border-left:2px solid var(--comb); padding:4px 0 4px 16px; min-height:9em;
+  }
+  .texto h4{
+    font-family:"IBM Plex Sans Condensed",sans-serif; font-weight:700; font-size:1.15rem;
+    color:var(--ink); margin:0 0 6px; letter-spacing:-.005em;
+  }
+  .texto b{color:var(--ink); font-weight:500}
+  .texto.owner{border-left-color:var(--owner)}
+
+  table.mesa{width:100%; border-collapse:collapse; font-family:"IBM Plex Mono",monospace; font-size:13px}
+  table.mesa td{padding:4px 6px; border-bottom:1px solid var(--rule-soft); vertical-align:top}
+  table.mesa td.k{color:var(--ink-faint); width:5.6em}
+  table.mesa td.v{color:var(--ink)}
+  table.mesa td.n{color:var(--ink-faint); font-size:12px}
+  table.mesa tr.cambio td.v{color:var(--state); font-weight:600}
+  table.mesa tr.lee td{background:var(--owner-fill)}
+  table.mesa tr.lee td.v{color:var(--owner)}
+
+  .term{
+    font-family:"IBM Plex Mono",monospace; font-size:13px; line-height:1.55;
+    background:var(--plate-deep); border:1px solid var(--rule); border-radius:2px;
+    padding:10px 12px; color:var(--ink-soft); white-space:pre; overflow-x:auto; margin:0;
+  }
+  .term .ps{color:var(--comb)}
+  .term .out{color:var(--state); font-weight:600}
+
+  /* ---------- closing notes ---------- */
+  .closer{margin-top:64px; padding-top:40px; border-top:1px solid var(--rule)}
+  .closer p, .closer li{color:var(--ink-soft); max-width:68ch}
+  .closer p b, .closer li b{color:var(--ink); font-weight:500}
+  .closer ul{padding-left:1.2em; margin:0 0 10px}
+  .closer li{margin:0 0 10px}
+  .formula{
+    font-family:"IBM Plex Mono",monospace; font-size:14px; color:var(--comb);
+    background:var(--comb-fill); border:1px solid var(--comb-dim);
+    padding:14px 16px; border-radius:2px; margin:20px 0; display:block;
+    overflow-x:auto; white-space:pre; line-height:1.6;
+  }
+  .caveat{
+    font-family:"IBM Plex Mono",monospace; font-size:13px; color:var(--state);
+    border-left:2px solid var(--state); padding-left:16px; margin-top:22px; max-width:66ch;
+    line-height:1.65;
+  }
+  .caveat code{color:var(--state)}
+  .pie{
+    margin-top:56px; font-family:"IBM Plex Mono",monospace; font-size:12px; color:var(--ink-faint);
+    border-top:1px solid var(--rule); padding-top:18px;
+  }
+
+  @media (max-width:980px){
+    .escena{display:flex; flex-direction:column; gap:16px; align-items:stretch}
+    .principal, .side{display:contents}
+    .texto{order:1}
+    .plate{order:2}
+    .detail{order:3}
+    .c-lst{order:4}
+    .c-mesa{order:5}
+    .c-term{order:6}
+    .detail{margin-top:-17px}
+  }
+  @media (max-width:720px){
+    header{padding:48px 0 30px}
+    .legend{grid-template-columns:1fr; gap:14px}
+    .wrap{padding:0 16px}
+    .paso-lbl{margin-left:0; width:100%}
+    ol.lst li{grid-template-columns:5em minmax(0,1fr)}
+    ol.lst li .by{display:none}
+    ol.lst li .cm{grid-column:2}
+    button.ctl{padding:9px 12px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none !important; transition:none !important}
+  }
+</style>
+</head>
+<body>
+<div class="plate-grid" aria-hidden="true"></div>
+
+<div class="wrap">
+
+<header>
+  <p class="eyebrow"><span>Placa 02</span><span>Fase 1 · Primer programa</span><span>Tres instrucciones</span></p>
+  <h1>El primer programa,<br>por la <em>radiografía</em></h1>
+  <p class="standfirst">
+    La Placa 01, <b>«Radiografía de una computadora»</b>, mostró el camino de datos vacío: dos tejidos,
+    uno que calcula y otro que recuerda. Aquí ese mismo camino se recorre con un programa real, el de la
+    mini-tarea 2: <b>seis renglones de texto que se vuelven doce bytes</b>, tres vueltas por el circuito y
+    una llamada a alguien que no está en el dibujo.
+  </p>
+
+  <div class="legend">
+    <div class="legend-item is-comb">
+      <div class="legend-key">Tejido combinacional</div>
+      <p>Igual que en la Placa 01: calcula, no recuerda. Decodificador, control, MUX, ALU, sumador.</p>
+    </div>
+    <div class="legend-item is-state">
+      <div class="legend-key">Tejido con estado</div>
+      <p>Recuerda entre ciclos: PC (<code>rip</code>), memorias, banco de registros (la mesa), reloj.</p>
+    </div>
+    <div class="legend-item is-owner">
+      <div class="legend-key">El dueño del taller</div>
+      <p>Nuevo en esta placa: el sistema operativo. No es parte de la CPU; es otra hoja que corre en ella con más permisos.</p>
+    </div>
+  </div>
+</header>
+
+<section class="fuente">
+  <h2>Seis renglones, tres instrucciones</h2>
+  <p>
+    De los seis renglones del archivo, <b>solo tres llegan a la CPU</b>. Los otros tres son notas para
+    las herramientas: <code>global _start</code> y <code>_start:</code> le dicen al <b>encuadernador</b>
+    (<code>ld</code>) qué anotar en la portada: dónde poner el dedo al arrancar; <code>section .text</code> le dice a <code>nasm</code> en qué estante va la
+    hoja. Las direcciones y los bytes de abajo son los reales (<code>nasm -f elf64</code>, <code>ld</code>,
+    <code>objdump -d</code>).
+  </p>
+</section>
+
+<div class="barra" role="group" aria-label="Avanzar el programa">
+  <button class="ctl" id="b-atras" type="button">← Paso</button>
+  <button class="ctl prim" id="b-sig" type="button">Paso →</button>
+  <button class="ctl" id="b-reini" type="button">Reiniciar</button>
+  <span class="paso-lbl" id="paso-lbl" aria-live="polite"></span>
+</div>
+
+<div class="escena">
+  <div class="principal">
+    <div class="plate">
+      <svg class="diagram" id="diagram" viewBox="0 0 580 1130" role="img"
+           aria-label="El camino de datos de la Placa 01, con el sistema operativo añadido abajo, recorrido por el programa mov rax 60, mov rdi 68, syscall">
+
+        <!-- ============ cables (los de la Placa 01, con id para encenderlos) ============ -->
+        <g id="wires">
+          <path class="wire" id="w-pc-imem"   d="M270 100 V140"/>
+          <path class="wire" id="w-pc-add"    d="M243 78 H180"/>
+          <path class="wire" id="w-add-pc"    d="M145 46 V20 H270 V40"/>
+          <path class="wire" id="w-imem-dec"  d="M270 236 V276"/>
+          <path class="wire ctrl-wire" id="w-dec-ctrl" d="M220 326 H184"/>
+          <path class="wire" id="w-dec-regs"  d="M270 372 V412"/>
+          <path class="wire ctrl-wire" id="w-ctrl-muxA"  d="M80 358 V586 H183"/>
+          <path class="wire ctrl-wire" id="w-ctrl-alu"   d="M100 358 V700 H213"/>
+          <path class="wire ctrl-wire" id="w-ctrl-muxWB" d="M60 358 V950 H229"/>
+          <path class="wire" id="w-regs-muxA" d="M224 532 V572"/>
+          <path class="wire" id="w-regs-alu"  d="M316 532 V648"/>
+          <path class="wire" id="w-muxA-alu"  d="M224 600 V648"/>
+          <path class="wire" id="w-alu-dmem"  d="M270 748 V800"/>
+          <path class="wire" id="w-alu-wb"    d="M270 774 H360 V920 H296 V936"/>
+          <path class="wire" id="w-dmem-wb"   d="M250 896 V936"/>
+          <path class="wire" id="w-wb-regs"   d="M270 964 V990 H500 V472 H330"/>
+          <text class="tick" x="512" y="560" transform="rotate(90 512 560)">escritura de vuelta al banco de registros</text>
+          <path class="wire" id="w-clk" d="M480 88 V110 H548 V996"/>
+
+          <!-- nuevos: la puerta del dueño -->
+          <path class="wire owner-wire" id="w-regs-k" d="M210 500 H150 V1040"/>
+          <path class="wire owner-wire" id="w-k-pc"   d="M120 1072 H20 V8 H290 V40"/>
+          <path class="wire owner-wire" id="w-k-imem" d="M20 188 H210"/>
+          <text class="tick owner" x="158" y="1030">syscall · la puerta</text>
+        </g>
+
+        <!-- ============ bloques (mismas coordenadas que la Placa 01) ============ -->
+        <g class="blk state" data-id="pc" tabindex="0" role="button" aria-label="Contador de programa, rip">
+          <rect class="body" x="243" y="40" width="54" height="60" rx="2"/>
+          <text class="lbl" x="270" y="66" text-anchor="middle">PC</text>
+          <text class="sub" x="270" y="82" text-anchor="middle">rip</text>
+        </g>
+
+        <g class="blk comb" data-id="add4" tabindex="0" role="button" aria-label="Sumador de longitud">
+          <rect class="body" x="110" y="46" width="70" height="48" rx="2"/>
+          <text class="lbl" x="145" y="70" text-anchor="middle" id="t-add">+4</text>
+          <text class="sub" x="145" y="85" text-anchor="middle">SUMADOR</text>
+        </g>
+
+        <g class="blk state" data-id="imem" tabindex="0" role="button" aria-label="Memoria de instrucciones">
+          <rect class="body" x="210" y="140" width="120" height="96" rx="2"/>
+          <text class="lbl" x="270" y="180" text-anchor="middle">Memoria de</text>
+          <text class="lbl" x="270" y="197" text-anchor="middle">instrucciones</text>
+          <text class="sub" x="270" y="216" text-anchor="middle">.text · LA HOJA</text>
+        </g>
+
+        <g class="blk comb" data-id="dec" tabindex="0" role="button" aria-label="Decodificador de instrucciones">
+          <rect class="body" x="220" y="276" width="100" height="96" rx="2"/>
+          <text class="lbl" x="270" y="318" text-anchor="middle">Decodifi-</text>
+          <text class="lbl" x="270" y="335" text-anchor="middle">cador</text>
+          <text class="sub" x="270" y="354" text-anchor="middle">COMBINACIONAL</text>
+        </g>
+
+        <g class="blk comb" data-id="ctrl" tabindex="0" role="button" aria-label="Lógica de control">
+          <rect class="body" x="36" y="294" width="148" height="64" rx="2"/>
+          <text class="lbl" x="110" y="322" text-anchor="middle">Lógica de control</text>
+          <text class="sub" x="110" y="340" text-anchor="middle">MAESTRO MAYOR</text>
+        </g>
+
+        <g class="blk state" data-id="regs" tabindex="0" role="button" aria-label="Banco de registros">
+          <rect class="body" x="210" y="412" width="120" height="120" rx="2"/>
+          <text class="lbl" x="270" y="462" text-anchor="middle">Banco de</text>
+          <text class="lbl" x="270" y="479" text-anchor="middle">registros</text>
+          <text class="sub" x="270" y="498" text-anchor="middle">LA MESA</text>
+        </g>
+
+        <g class="blk comb" data-id="muxA" tabindex="0" role="button" aria-label="Multiplexor de operando">
+          <path class="body" d="M175 572 H273 L257 600 H191 Z"/>
+          <text class="lbl" x="224" y="590" text-anchor="middle" style="font-size:11px">MUX</text>
+        </g>
+
+        <g class="blk comb" data-id="alu" tabindex="0" role="button" aria-label="Unidad aritmético lógica">
+          <path class="body" d="M194 648 L232 748 L308 748 L346 648 L287 648 L270 666 L253 648 Z"/>
+          <text class="lbl" x="270" y="694" text-anchor="middle">ALU</text>
+          <text class="sub" x="270" y="710" text-anchor="middle">CARPINTERO</text>
+        </g>
+
+        <g class="blk state" data-id="dmem" tabindex="0" role="button" aria-label="Memoria de datos">
+          <rect class="body" x="218" y="800" width="104" height="96" rx="2"/>
+          <text class="lbl" x="270" y="840" text-anchor="middle">Memoria</text>
+          <text class="lbl" x="270" y="857" text-anchor="middle">de datos</text>
+          <text class="sub" x="270" y="876" text-anchor="middle">.data · PIEZAS</text>
+        </g>
+
+        <g class="blk comb" data-id="muxWB" tabindex="0" role="button" aria-label="Multiplexor de escritura">
+          <path class="body" d="M221 936 H319 L303 964 H237 Z"/>
+          <text class="lbl" x="270" y="954" text-anchor="middle" style="font-size:11px">MUX</text>
+        </g>
+
+        <g class="blk state" data-id="clk" tabindex="0" role="button" aria-label="Reloj">
+          <rect class="body" x="420" y="40" width="120" height="48" rx="2"/>
+          <text class="lbl" x="480" y="64" text-anchor="middle">Reloj</text>
+          <text class="sub" x="480" y="79" text-anchor="middle">SINCRONÍA</text>
+        </g>
+        <path d="M560 130 v22 h-24 v22 h24 v22 h-24 v22 h24 v22 h-24 v22 h24 v22 h-24 v22 h24 v22"
+              fill="none" stroke="var(--state)" stroke-width="1.3" opacity=".55"/>
+
+        <!-- nuevo: el dueño del taller -->
+        <g class="blk owner" data-id="kernel" tabindex="0" role="button" aria-label="Dueño del taller: el sistema operativo">
+          <rect class="body" x="120" y="1040" width="340" height="64" rx="2"/>
+          <text class="lbl" x="290" y="1068" text-anchor="middle">Dueño del taller · sistema operativo</text>
+          <text class="sub" x="290" y="1086" text-anchor="middle">FUERA DE LA CPU · MODO NÚCLEO</text>
+        </g>
+
+        <!-- valores del paso actual -->
+        <text class="val" id="v-pc"   x="304" y="74"></text>
+        <text class="val comb" id="v-imem" x="338" y="176"></text>
+        <text class="val comb" id="v-imem2" x="338" y="192"></text>
+        <text class="val comb" id="v-dec" x="328" y="318"></text>
+        <text class="val" id="v-regs1" x="340" y="436"></text>
+        <text class="val" id="v-regs2" x="340" y="452"></text>
+        <text class="val owner" id="v-k" x="290" y="1122" text-anchor="middle"></text>
+
+        <circle id="pulse" r="5" fill="var(--comb)">
+          <animateMotion id="pulseMotion" dur="2.6s" begin="indefinite" fill="freeze" path="M270 70"/>
+        </circle>
+      </svg>
+    </div>
+
+    <div class="detail" id="detail" aria-live="polite">
+      <div class="detail-head">
+        <h2 class="detail-name" id="d-name">Toca un bloque</h2>
+        <span class="chip comb" id="d-chip" style="display:none"></span>
+      </div>
+      <p id="d-body">
+        Cada bloque dice qué es (lo mismo que en la Placa 01) y qué hace <b>en este programa</b>.
+      </p>
+      <div class="why" id="d-why">
+        <b>Avanza con «Paso →».</b> Lo que el renglón actual no usa se apaga.
+      </div>
+    </div>
+  </div>
+
+  <aside class="side">
+    <div class="texto" id="texto" aria-live="polite"></div>
+
+    <div class="card c-lst">
+      <h3>La hoja · primer.asm</h3>
+      <ol class="lst" id="lst"></ol>
+    </div>
+
+    <div class="card c-mesa">
+      <h3>La mesa · registros</h3>
+      <table class="mesa" id="mesa"></table>
+    </div>
+
+    <div class="card c-term">
+      <h3>Terminal</h3>
+      <pre class="term" id="term"></pre>
+    </div>
+  </aside>
+</div>
+
+<section class="closer">
+  <h2>¿Y si quitas el <code>syscall</code>?</h2>
+  <p>
+    El dedo no sabe que la hoja terminó. Después de <code>mov rdi, 68</code>, <code>rip</code> vale
+    <code>0x40100a</code> y ahí ya no hay instrucciones tuyas: hay ceros de relleno hasta el final de la
+    página. La CPU los lee como una instrucción más, porque para ella <b>todo byte es una orden posible</b>:
+  </p>
+  <code class="formula">0x40100a:  00 00     add byte [rax], al
+                     → escribir en el estante número rax = 60
+                     → ese estante no es tuyo: SIGSEGV
+$ ./sin-syscall ; echo $?
+Segmentation fault (core dumped)
+139                  ← 128 + 11 (la señal SIGSEGV)</code>
+  <p>
+    Fíjate en el 60: era el número de trámite y la basura lo lee como <b>número de estante</b>. El mismo
+    valor, otra lectura —como el <code>0xFE</code> de la Placa 01, que era 254 o −2 según quién lo mirara—.
+    Por eso todo programa termina tocando la puerta: <b>el hardware no se recupera solo</b>.
+  </p>
+
+  <h2 style="margin-top:44px">Por qué 68 sale entero y 300 no</h2>
+  <p>
+    El dueño guarda solo <b>el byte bajo</b> de <code>rdi</code> como código de salida. 68 cabe en un byte
+    (<code>0x44</code>); 300 no (<code>0x12C</code>), y del otro lado llega <code>0x2C</code> = 44. Es el
+    ejercicio 2.1 del reto, visto desde aquí: el corte no lo hace la CPU, lo hace el dueño al leer la mesa.
+  </p>
+
+  <h2 style="margin-top:44px">Lo que la radiografía simplifica</h2>
+  <ul>
+    <li><b>La Placa 01 es un procesador de juguete</b> (tipo MIPS, un ciclo por instrucción). Una CPU x86
+        real parte cada instrucción en micro-operaciones, las encadena en tubería y tarda varios ciclos. Los
+        papeles de cada bloque, en cambio, son los mismos.</li>
+    <li><b>El «+4» es «+ longitud».</b> En MIPS toda instrucción mide 4 bytes; en x86 miden de 1 a 15. Aquí:
+        5, 5 y 2.</li>
+    <li><b><code>mov rax, 60</code> se ensambla como <code>mov eax, 60</code></b>. nasm elige la forma corta
+        (5 bytes): escribir <code>eax</code> pone en cero la mitad alta de <code>rax</code>, así que el efecto
+        es idéntico. Por eso <code>objdump</code> muestra <code>eax</code> y <code>edi</code>.</li>
+    <li><b>La ALU en un <code>mov</code>.</b> En el modelo, el inmediato la atraviesa sin cambiar; en un x86
+        real puede no tocarla. Lo que no cambia es que <code>mov</code> <b>no escribe la libreta</b>:
+        <code>rflags</code> sigue en <code>[ IF ]</code> de principio a fin.</li>
+  </ul>
+  <p class="caveat">
+    El rosa es el límite de esta placa. El dibujo del camino de datos no tiene un bloque «sistema operativo»
+    porque no lo hay en el silicio: el dueño es <b>otra hoja</b>, guardada en el mismo almacén, que la misma
+    CPU lee con el permiso de núcleo encendido. <code>syscall</code> no llama a otra máquina; cambia de hoja
+    y de permiso. Eso es la Fase 3.
+  </p>
+
+  <p class="pie">Placa 02 · se lee junto a la Placa 01, «Radiografía de una computadora» (tema CPU, pestaña Mapa) · Fase 1, mini-tarea 2.</p>
+</section>
+
+</div>
+
+<script>
+(function(){
+  /* ---------- bloques: qué son (Placa 01) y qué hacen aquí ---------- */
+  const DATA = {
+    pc:{ name:"Contador de programa · rip", kind:"state",
+      body:"El dedo sobre la hoja: guarda la dirección del renglón que toca, no el renglón.",
+      aqui:"Vale <b>0x401000 → 0x401005 → 0x40100a</b>. Lo escribe primero el dueño (al arrancar, con la dirección de <code>_start</code>) y al final otra vez el dueño: <code>syscall</code> lo sobrescribe con la dirección de su propio código." },
+    add4:{ name:"Sumador de longitud", kind:"comb",
+      body:"En la Placa 01 suma 4 para pasar al renglón siguiente. Mismas entradas, misma salida.",
+      aqui:"En x86 las instrucciones no miden lo mismo, así que suma <b>la longitud de la que acaba de leer</b>: +5, +5 y +2. El +2 de <code>syscall</code> deja el dedo en <code>0x40100c</code>, pero el dueño lo reemplaza antes de que se use." },
+    imem:{ name:"Memoria de instrucciones", kind:"state",
+      body:"El estante del almacén donde está la hoja. Recibe una dirección y entrega lo que hay ahí.",
+      aqui:"Guarda 12 bytes en <b>0x401000–0x40100b</b>: <code>b8 3c 00 00 00 · bf 44 00 00 00 · 0f 05</code>. Los renglones <code>global</code>, <code>section</code> y <code>_start:</code> no están aquí: eran notas para nasm y el encuadernador (ld)." },
+    dec:{ name:"Decodificador", kind:"comb",
+      body:"Una tabla de verdad grande: del opcode saca las señales que activan cada bloque.",
+      aqui:"Lee el primer byte: <code>b8</code> = «copia un número a eax», <code>bf</code> = «a edi», <code>0f 05</code> = syscall. El 60 y el 68 vienen pegados detrás, <b>dentro de la propia instrucción</b>: son inmediatos." },
+    ctrl:{ name:"Lógica de control · el Maestro Mayor", kind:"comb",
+      body:"Lee la orden y pone los selectores: qué entra a la ALU, qué operación, qué se escribe.",
+      aqui:"En los dos <code>mov</code>: elige el inmediato, ordena pasarlo tal cual, deja la memoria de datos apagada y manda escribir en un registro. En <code>syscall</code> no pide ninguna cuenta: <b>dispara el cambio a modo núcleo</b>." },
+    regs:{ name:"Banco de registros · la mesa", kind:"state",
+      body:"Las piezas con las que se trabaja ahora. Se leen al principio del ciclo y se escriben al final.",
+      aqui:"<code>rax ← 60</code>, <code>rdi ← 68</code>. Con <code>syscall</code> la mesa se vuelve <b>el mostrador del dueño</b>: ahí le deja el programa sus argumentos, y ahí guarda la CPU <code>rcx</code> y <code>r11</code>." },
+    muxA:{ name:"Multiplexor de operando", kind:"comb",
+      body:"Un selector: decide si el operando viene de un registro o del valor incrustado en la instrucción.",
+      aqui:"En los dos <code>mov</code> elige <b>el valor incrustado</b> (60, luego 68). Por eso se llaman inmediatos: llegan sin ir a buscarlos a ningún estante." },
+    alu:{ name:"ALU · el Carpintero", kind:"comb",
+      body:"El bloque que calcula: suma, resta, AND, OR, comparaciones. Y anota en la libreta cómo le fue.",
+      aqui:"<b>En este programa no hace ninguna cuenta.</b> El inmediato la cruza sin cambiar, y como <code>mov</code> no es una cuenta, la libreta <code>rflags</code> se queda en <code>[ IF ]</code>." },
+    dmem:{ name:"Memoria de datos", kind:"state",
+      body:"El almacén de piezas: devuelve o guarda valores en una dirección.",
+      aqui:"<b>No se usa ni una vez.</b> El programa no tiene <code>section .data</code> ni corchetes: solo hoja, sin piezas. (En la mini-tarea 5 sí.)" },
+    muxWB:{ name:"Multiplexor de escritura", kind:"comb",
+      body:"Decide si a la mesa vuelve el resultado de la ALU o algo traído de la memoria de datos.",
+      aqui:"Las dos veces toma el camino de la ALU (el cable que rodea la memoria de datos)." },
+    clk:{ name:"Reloj", kind:"state",
+      body:"Marca el compás: en cada flanco, los registros capturan lo que la nube combinacional calculó.",
+      aqui:"En el modelo, un flanco por renglón. En una CPU real cada instrucción tarda varios ciclos, pero el momento clave es el mismo: <code>rax</code> cambia en un flanco, no antes." },
+    kernel:{ name:"Dueño del taller · sistema operativo", kind:"owner",
+      body:"No es un bloque del silicio: es otra hoja (el kernel de Linux) que corre en la misma CPU, con el permiso de núcleo encendido.",
+      aqui:"Entra <b>dos veces</b>. Al principio carga la hoja, limpia la mesa y pone el dedo en <code>_start</code>. Al final, por la puerta de <code>syscall</code>, lee <code>rax = 60</code> (trámite <i>exit</i>) y <code>rdi = 68</code>, y cierra el taller." }
+  };
+  const KIND_LABEL = { comb:"Combinacional · sin memoria", state:"Con estado · recuerda", owner:"Fuera de la CPU · el dueño" };
+
+  /* ---------- la hoja ---------- */
+  const LST = [
+    {ad:"",          by:"",               tx:"global _start",  cm:"encuadernador: «aquí empieza»", dir:true},
+    {ad:"",          by:"",               tx:"section .text",  cm:"para nasm: estante de la hoja", dir:true},
+    {ad:"0x401000",  by:"",               tx:"_start:",        cm:"etiqueta: un nombre, no un byte", dir:true},
+    {ad:"0x401000",  by:"b8 3c 00 00 00", tx:"mov rax, 60",    cm:"trámite: terminar"},
+    {ad:"0x401005",  by:"bf 44 00 00 00", tx:"mov rdi, 68",    cm:"código de salida"},
+    {ad:"0x40100a",  by:"0f 05",          tx:"syscall",        cm:"tocar la puerta"},
+    {ad:"0x40100c",  by:"00 00 …",        tx:"(fin de la hoja)", cm:"nunca se lee", nunca:true}
+  ];
+
+  /* ---------- los pasos ---------- */
+  const DATAPATH = ["pc","add4","imem","dec","ctrl","regs","muxA","alu","muxWB","clk"];
+  const W_MOV = ["w-pc-imem","w-pc-add","w-add-pc","w-imem-dec","w-dec-ctrl","w-dec-regs",
+                 "w-ctrl-muxA","w-ctrl-alu","w-ctrl-muxWB","w-regs-muxA","w-muxA-alu","w-alu-wb","w-wb-regs","w-clk"];
+  const P_MOV = "M270 70 V188 V324 V472 V552 H224 V586 V660 H270 V774 H360 V920 H296 V950 H270 V990 H500 V472 H330";
+
+  const PASOS = [
+    { lbl:"Antes · el dueño prepara", renglon:2, owner:true,
+      lit:["kernel","imem","pc","regs"], wires:["w-k-pc","w-k-imem"],
+      pulso:"M290 1072 H20 V188 H270",
+      v:{pc:"0x401000", imem:"12 bytes", imem2:"cargados", dec:"", regs1:"todo en 0", regs2:"", k:"carga la hoja · pone el dedo"},
+      add:"+4",
+      mesa:{rip:"0x401000", rax:"0", rdi:"0", rcx:"0", r11:"0", rflags:"[ IF ]", modo:"usuario · anillo 3"},
+      cambia:["rip"],
+      term:'<span class="ps">$</span> ./primer ; echo $?\n<span style="opacity:.6">…</span>',
+      txt:"<h4>Antes del primer renglón: el dueño prepara el taller</h4>Escribes <code>./primer</code> y el <b>dueño</b> (Linux) hace lo que la CPU no sabe hacer sola: copia la hoja <code>.text</code> a la <b>memoria de instrucciones</b>, deja la mesa en ceros y pone el dedo en <code>_start</code>, es decir, escribe <code>0x401000</code> en el <b>PC</b>. Esa dirección la leyó de la portada del archivo: el <b>encuadernador</b> (<code>ld</code>) la anotó ahí gracias a <code>global _start</code>." },
+
+    { lbl:"Renglón 1 · mov rax, 60", renglon:3,
+      lit:DATAPATH, wires:W_MOV, pulso:P_MOV,
+      v:{pc:"0x401000", imem:"b8 3c 00 00 00", imem2:"", dec:"b8 → mov eax", regs1:"rax ← 60", regs2:"", k:""},
+      add:"+5",
+      mesa:{rip:"0x401005", rax:"60  (0x3c)", rdi:"0", rcx:"0", r11:"0", rflags:"[ IF ]", modo:"usuario · anillo 3"},
+      cambia:["rip","rax"],
+      term:'<span class="ps">$</span> ./primer ; echo $?\n<span style="opacity:.6">…</span>',
+      txt:"<h4>Renglón 1 · <code>mov rax, 60</code></h4>Una vuelta completa de la Placa 01. <b>Fetch:</b> el PC señala <code>0x401000</code> y la memoria entrega 5 bytes. <b>Decode:</b> <code>b8</code> = «copia un número a eax»; el control pone los selectores. <b>Execute:</b> el 60 viaja <i>dentro de la instrucción</i>; el MUX de operando lo elige, cruza la ALU sin cuenta, rodea la memoria de datos y la mesa lo captura en el flanco: <code>rax = 60</code>. El sumador hace <b>PC + 5</b>." },
+
+    { lbl:"Renglón 2 · mov rdi, 68", renglon:4,
+      lit:DATAPATH, wires:W_MOV, pulso:P_MOV,
+      v:{pc:"0x401005", imem:"bf 44 00 00 00", imem2:"", dec:"bf → mov edi", regs1:"rax = 60", regs2:"rdi ← 68", k:""},
+      add:"+5",
+      mesa:{rip:"0x40100a", rax:"60  (0x3c)", rdi:"68  (0x44)", rcx:"0", r11:"0", rflags:"[ IF ]", modo:"usuario · anillo 3"},
+      cambia:["rip","rdi"],
+      term:'<span class="ps">$</span> ./primer ; echo $?\n<span style="opacity:.6">…</span>',
+      txt:"<h4>Renglón 2 · <code>mov rdi, 68</code></h4>El mismo recorrido, otro número y otro destino: <code>bf</code> = «copia a edi», y el 68 (<code>0x44</code>) termina en <code>rdi</code>. <code>rax</code> no se toca. La memoria de datos sigue apagada: este programa no tiene piezas, solo hoja. Y la libreta sigue en blanco: <code>mov</code> no es una cuenta. PC + 5 → <code>0x40100a</code>." },
+
+    { lbl:"Renglón 3 · syscall", renglon:5, owner:true,
+      lit:["pc","imem","dec","ctrl","regs","kernel"], wires:["w-pc-imem","w-imem-dec","w-dec-ctrl","w-dec-regs","w-regs-k","w-k-pc"],
+      pulso:"M270 70 V188 V324 V472 V500 H150 V1072",
+      v:{pc:"→ dueño", imem:"0f 05", imem2:"", dec:"0f 05 → syscall", regs1:"rcx ← 0x40100c", regs2:"r11 ← rflags", k:"lee rax = 60 · rdi = 68"},
+      add:"+2",
+      mesa:{rip:"código del dueño", rax:"60  (0x3c)", rdi:"68  (0x44)", rcx:"0x40100c", r11:"[ IF ]", rflags:"[ IF ]", modo:"núcleo · anillo 0"},
+      cambia:["rip","rcx","r11","modo"], lee:["rax","rdi"],
+      term:'<span class="ps">$</span> ./primer ; echo $?\n<span style="opacity:.6">…</span>',
+      txt:"<h4>Renglón 3 · <code>syscall</code>: tocar la puerta</h4><b>Aquí la Placa 01 se queda corta</b>, y por eso aparece el bloque rosa. El decodificador reconoce <code>0f 05</code> y el control no le pide nada a la ALU: cambia de mando. La CPU guarda el dedo en <code>rcx</code> (<code>0x40100c</code>, por si hubiera que volver), copia la libreta en <code>r11</code>, sube a <b>modo núcleo</b> y escribe en el PC la dirección de la puerta del dueño. Misma CPU, otra hoja." },
+
+    { lbl:"Fin · el dueño cierra", renglon:-1, owner:true,
+      lit:["kernel"], wires:[], pulso:null,
+      v:{pc:"", imem:"", imem2:"", dec:"", regs1:"", regs2:"", k:"exit(68 & 0xFF) → la shell recibe 68"},
+      add:"+4",
+      mesa:{rip:"—", rax:"—", rdi:"—", rcx:"—", r11:"—", rflags:"—", modo:"el taller ya no existe"},
+      cambia:[],
+      term:'<span class="ps">$</span> ./primer ; echo $?\n<span class="out">68</span>',
+      txt:"<h4>El dueño lee la mesa y cierra</h4><code>rax = 60</code> es el número de trámite, <i>exit</i>; <code>rdi = 68</code> es el dato. El dueño desarma el taller —libera su memoria, borra el proceso— y le entrega el byte bajo de <code>rdi</code> a quien lo lanzó: la shell, que lo imprime con <code>echo $?</code>. <code>rcx</code> nunca se usa: <i>exit</i> es el trámite sin regreso, y el renglón <code>0x40100c</code> no se lee jamás." }
+  ];
+
+  const $ = id => document.getElementById(id);
+  const svg = $('diagram');
+  const ALL_W = Array.from(svg.querySelectorAll('.wire'));
+  const ALL_B = Array.from(svg.querySelectorAll('.blk'));
+  const REG_ORDEN = [["rip","el dedo"],["rax","n.º de trámite"],["rdi","dato del trámite"],["rcx","dedo guardado"],
+                     ["r11","libreta guardada"],["rflags","la libreta"],["modo","permiso"]];
+  let k = 0;
+
+  function pintaLista(p){
+    $('lst').innerHTML = LST.map((l, i) => {
+      let c = l.dir ? 'dir' : '';
+      if (l.nunca) c += ' nunca';
+      if (p && i === p.renglon) c += ' actual';
+      else if (p && !l.dir && !l.nunca && (p.renglon === -1 || i < p.renglon)) c += ' hecho';
+      return `<li class="${c}"><span class="ad">${l.ad}</span><span class="by">${l.by}</span><span>${l.tx}</span><span class="cm">; ${l.cm}</span></li>`;
+    }).join('');
+  }
+
+  function pintaMesa(p){
+    $('mesa').innerHTML = REG_ORDEN.map(([r, n]) => {
+      const c = p.cambia.includes(r) ? 'cambio' : (p.lee || []).includes(r) ? 'lee' : '';
+      return `<tr class="${c}"><td class="k">${r}</td><td class="v">${p.mesa[r]}</td><td class="n">${n}</td></tr>`;
+    }).join('');
+  }
+
+  function pulso(path){
+    const c = $('pulse'), m = $('pulseMotion');
+    if (!path || matchMedia('(prefers-reduced-motion: reduce)').matches){ c.classList.remove('run'); return; }
+    m.setAttribute('path', path);
+    c.setAttribute('fill', PASOS[k].owner ? 'var(--owner)' : 'var(--comb)');
+    c.classList.add('run');
+    m.beginElement();
+    clearTimeout(pulso.t);
+    pulso.t = setTimeout(() => c.classList.remove('run'), 2700);
+  }
+
+  function pinta(){
+    const p = PASOS[k];
+    svg.classList.add('en-paso');
+    ALL_B.forEach(b => b.classList.toggle('lit', p.lit.includes(b.dataset.id)));
+    ALL_W.forEach(w => w.classList.toggle('lit', p.wires.includes(w.id)));
+    for (const key in p.v){ const el = $('v-' + key); if (el) el.textContent = p.v[key]; }
+    $('t-add').textContent = p.add;
+    pintaLista(p);
+    pintaMesa(p);
+    $('term').innerHTML = p.term;
+    $('texto').innerHTML = p.txt;
+    $('texto').classList.toggle('owner', !!p.owner);
+    $('paso-lbl').innerHTML = `<b>${k + 1}/${PASOS.length}</b> · ${p.lbl}`;
+    $('b-atras').disabled = k === 0;
+    $('b-sig').disabled = k === PASOS.length - 1;
+    pulso(p.pulso);
+  }
+
+  $('b-sig').addEventListener('click', () => { if (k < PASOS.length - 1){ k++; pinta(); } });
+  $('b-atras').addEventListener('click', () => { if (k > 0){ k--; pinta(); } });
+  $('b-reini').addEventListener('click', () => { k = 0; pinta(); });
+
+  /* ---------- detalle de cada bloque ---------- */
+  let actual = null;
+  function selecciona(el){
+    const d = DATA[el.dataset.id];
+    if (!d) return;
+    if (actual) actual.classList.remove('selected');
+    el.classList.add('selected'); actual = el;
+    $('d-name').textContent = d.name;
+    $('d-body').textContent = d.body;
+    $('d-why').innerHTML = '<b>En este programa:</b> ' + d.aqui;
+    const chip = $('d-chip');
+    chip.style.display = 'inline-block';
+    chip.className = 'chip ' + d.kind;
+    chip.textContent = KIND_LABEL[d.kind];
+  }
+  ALL_B.forEach(el => {
+    el.addEventListener('click', () => selecciona(el));
+    el.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); selecciona(el); }
+    });
+  });
+
+  pinta();
+})();
+</script>
+</body>
+</html>
