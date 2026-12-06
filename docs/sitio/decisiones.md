@@ -63,3 +63,4 @@ Registro de decisiones tomadas al construir el sitio desde las specs v0.2
 | 2026-11-26 | `sitio-00005-bxz` (museo en inglés, P-35; `MUSEO_HUELLA` se conservó al desplegar) | `sitio:28e83b8` | Guillermo, en el chat |
 | 2026-11-30 | `sitio-00006-k2l` (admin en inglés, P-36; barra del teléfono y Three.js en caché, P-37; Mapa de la CPU vertical, P-38; `MUSEO_HUELLA` se conservó) | `sitio:97d8a5c` | Guillermo, en el chat |
 | 2026-12-01 | `sitio-00007-lnt` («Ver la esfera» con la sesión abierta y botones + / − de acercar y alejar, P-40) | `sitio:e8a4b05` | Guillermo, en el chat |
+| 2026-12-05 | `sitio-00008-hk8` (Fase 1: Placa 02 «Primer programa» y `ld` como «el encuadernador», P-41; `MUSEO_HUELLA` se conservó) | `sitio:2edc084` | Guillermo, en el chat |
