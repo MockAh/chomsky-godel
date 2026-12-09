@@ -25,3 +25,24 @@
 - **Por qué:** en la sesión `sesiones/2026-11-23-reto-f1-mt5-cierre.md` el estudiante confundió dos veces
   estante y pieza; lo destrabó una tabla con direcciones concretas (`0x402000` → 5). Es la base de los
   punteros de Fase 2.
+
+## 2026-12-08 · Fase 2, tema 1 (lección nueva o intro de Fase 2): el compilador como escriba
+
+- **Qué cambiar:** abrir la lección de C con esta frase, que el estudiante pidió conservar tal cual (EN; dar
+  su versión ES): «In Phase 1 you wrote the instruction sheet yourself, line by line. In C you write
+  something shorter, and a scribe (the compiler, gcc) writes the sheet for you.» Aclarar qué es «la hoja»
+  literalmente: el código máquina (bytes) en `.text`, del que el `.asm` es el borrador legible. El
+  estudiante pidió conservar también esta (EN; dar versión ES): «The machine code: the bytes stored in
+  memory that the finger (rip) moves over. mt2.asm and mt5.asm are the readable drafts of a sheet. nasm +
+  ld turn each one into the real sheet, the bytes inside the executable. So "sheet" means those bytes, and
+  the .asm is how we read them.» Y también esta (EN; dar versión ES):
+  «A scribe is a program: gcc is itself a sheet that the owner loads into the storeroom when you run it.
+  Different scribes (gcc, clang), versions or flags can write different sheets from the same .c. There is
+  one limit. Every scribe must write a sheet that behaves the same way. Here, that means "exit with 7". The
+  C standard defines what the program means, not which instructions to use. Math angle: a .c file doesn't
+  name one sheet. It names an equivalence class of sheets (same observable behavior). Each scribe picks one
+  representative: -O0 the long one, -O2 the short one.»
+- **Cadena para la lección:** `.c` → escriba (`gcc`) → `.s` → mecanógrafo (`as`) → `.o` (*object file*:
+  bytes en hojas sueltas, con huecos) → encuadernador (`ld`) une las hojas y llena los números de estante →
+  ejecutable en la bodega (disco) → el dueño (SO) lo lleva al almacén (RAM) al correrlo.
+- **Por qué:** sesión 2026-12-08 (Tutor, Fase 2 tema 1): el estudiante dijo que esa línea le ayudó mucho.

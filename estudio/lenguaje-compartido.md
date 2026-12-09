@@ -35,6 +35,11 @@
 | El **número de estante** de un renglón (2026-11-20) | Dirección en memoria (p. ej. `0x401000`) |
 | Más marcas en la libreta (2026-11-20) | SF, CF, OF además de ZF |
 | La **lista de marcas encendidas** de la libreta (2026-11-22) | Los corchetes de `$eflags` en gdb, p. ej. `[ PF ZF IF ]`; lo que no aparece vale 0 |
+| El **escriba** (2026-12-08) | El compilador (`gcc`): lee el borrador `.c` y escribe la hoja (`.s`) |
+| El **mecanógrafo** (2026-12-08) | El ensamblador (`as`, `nasm`): copia el borrador renglón a renglón, sin decidir nada |
+| Las **hojas sueltas con huecos** (2026-12-08) | El *object file* (`.o`): bytes con direcciones aún sin fijar |
+| El **encuadernador** (P-41; 2026-12-08) | El enlazador (`ld`): une las hojas sueltas y llena los números de estante |
+| La **hoja** / el **borrador** (2026-12-08) | El código máquina (bytes) / el `.asm` o `.s` legible |
 | La **marca del dueño** (2026-11-22) | IF: la pone el SO («el taller acepta interrupciones»), no una cuenta |
 | Los **estantes de piezas** (2026-11-23) | `section .data`; la nota `piezas:` es el número del primer estante |
 | El **dedo de lectura** sobre los estantes (2026-11-23) | Un registro con una dirección (`rsi`); `inc`/`add` lo mueven sin tocar piezas, solo `[rsi]` llega a la pieza |

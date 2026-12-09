@@ -7,10 +7,11 @@
 ## Estado actual
 
 - **Fase actual:** 2 — El lenguaje del sistema: C. Plan aprobado el 2026-11-23 (`fases/fase-2.md`).
-- **Último tema:** ninguno de Fase 2 todavía. Última sesión: Tutor Maestro 2026-12-03 (repaso de Fase 1:
-  Harvard modificado; `rip` apunta a la siguiente instrucción).
-- **Siguiente sesión:** Fase 2, tema 1 (de C a Assembly: `gcc -S -O0`, `objdump`). Escritorio (WSL) para
-  compilar; requiere `gcc` (verificar que esté instalado).
+- **Último tema:** Fase 2, tema 1 iniciado (sesión 2026-12-08, en inglés): el compilador como escriba,
+  cadena `.c` → `.s` → `.o` → ejecutable, retorno en `rax`, `-O0` vs `-O2` (clase de equivalencia de hojas).
+- **Siguiente sesión:** seguir el tema 1. Retomar la pregunta pendiente: si `main` termina en `ret`, ¿quién
+  toca la puerta del dueño con el 7? (el código de arranque y libc). Luego `objdump` sobre el ejecutable.
+  Escritorio (WSL); `gcc` y `objdump` instalados (verificado 2026-12-08).
 - **Nivel de dificultad actual:** alto al cierre de Fase 1 (escribe solo un bucle con indirección).
 
 ## Fases cerradas
@@ -32,6 +33,10 @@
 
 ### Para vigilar en Fase 2
 
+- **Convención de retorno** (2026-12-08): predijo que `main` deja el 7 en `rbx`; es `rax`/`eax`. Recién vista;
+  reforzar en el tema 4 (`call`/`ret`).
+- **Quién carga qué** (2026-12-08): creía que el encuadernador (`ld`) pone los bytes en el almacén; corregido
+  (escribe el ejecutable en la bodega y el dueño lo carga).
 - **Estante vs. pieza (dirección vs. contenido)** (2026-11-23): en la mini-tarea 5 ignoró los `inc` y luego
   sumó a la pieza en vez de al estante. Lo resolvió con direcciones concretas en hexadecimal. Clave para
   punteros (Fase 2, tema 3).
@@ -79,6 +84,10 @@
 - Fase 1, mini-tarea 5 (2026-11-23): un ejemplo que **no** contiene la parte nueva (bucle sin indirección)
   lo obligó a integrar solo; funcionó. Las direcciones concretas en hex (`0x402000` → 5) le aclararon
   estante vs. pieza mejor que `piezas + k`.
+
+- Fase 2, tema 1 (2026-12-08): pidió estudiar en inglés y «nice and easy». Le sirvieron mucho las
+  frases cortas que fijan qué es cada cosa («la hoja = los bytes; el `.asm` es el borrador»); pidió guardarlas
+  para el sitio. La clase de equivalencia de hojas le cerró la idea de que un `.c` no determina una sola hoja.
 
 ## Registro de sesiones
 
