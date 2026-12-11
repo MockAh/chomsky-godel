@@ -22,9 +22,17 @@ otro chat, en ese resumen):
      esencial cuando aporte.
    - Dudas abiertas y gaps detectados.
    - Extensiones a la metáfora del taller, si las hubo.
+   - **Conceptos:** presentados (`●`), comprendidos con su evidencia (`✔`) y mencionados sin presentar
+     (`◐`, deudas).
 2. **Progreso:** actualiza `estudio/progreso.md`: estado actual (fase, último tema, siguiente paso,
    nivel), pendientes, dudas y gaps (agrega los nuevos, marca como resueltos los que se resolvieron,
    con fecha), observaciones del tutor. Mantén el registro de una fase separado del de otra.
+2b. **Registro de conceptos:** actualiza `estudio/conceptos.md`: cambia el estado de cada concepto que se
+   movió en la sesión (`○ → ◐ → ● → ✔`), con fecha y evidencia. Agrega como `◐` todo término que se usó sin
+   presentarse (también los que salieron en una salida real). Revisa **cada microtarea, ejercicio, reto y pregunta**
+   de la sesión: si alguno pidió algo que no estaba presentado, anótalo en la bitácora y en `progreso.md`
+   como falla del Tutor (qué se preguntó y qué faltaba). Un concepto solo pasa a `✔` con evidencia
+   concreta (microtarea resuelta solo, o explicación propia correcta).
 3. **Lenguaje compartido:** si se extendió la metáfora, agrégalo a `estudio/lenguaje-compartido.md`.
 4. **Pendientes de contenido:** si un concepto quedó consolidado y una lección del sitio debería
    reflejarlo —sobre todo el Mapa de la CPU (`temas/cpu/…`) y la ALU (`temas/alu/…`)—, agrega una

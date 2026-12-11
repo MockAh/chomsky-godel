@@ -46,3 +46,35 @@
   bytes en hojas sueltas, con huecos) → encuadernador (`ld`) une las hojas y llena los números de estante →
   ejecutable en la bodega (disco) → el dueño (SO) lo lleva al almacén (RAM) al correrlo.
 - **Por qué:** sesión 2026-12-08 (Tutor, Fase 2 tema 1): el estudiante dijo que esa línea le ayudó mucho.
+
+## 2026-12-10 · Fase 2, tema 1 (misma lección que la entrada anterior): biblioteca, compilar vs. encuadernar, hoja de arranque
+
+- **Qué cambiar:** añadir estos tres párrafos, que el estudiante pidió conservar tal cual (ES; dar su versión EN):
+  1. «**Concepto: biblioteca (library).** Una biblioteca es un conjunto de hojas que otros ya escribieron,
+     compiladas y guardadas en la bodega (el disco). Sirven para trámites que casi todo programa necesita.
+     **libc** es la biblioteca estándar de C, la que acompaña a casi todo programa en C. Entre sus hojas está,
+     por ejemplo, la de **terminar el programa**. En el taller: un **archivo de hojas prefabricadas**. No todas
+     llegan igual a tu programa. Las hojas de arranque (como `crt1.o`) el encuadernador (`ld`) las **copia** a tu
+     cuaderno. Las de libc normalmente no: libc es una **biblioteca compartida**, y el encuadernador solo anota
+     «este cuaderno necesita libc». Al correr el programa, **el dueño** la trae al almacén y la conecta.»
+     (Ajustado el 2026-12-10 a pedido del estudiante: la versión original decía que `ld` une las hojas de libc.)
+  2. «**«Compiladas» es un término técnico, no una metáfora.** Compilar es lo que hace el escriba (`gcc`):
+     convierte un borrador en C en hoja. En rigor el escriba produce el `.s` y el mecanógrafo lo pasa a bytes,
+     pero en el uso común «compilar» nombra todo ese tramo, de `.c` a hojas sueltas `.o`. Así que una biblioteca
+     son **hojas ya compiladas**: alguien escribió el borrador en C, el escriba y el mecanógrafo lo convirtieron
+     en bytes hace tiempo, y quedaron guardadas en la bodega. Tu programa no las vuelve a compilar: solo se
+     **unen** a las tuyas (las de arranque, el encuadernador; las compartidas, como libc, el dueño al correr el programa). Compilar es *escribir la hoja*; encuadernar es *juntar hojas*.
+     Son dos pasos distintos.»
+  3. «**Concepto: la hoja de arranque.** El dueño siempre pone el dedo en `_start`, igual que en Fase 1. En C,
+     tú no escribes `_start`: viene en una hoja suelta prefabricada, `crt1.o`, que acompaña a libc. El
+     encuadernador la une a tu `main` sin que se lo pidas. Esa hoja prepara el taller y luego manda el dedo a
+     tu `main`.»
+  4. «**`main` no está en `crt1.o`.** `main` es **tu** función: la que escribes en tu `.c`
+     (`int main(void){ return 7; }`). Termina en tus hojas sueltas, no en las prefabricadas. Lo que hay en
+     `crt1.o` es `_start`.»
+  5. «Entonces, ¿por qué `_start` va primero? Porque el encuadernador anota en el ejecutable **en qué estante
+     empieza** (el punto de entrada), y anota el de `_start`. El dueño pone el dedo ahí. Es la misma regla que
+     en Fase 1. Lo único que cambió es **quién escribió** `_start`: antes tú (`mt2.asm`), ahora `crt1.o`.»
+- **Por qué:** sesión 2026-12-10 (Tutor, Fase 2 tema 1): el estudiante preguntó quién llama a `main`; los
+  pidió para el sitio (el 4 y el 5 corrigen que creyera que `main` vive en `crt1.o`). Metáfora nueva: el **archivo de hojas prefabricadas** (biblioteca) y la **hoja de
+  arranque** (`crt1.o`), para `lenguaje-compartido.md`.

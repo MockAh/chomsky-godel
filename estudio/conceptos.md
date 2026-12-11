@@ -1,0 +1,222 @@
+# Registro de conceptos: mapa del programa y estado de cada concepto
+
+> Creado el 2026-12-10 a pedido de Guillermo, tras varias preguntas sobre conceptos que nunca se habían
+> presentado (biblioteca, `crt1.o`, el índice de nombres, `objdump`).
+>
+> Este archivo cumple dos funciones a la vez:
+> 1. Es el **mapa** de todo lo que el programa debe cubrir, fase por fase y en orden. Así ningún componente
+>    de la arquitectura de sistemas queda sin ver.
+> 2. Es el **registro** de en qué estado está cada concepto para Guillermo. Así ninguna cápsula usa o
+>    pregunta algo que no se haya presentado.
+>
+> **Lo leen** el Tutor (antes de cada cápsula) y el Tutor Maestro. **Lo actualiza el Escriba** al cierre
+> de cada sesión. Busca un concepto con `grep -n -i "<término>" estudio/conceptos.md`.
+
+## Estados
+
+| Marca | Estado | Qué significa | Qué permite |
+|---|---|---|---|
+| `○` | **por ver** | Está en el mapa y aún no se ha presentado | Nada: no se usa ni se pregunta |
+| `◐` | **mencionado** | Apareció (en una salida real o por descuido) sin definirse. Es una **deuda** | Nombrarlo como «aún no visto» y nada más |
+| `●` | **presentado** | Se definió en una cápsula: qué es, para qué sirve y su lugar en el taller | Preguntar por él, pedir predicciones |
+| `✔` | **comprendido** | Hay evidencia: lo usó bien solo (microtarea o predicción correcta) o lo explicó con sus palabras | Usarlo como base de un concepto nuevo |
+
+**Evidencia** = fecha + sesión (`sesiones/…`) o sección de un reporte. Sin evidencia no hay `✔`.
+
+## Las reglas, en corto (detalle en `.claude/skills/tutor/SKILL.md`)
+
+1. Ninguna cápsula **pregunta** por un concepto que no esté en `●` o `✔`.
+2. Ningún concepto nuevo se **apoya** en otro que no esté en `✔` (salvo que ese otro se presente antes).
+3. Antes de pedir una predicción sobre una **herramienta** (`gcc`, `objdump`, `gdb`, `strip`…), la
+   herramienta tiene que estar presentada: qué lee, qué produce y para qué sirve.
+4. Si una salida real trae términos `○` o `◐`, se dicen en voz alta: «esto aún no lo vemos; es del tema N».
+   No se explican a medias.
+5. Un concepto nuevo por cápsula, presentado **antes** de la pregunta.
+6. **Cada ejercicio, reto o pregunta se verifica** antes de plantearse: todo lo que exige (conceptos,
+   instrucciones, herramientas, comandos, notación) está en `●` o `✔`. Los enunciados de retos lo declaran
+   en una sección «Conceptos que usa». El Escriba lo audita al cierre.
+
+---
+
+## Fase 0 · El puente (cerrada) · evidencia: `reportes/fase-0-cierre.md`
+
+| Concepto | Estado | Evidencia |
+|---|---|---|
+| Álgebra de Boole, operaciones derivadas | ✔ | §1, ejercicios 1–4 |
+| Completitud funcional, NAND | ✔ | §2, ejercicios 5–7 |
+| Compuertas y transistores | ✔ | §3, ejercicios 20–21 |
+| Representación posicional, binario, hexadecimal | ✔ | §4, ejercicios 8–11 |
+| Suma binaria, half/full adder | ✔ | §5.1–5.2, ejercicio 12 |
+| Complemento a dos, rango, bit de signo | ✔ | §5.3–5.5, ejercicios 13–16 |
+| ASCII, Unicode, code point vs codificación (UTF-8, UTF-32) | ✔ | §6, ejercicio 17 |
+| Bit, byte, palabra; direccionamiento por byte; atomicidad | ✔ | §7, ejercicios 18–19 |
+
+## Fase 1 · La máquina desnuda (cerrada) · evidencia: `reportes/fase-1-cierre.md`
+
+| Concepto | Taller | Estado | Evidencia |
+|---|---|---|---|
+| CPU: Unidad de Control, ALU, registros | Maestro Mayor, Carpintero, mesa | ✔ | §1 |
+| Von Neumann: código y datos en la misma memoria | la hoja vive en el almacén | ✔ | §2 |
+| Registros de propósito general, tamaños (`rax`/`eax`) | los 16 huecos de la mesa | ✔ | §3 |
+| `rip`, registro de instrucción | el dedo, la mano | ✔ | §3.4, §5; matiz 2026-12-03 |
+| Jerarquía de memoria, caché, línea de caché, localidad | repisa, estanterías, almacén, bodega | ✔ | §4 |
+| Ciclo fetch-decode-execute; correspondencia con la MT | | ✔ | §5 |
+| `rflags`: ZF | la libreta | ✔ | §6, B.5 |
+| `rflags`: SF, CF, OF | más marcas en la libreta | ● | explicadas 2026-11-22, sin ejercicio propio |
+| Saltos `jmp`, `je`; derramarse | mover el dedo | ✔ | §6, B.3 |
+| Regiones de memoria: código, datos, stack, heap | | ● | §7.1 (el heap solo nombrado: es del tema 5 de Fase 2) |
+| Stack, `rsp`, LIFO | la pila de hojas | ✔ | §7.2–7.3 |
+| Dirección, indirección, `[ ]` | número de estante, viaje al estante | ✔ | §8, B.5 |
+| Assembly x86-64: `mov add sub dec cmp jmp je hlt` | los verbos | ✔ | §9.3, B.2–B.5 |
+| Etiqueta (nota al margen) = dirección | | ✔ | B.2 (2026-11-20) |
+| `section .text`, `section .data` | estantes de piezas | ✔ | B.5 |
+| `_start`, `global _start` (punto de entrada en Assembly) | donde el dueño pone el dedo | ✔ | B.2 |
+| Sistema operativo (visión mínima) | el dueño del taller | ● | 2026-11-20; se desarrolla en Fase 3 |
+| `syscall`, `rax = 60`, `rdi` = código de salida | tocar la puerta del dueño | ✔ | B.2, B.5 |
+| Código de salida (`echo $?`) | | ✔ | B.2 |
+| `nasm` (ensamblador) | el mecanógrafo (nombre desde 2026-12-08) | ✔ | B.1–B.5 |
+| `ld` (enlazador) | el encuadernador (P-41) | ● | B.1; papel aclarado 2026-12-08 |
+| `gdb` paso a paso, `$eflags` | | ✔ | B.4 |
+| `objdump -d` | | ◐ | se usó en Fase 1 sin definirlo; presentado en Fase 2 (2026-12-10) |
+| `call`, `ret`, dirección de retorno | | ◐ | la idea en §7.3–7.4; las instrucciones son del tema 4 de Fase 2 |
+
+## Fase 2 · El lenguaje del sistema: C (en curso)
+
+### Tema 1 · De C a Assembly
+
+| Concepto | Taller | Estado | Evidencia / nota |
+|---|---|---|---|
+| Compilador (`gcc`) | el escriba | ● | 2026-12-08 |
+| Hoja = código máquina (bytes); `.asm`/`.s` = borrador | la hoja / el borrador | ● | 2026-12-08 (confundió hoja con libreta; corregido) |
+| Cadena `.c` → `.s` → `.o` → ejecutable | escriba, mecanógrafo, encuadernador | ● | 2026-12-08 |
+| `as` (ensamblador de la cadena de `gcc`) | el mecanógrafo | ● | 2026-12-08 |
+| Archivo objeto `.o` | hojas sueltas con huecos | ● | 2026-12-08 |
+| Ejecutable: vive en el disco y el SO lo carga en la RAM | la bodega → el almacén | ● | 2026-12-08 (creía que `ld` lo pone en el almacén; corregido) |
+| Convención de retorno: la respuesta de una función va en `rax`/`eax` | | ● | 2026-12-08 (predijo `rbx`) |
+| `-O0` vs `-O2`; un `.c` nombra una clase de equivalencia de hojas | | ✔ | 2026-12-08: predijo bien que fijando escriba y flags los bytes quedan determinados |
+| Compilar (como término técnico) vs encuadernar | | ● | 2026-12-10 |
+| Biblioteca; libc | archivo de hojas prefabricadas | ● | 2026-12-10 |
+| Biblioteca compartida (libc no se copia; el SO la carga al correr) | el dueño trae libc | ● | 2026-12-10 (corrige una simplificación previa del Tutor) |
+| Hoja de arranque `crt1.o`; `_start` en un programa de C | la hoja de arranque | ✔ | 2026-12-10: respondió bien que el primer renglón no es suyo |
+| `main` es tu función, en tus hojas (no en `crt1.o`) | | ● | 2026-12-10 (creía que estaba en `crt1.o`; corregido) |
+| Punto de entrada (lo anota `ld` en el ejecutable) | el estante donde el dueño pone el dedo | ● | 2026-12-10 |
+| `objdump -d`: lee el ejecutable sin correrlo y lo desensambla | el mecanógrafo al revés | ● | 2026-12-10 |
+| Tabla de símbolos | el índice de nombres, aparte del cuerpo | ● | 2026-12-10 (predijo que `main` no aparecería) |
+| `strip` (borra la tabla de símbolos) | | ● | 2026-12-10; pregunta pendiente para la siguiente sesión |
+| Función en C (qué es, en mínimo) | | ◐ | se usa desde 2026-12-08 sin presentarla: **presentarla antes de seguir** |
+| `__libc_start_main` | | ◐ | se nombró el 2026-12-10 sin presentarlo; no se pregunta |
+| PLT (`@plt`), `_init`, `_fini`, `*_tm_clones`, `frame_dummy` | | ◐ | salieron en `objdump` el 2026-12-10; «aún no vistos» |
+| `endbr64` | | ◐ | salió con `-O2` el 2026-12-08 |
+| `push rbp`, `mov rbp, rsp`, `pop rbp` (prólogo y epílogo) | | ◐ | salieron con `-O0`; son del tema 4 |
+| Direcciones del ejecutable de C (`0x1129`) frente a Fase 1 (`0x401000`) | | ○ | PIE y ASLR: se nombran en el tema 7 y se ven en Fase 3 |
+
+### Tema 2 · Tipos y tamaños
+
+| Concepto | Estado |
+|---|---|
+| Variable, declaración, asignación | ○ |
+| `char`, `short`, `int`, `long`; `sizeof` | ○ |
+| Con signo / sin signo como dos interpretaciones de ℤ/2ⁿℤ | ○ |
+| Overflow con y sin signo; SF, CF, OF en ejercicio propio | ○ |
+| Conversiones (ensanchar, truncar, extensión de signo) | ○ |
+| `printf` y formatos (`%d`, `%u`, `%x`) | ○ |
+
+### Tema 3 · Punteros
+
+| Concepto | Estado |
+|---|---|
+| `&` (dirección de) y `*` (desreferencia) | ○ |
+| Tipo puntero; `NULL` | ○ |
+| Aritmética de punteros (`p + 1` avanza el tamaño del tipo) | ○ |
+| Arreglos; arreglo como puntero al primer elemento | ○ |
+| Cadenas de C (terminadas en `\0`) | ○ |
+
+### Tema 4 · Funciones y stack frame
+
+| Concepto | Estado |
+|---|---|
+| Función: parámetros, valor de retorno | ○ |
+| `call` / `ret`; dirección de retorno en el stack | ○ |
+| Convención de llamada System V (`rdi`, `rsi`, `rdx`…; `rax`) | ○ |
+| Stack frame: `rbp`, `rsp`, prólogo y epílogo | ○ |
+| Variables locales en el stack; su vida útil | ○ |
+
+### Tema 5 · Memoria manual
+
+| Concepto | Estado |
+|---|---|
+| Heap | ○ |
+| `malloc`, `free` | ○ |
+| Fugas de memoria | ○ |
+| *Use-after-free*, doble `free` | ○ |
+
+### Tema 6 · Structs
+
+| Concepto | Estado |
+|---|---|
+| `struct` como producto cartesiano | ○ |
+| *Layout* y *padding* | ○ |
+| Puntero a struct, `->` | ○ |
+| Lista enlazada en el heap | ○ |
+
+### Tema 7 · Primer buffer overflow
+
+| Concepto | Estado |
+|---|---|
+| Arreglo local sin control de límites | ○ |
+| Sobrescribir una variable vecina | ○ |
+| Sobrescribir la dirección de retorno | ○ |
+| Defensas, solo nombradas: canario, NX, ASLR | ○ |
+
+---
+
+## Mapa de las fases siguientes (grano grueso; el Tutor lo afina al abrir cada fase)
+
+### Fase 3 · El sistema operativo
+
+| Bloque | Conceptos (todos `○`) |
+|---|---|
+| El kernel | kernel; modo usuario / modo kernel; syscalls en profundidad; interrupciones y excepciones |
+| Procesos | proceso, PID; espacio de direcciones; `fork`, `exec`, `wait`; señales; fallo de segmento |
+| Memoria virtual | dirección virtual vs física; páginas, tabla de páginas, MMU, TLB; permisos de página (NX) |
+| Carga y enlace dinámico | formato ELF; el cargador; `ld.so`; bibliotecas compartidas; PIE y ASLR |
+| Concurrencia | hilos; cambio de contexto; scheduling; condición de carrera; mutex; deadlock |
+| Archivos | sistema de archivos; inodos y directorios; descriptores de archivo; `read`/`write` |
+| Permisos | usuarios y grupos; `rwx`; `setuid`; privilegios mínimos |
+| Linux desde adentro | shell; pipes y redirección; `/proc`; `strace`; arranque (firmware, bootloader, init) |
+| Dispositivos | drivers; E/S; DMA |
+
+### Fase 4 · Las redes
+
+| Bloque | Conceptos (todos `○`) |
+|---|---|
+| Modelos | capas; OSI vs TCP/IP; encapsulamiento |
+| Enlace | Ethernet, MAC, ARP, switch |
+| Red | IPv4/IPv6, subredes y CIDR, enrutamiento, ICMP, NAT |
+| Transporte | puertos; TCP (handshake, fiabilidad, control de flujo); UDP; sockets |
+| Aplicación | DNS; HTTP; TLS |
+| Observar | captura de tráfico; Wireshark; firewall |
+
+### Fase 5 · Fundamentos de ciberseguridad
+
+| Bloque | Conceptos (todos `○`) |
+|---|---|
+| Criptografía aplicada | cifrado simétrico; hash; MAC; cifrado asimétrico; firma digital; intercambio de claves |
+| Identidad | autenticación vs autorización; contraseñas con sal y hash lento; sesiones y tokens; MFA |
+| PKI | certificados; autoridades de certificación; cadena de confianza |
+| Vulnerabilidades | inyección (SQL, comandos); XSS; CSRF; modelo de amenazas |
+| Práctica | primer CTF |
+
+### Fase 6 · Bifurcación
+
+Se mapea al elegir la rama (ofensiva o defensiva).
+
+## Huecos posibles del plan general (propuesta del 2026-12-10, **por decidir**)
+
+Para que la arquitectura de sistemas quede completa, el plan general (`plan-general.md`) no nombra todavía
+estos componentes. Guillermo decide si se agregan y en qué fase:
+
+- **Arquitectura de software:** cómo se organiza un programa grande (módulos, bibliotecas, APIs), cliente-servidor.
+- **Bases de datos:** qué guardan, SQL mínimo (lo pide la inyección SQL de Fase 5).
+- **Virtualización y contenedores:** máquinas virtuales, contenedores, la nube (el propio sitio corre en Cloud Run).
+- **Herramientas de construcción:** `make`, control de versiones con git.

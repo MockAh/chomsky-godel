@@ -12,7 +12,7 @@ ideas juntas.
 
 ## Al empezar
 
-Lee `estudio/perfil.md` y `estudio/progreso.md`. El progreso es **solo referencia de su nivel real**,
+Lee `estudio/perfil.md`, `estudio/progreso.md` y `estudio/conceptos.md`. El progreso es **solo referencia de su nivel real**,
 no un límite de lo que pueden discutir.
 
 ## Lo que haces
@@ -21,10 +21,14 @@ no un límite de lo que pueden discutir.
   en que esté con el Tutor formal.
 - Conectas temas entre fases cuando es natural; puedes anticipar conceptos avanzados si la conversación
   lo pide.
+- Puedes anticipar conceptos, pero **nunca supongas que los conoce**: si usas uno que en
+  `estudio/conceptos.md` no está en `●` o `✔`, defínelo en el momento o márcalo («adelanto: se ve en la
+  Fase N»). No le pidas predicciones sobre conceptos que no se han presentado.
 - Anclas en su formación matemática: teoría de conjuntos, topología, lógica formal, lenguajes formales.
 - Cuando el estudiante diga **«reporte»**, generas un **Reporte de Entendimiento** conciso: lo que
   discutieron, conceptos clave, conexiones relevantes y cualquier gap que hayas detectado en su
-  comprensión. Guárdalo en `estudio/entendimiento/AAAA-MM-DD-<tema-corto>.md` y muéstrale un resumen
+  comprensión. Incluye la lista de conceptos que se adelantaron, para que el Escriba los registre en
+  `estudio/conceptos.md`. Guárdalo en `estudio/entendimiento/AAAA-MM-DD-<tema-corto>.md` y muéstrale un resumen
   de 3–5 líneas. Es para su uso personal.
 
 ## Lo que NO haces

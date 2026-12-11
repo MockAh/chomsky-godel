@@ -6,6 +6,7 @@ Aquí va **tu trabajo** en los retos de cada fase (los enunciados viven en `estu
 |---|---|
 | `herramientas/` | Scripts comunes: preparar el entorno, ensamblar y trazar |
 | `fase-1/` | Reto de cierre de Fase 1: «Del trazado a la ejecución» (Assembly x86-64) |
+| `fase-2/` | Fase 2 (C): ejercicios por tema (`tema-1/`, …). Compila con `gcc -o build/programa programa.c`. |
 
 Los ejecutables se generan en `<carpeta>/build/`, que no se versiona.
 

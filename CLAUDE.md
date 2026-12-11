@@ -26,6 +26,10 @@ Retos de fase: trabajo en `retos/fase-N/`, herramientas en `retos/herramientas/`
 
 Formato por defecto en sesiones de estudio: respuestas cortas, aptas para pantalla de teléfono.
 
+**Regla de prerrequisitos:** ningún tutor pregunta ni se apoya en un concepto que no se haya presentado.
+`estudio/conceptos.md` es el mapa del programa y el estado de cada concepto; el Tutor lo consulta antes de
+cada cápsula y el Escriba lo actualiza al cierre.
+
 ## Trabajo en el sitio
 
 - Pruebas: `cd sitio && .venv/bin/python -m pytest -q`.
