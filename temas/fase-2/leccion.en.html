@@ -222,12 +222,13 @@
   <div class="colophon">Guillermo · Plan approved on 2026-11-23 · In progress</div>
 </header>
 
-<span class="estado curso">In progress · no sessions yet</span>
+<span class="estado curso">In progress · topic 1</span>
 
 <nav class="tabs" role="tablist">
   <button class="tab-btn active" role="tab" data-target="t1" data-seccion="s1" data-titulo="Fase 2 · El plan" data-etiqueta="Phase 2 · The plan"><span class="num">I.</span><span class="name">The plan</span><span class="marker">→</span></button>
   <button class="tab-btn" role="tab" data-target="t2" data-seccion="s2" data-titulo="Fase 2 · Los siete temas" data-etiqueta="Phase 2 · The seven topics"><span class="num">II.</span><span class="name">The seven topics</span><span class="marker">→</span></button>
   <button class="tab-btn" role="tab" data-target="t3" data-seccion="s3" data-titulo="Fase 2 · Lo que viene de la Fase 1" data-etiqueta="Phase 2 · What carries over from Phase 1"><span class="num">III.</span><span class="name">What comes from Phase 1</span><span class="marker">→</span></button>
+  <button class="tab-btn" role="tab" data-target="t4" data-seccion="s4" data-titulo="Fase 2 · Tema 1 · De C a Assembly" data-etiqueta="Phase 2 · Topic 1 · From C to Assembly"><span class="num">IV.</span><span class="name">Topic 1 · From C to Assembly</span><span class="marker">→</span></button>
 </nav>
 
 <!-- ===== I. EL PLAN ===== -->
@@ -262,7 +263,7 @@
   <p>In strict order. This page will fill up with the notes and exercises of each topic as the sessions progress.</p>
   <div class="tabla"><table class="datos">
     <tr><th>#</th><th>Topic</th><th>Anchor in Phase 1</th><th>Status</th></tr>
-    <tr><td>1</td><td><strong>From C to Assembly</strong>: <code>gcc -S -O0</code>, <code>objdump</code></td><td>The compiler writes the sheet for you</td><td>Next</td></tr>
+    <tr><td>1</td><td><strong>From C to Assembly</strong>: <code>gcc -S -O0</code>, <code>objdump</code></td><td>The compiler writes the sheet for you</td><td>In progress</td></tr>
     <tr><td>2</td><td><strong>Types and sizes</strong>: signed and unsigned, overflow</td><td><span class="math">ℤ/2ⁿℤ</span>; SF, CF, OF</td><td>Not started</td></tr>
     <tr><td>3</td><td><strong>Pointers</strong>: <code>&amp;</code>, <code>*</code>, arithmetic, arrays</td><td>The shelf and the trip to the shelf; <code>inc rsi</code></td><td>Not started</td></tr>
     <tr><td>4</td><td><strong>Functions and stack frame</strong>: <code>call</code>/<code>ret</code></td><td>The pile of sheets; return address</td><td>Not started</td></tr>
@@ -292,7 +293,76 @@
   </div>
 </section>
 
-<div class="footnote">Source: Phase 2 plan (estudio/fases/fase-2.md), approved on 2026-11-23.</div>
+<!-- ===== IV. TOPIC 1 · FROM C TO ASSEMBLY ===== -->
+<section class="panel" id="t4" role="tabpanel">
+  <span class="estado curso">Topic 1 · in progress · sessions 2026-12-08 and 2026-12-10</span>
+
+  <h2><span class="marker">§ 5</span>The scribe</h2>
+  <p>In Phase 1 you wrote the instruction sheet yourself, line by line. In C you write something shorter, and a <strong>scribe</strong> (the compiler, <code>gcc</code>) writes the sheet for you.</p>
+  <div class="aside">
+    <span class="label">What “the sheet” literally is</span>
+    The machine code: the bytes stored in memory that the finger (<code>rip</code>) moves over. <code>mt2.asm</code> and <code>mt5.asm</code> are the readable drafts of a sheet. <code>nasm</code> + <code>ld</code> turn each one into the real sheet, the bytes inside the executable. So “sheet” means those bytes, and the <code>.asm</code> is how we read them.
+  </div>
+
+  <h2><span class="marker">§ 6</span>The chain</h2>
+  <div class="derivation">
+    <span class="step"><span class="key">.c</span> <span class="comment">— the draft you write</span></span>
+    <span class="step">→ scribe (<code>gcc</code>) → <span class="key">.s</span> <span class="comment">— draft in Assembly</span></span>
+    <span class="step">→ typist (<code>as</code>) → <span class="key">.o</span> <span class="comment">— loose sheets, with gaps</span></span>
+    <span class="step">→ bookbinder (<code>ld</code>) → <span class="key">executable</span> <span class="comment">— binds the sheets and fills in the shelf numbers</span></span>
+    <span class="step">→ stays in the warehouse (disk); when you run it, the owner (OS) brings it to the storeroom (RAM)</span>
+  </div>
+  <p>The typist copies almost one to one, deciding nothing. The scribe does decide: one line of C can become several instructions.</p>
+
+  <h3>First job for the scribe</h3>
+  <pre class="code"><span class="k">int</span> main(<span class="k">void</span>) { <span class="k">return</span> 7; }</pre>
+  <div class="tabla"><table class="datos">
+    <tr><th><code>gcc -S -O0</code></th><th><code>gcc -S -O2</code></th></tr>
+    <tr><td><code>push rbp</code><br><code>mov rbp, rsp</code><br><code>mov eax, 7</code><br><code>pop rbp</code><br><code>ret</code></td><td><code>endbr64</code><br><code>mov eax, 7</code><br><code>ret</code></td></tr>
+  </table></div>
+  <div class="correccion">
+    <span class="label">Prediction and correction</span>
+    <p>You predicted the 7 would end up in <code>rbx</code>. Rule: a function leaves its answer in <code>rax</code> (<code>eax</code> is its low 4 bytes).</p>
+  </div>
+
+  <div class="theorem">
+    <div class="th-label">Math angle</div>
+    <div class="th-title">A .c names an equivalence class</div>
+    <p>A scribe is a program: <code>gcc</code> is itself a sheet that the owner loads into the storeroom when you run it. Different scribes (<code>gcc</code>, <code>clang</code>), versions or flags can write different sheets from the same <code>.c</code>. There is one limit: every sheet must behave the same way; here, “exit with 7”. The C standard defines what the program means, not which instructions to use.</p>
+    <p>A <code>.c</code> file doesn’t name one sheet: it names an <strong>equivalence class</strong> of sheets (same observable behavior). Each scribe picks one representative: <code>-O0</code> the long one, <code>-O2</code> the short one.</p>
+  </div>
+
+  <h2><span class="marker">§ 7</span>Libraries</h2>
+  <p><strong>Concept: library.</strong> A library is a set of sheets that others already wrote, compiled and stored in the warehouse (the disk). They handle chores that almost every program needs.</p>
+  <p><strong>libc</strong> is the C standard library, the one that comes with almost every C program. Among its sheets is, for example, the one that <strong>ends the program</strong>.</p>
+  <p>In the workshop: a <strong>file of prefabricated sheets</strong>. They don’t all reach your program the same way. The startup sheets (like <code>crt1.o</code>, §8) are <strong>copied</strong> into your book by the bookbinder (<code>ld</code>). libc’s usually aren’t: libc is a <strong>shared library</strong>, and the bookbinder only notes “this book needs libc”. When you run the program, <strong>the owner</strong> brings it to the storeroom and connects it.</p>
+  <div class="aside">
+    <span class="label">Compiling is not binding</span>
+    “Compiled” is a technical term, not a metaphor. Compiling is what the scribe (<code>gcc</code>) does: it turns a C draft into a sheet. Strictly, the scribe produces the <code>.s</code> and the typist turns it into bytes, but in common usage “compiling” names that whole stretch, from <code>.c</code> to loose <code>.o</code> sheets. So a library is sheets already compiled: someone wrote the C draft, the scribe and the typist turned it into bytes long ago, and it was stored in the warehouse. Your program doesn’t compile them again: they are only joined to yours (the startup ones by the bookbinder; shared ones, like libc, by the owner when the program runs). Compiling is writing the sheet; binding is putting sheets together. They are two different steps.
+  </div>
+
+  <h2><span class="marker">§ 8</span>The startup sheet</h2>
+  <p><strong>Concept: the startup sheet.</strong> The owner always puts the finger on <code>_start</code>, just like in Phase 1. In C, you don’t write <code>_start</code>: it comes in a prefabricated loose sheet, <code>crt1.o</code>, that ships with libc. The bookbinder binds it to your <code>main</code> without being asked. That sheet sets up the workshop and then sends the finger to your <code>main</code>.</p>
+  <div class="correccion">
+    <span class="label"><code>main</code> is not in <code>crt1.o</code></span>
+    <p><code>main</code> is your function: the one you write in your <code>.c</code> (<code>int main(void){ return 7; }</code>). It ends up in your loose sheets, not in the prefabricated ones. What <code>crt1.o</code> holds is <code>_start</code>.</p>
+  </div>
+  <p>So why does <code>_start</code> go first? Because the bookbinder writes into the executable which shelf it starts at (the entry point), and it writes the one for <code>_start</code>. The owner puts the finger there. It’s the same rule as in Phase 1. The only thing that changed is who wrote <code>_start</code>: before, you (<code>mt2.asm</code>); now, <code>crt1.o</code>.</p>
+
+  <h3>Who knocks on the owner’s door with the 7?</h3>
+  <ol class="pasos">
+    <li>The owner puts the finger on <code>_start</code> (from <code>crt1.o</code>, not yours).</li>
+    <li>After setting up the workshop, the finger reaches your <code>main</code>.</li>
+    <li><code>main</code> leaves 7 in <code>eax</code> and does <code>ret</code>: the finger goes back to libc’s sheets.</li>
+    <li>Libc knocks on the door: <code>syscall</code> with <code>rax = 60</code> and the 7 in <code>rdi</code>.</li>
+  </ol>
+  <div class="respuesta">
+    <span class="label">Your answer</span>
+    <p>The first line the carpenter runs isn’t yours: it’s <code>_start</code>’s, in <code>crt1.o</code>. In Phase 1 you were <code>_start</code> and knocked on the door yourself; in C you get a prefabricated startup and you only write the function it calls.</p>
+  </div>
+</section>
+
+<div class="footnote">Source: Phase 2 plan (estudio/fases/fase-2.md), approved on 2026-11-23, and the topic 1 sessions (2026-12-08 and 2026-12-10).</div>
 
 </div>
 

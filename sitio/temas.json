@@ -135,11 +135,12 @@
       "secciones": [
         {"id": "s1", "nombre": "El plan", "en": {"nombre": "The plan"}},
         {"id": "s2", "nombre": "Los siete temas", "en": {"nombre": "The seven topics"}},
-        {"id": "s3", "nombre": "Lo que viene de la Fase 1", "en": {"nombre": "What carries over from Phase 1"}}
+        {"id": "s3", "nombre": "Lo que viene de la Fase 1", "en": {"nombre": "What carries over from Phase 1"}},
+        {"id": "s4", "nombre": "Tema 1 · De C a Assembly", "en": {"nombre": "Topic 1 · From C to Assembly"}}
       ],
       "pestanas": [
         {"id": "leccion", "etiqueta": "Lección", "anotable": true,
-         "archivo": "temas/fase-2/leccion.html", "version": "v0.2",
+         "archivo": "temas/fase-2/leccion.html", "version": "v0.3",
          "en": {"etiqueta": "Lesson", "archivo": "temas/fase-2/leccion.en.html"}}
       ]
     }

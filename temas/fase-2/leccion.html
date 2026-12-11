@@ -222,12 +222,13 @@
   <div class="colophon">Guillermo · Plan aprobado el 2026-11-23 · En curso</div>
 </header>
 
-<span class="estado curso">En curso · aún sin sesiones</span>
+<span class="estado curso">En curso · tema 1</span>
 
 <nav class="tabs" role="tablist">
   <button class="tab-btn active" role="tab" data-target="t1" data-seccion="s1" data-titulo="Fase 2 · El plan"><span class="num">I.</span><span class="name">El plan</span><span class="marker">→</span></button>
   <button class="tab-btn" role="tab" data-target="t2" data-seccion="s2" data-titulo="Fase 2 · Los siete temas"><span class="num">II.</span><span class="name">Los siete temas</span><span class="marker">→</span></button>
   <button class="tab-btn" role="tab" data-target="t3" data-seccion="s3" data-titulo="Fase 2 · Lo que viene de la Fase 1"><span class="num">III.</span><span class="name">Lo que viene de la Fase 1</span><span class="marker">→</span></button>
+  <button class="tab-btn" role="tab" data-target="t4" data-seccion="s4" data-titulo="Fase 2 · Tema 1 · De C a Assembly"><span class="num">IV.</span><span class="name">Tema 1 · De C a Assembly</span><span class="marker">→</span></button>
 </nav>
 
 <!-- ===== I. EL PLAN ===== -->
@@ -262,7 +263,7 @@
   <p>En orden estricto. Esta página se irá llenando con las notas y los ejercicios de cada tema conforme avancen las sesiones.</p>
   <div class="tabla"><table class="datos">
     <tr><th>#</th><th>Tema</th><th>Ancla en la Fase 1</th><th>Estado</th></tr>
-    <tr><td>1</td><td><strong>De C a Assembly</strong>: <code>gcc -S -O0</code>, <code>objdump</code></td><td>El compilador escribe la hoja por ti</td><td>Siguiente</td></tr>
+    <tr><td>1</td><td><strong>De C a Assembly</strong>: <code>gcc -S -O0</code>, <code>objdump</code></td><td>El compilador escribe la hoja por ti</td><td>En curso</td></tr>
     <tr><td>2</td><td><strong>Tipos y tamaños</strong>: con y sin signo, overflow</td><td><span class="math">ℤ/2ⁿℤ</span>; SF, CF, OF</td><td>Por empezar</td></tr>
     <tr><td>3</td><td><strong>Punteros</strong>: <code>&amp;</code>, <code>*</code>, aritmética, arreglos</td><td>El estante y el viaje al estante; <code>inc rsi</code></td><td>Por empezar</td></tr>
     <tr><td>4</td><td><strong>Funciones y stack frame</strong>: <code>call</code>/<code>ret</code></td><td>La pila de hojas; dirección de retorno</td><td>Por empezar</td></tr>
@@ -293,7 +294,76 @@
   </div>
 </section>
 
-<div class="footnote">Fuente: plan de la Fase 2 (estudio/fases/fase-2.md), aprobado el 2026-11-23.</div>
+<!-- ===== IV. TEMA 1 · DE C A ASSEMBLY ===== -->
+<section class="panel" id="t4" role="tabpanel">
+  <span class="estado curso">Tema 1 · en curso · sesiones 2026-12-08 y 2026-12-10</span>
+
+  <h2><span class="marker">§ 5</span>El escriba</h2>
+  <p>En la Fase 1 escribías tú la hoja de instrucciones, renglón por renglón. En C escribes algo más corto, y un <strong>escriba</strong> (el compilador, <code>gcc</code>) escribe la hoja por ti.</p>
+  <div class="aside">
+    <span class="label">Qué es «la hoja», literalmente</span>
+    El código máquina: los bytes guardados en memoria que recorre el dedo (<code>rip</code>). <code>mt2.asm</code> y <code>mt5.asm</code> son los borradores legibles de una hoja. <code>nasm</code> + <code>ld</code> convierten cada uno en la hoja real, los bytes dentro del ejecutable. Así que «hoja» significa esos bytes, y el <code>.asm</code> es la forma en que los leemos.
+  </div>
+
+  <h2><span class="marker">§ 6</span>La cadena</h2>
+  <div class="derivation">
+    <span class="step"><span class="key">.c</span> <span class="comment">— el borrador que escribes tú</span></span>
+    <span class="step">→ escriba (<code>gcc</code>) → <span class="key">.s</span> <span class="comment">— borrador en Assembly</span></span>
+    <span class="step">→ mecanógrafo (<code>as</code>) → <span class="key">.o</span> <span class="comment">— hojas sueltas, con huecos</span></span>
+    <span class="step">→ encuadernador (<code>ld</code>) → <span class="key">ejecutable</span> <span class="comment">— une las hojas y llena los números de estante</span></span>
+    <span class="step">→ queda en la bodega (disco); al correrlo, el dueño (SO) lo lleva al almacén (RAM)</span>
+  </div>
+  <p>El mecanógrafo copia casi uno a uno, sin decidir nada. El escriba sí decide: una línea de C puede volverse varias instrucciones.</p>
+
+  <h3>Primer encargo al escriba</h3>
+  <pre class="code"><span class="k">int</span> main(<span class="k">void</span>) { <span class="k">return</span> 7; }</pre>
+  <div class="tabla"><table class="datos">
+    <tr><th><code>gcc -S -O0</code></th><th><code>gcc -S -O2</code></th></tr>
+    <tr><td><code>push rbp</code><br><code>mov rbp, rsp</code><br><code>mov eax, 7</code><br><code>pop rbp</code><br><code>ret</code></td><td><code>endbr64</code><br><code>mov eax, 7</code><br><code>ret</code></td></tr>
+  </table></div>
+  <div class="correccion">
+    <span class="label">Predicción y corrección</span>
+    <p>Predijiste que el 7 quedaría en <code>rbx</code>. Regla: una función deja su respuesta en <code>rax</code> (<code>eax</code> son sus 4 bytes bajos).</p>
+  </div>
+
+  <div class="theorem">
+    <div class="th-label">Ancla matemática</div>
+    <div class="th-title">Un .c nombra una clase de equivalencia</div>
+    <p>Un escriba es un programa: <code>gcc</code> es a su vez una hoja que el dueño carga en el almacén cuando lo corres. Escribas distintos (<code>gcc</code>, <code>clang</code>), versiones o flags pueden escribir hojas distintas a partir del mismo <code>.c</code>. Hay un límite: toda hoja debe comportarse igual; aquí, «terminar con 7». El estándar de C define qué significa el programa, no qué instrucciones usar.</p>
+    <p>Un <code>.c</code> no nombra una hoja: nombra una <strong>clase de equivalencia</strong> de hojas (mismo comportamiento observable). Cada escriba elige un representante: <code>-O0</code> el largo, <code>-O2</code> el corto.</p>
+  </div>
+
+  <h2><span class="marker">§ 7</span>Bibliotecas</h2>
+  <p><strong>Concepto: biblioteca (library).</strong> Una biblioteca es un conjunto de hojas que otros ya escribieron, compiladas y guardadas en la bodega (el disco). Sirven para trámites que casi todo programa necesita.</p>
+  <p><strong>libc</strong> es la biblioteca estándar de C, la que acompaña a casi todo programa en C. Entre sus hojas está, por ejemplo, la de <strong>terminar el programa</strong>.</p>
+  <p>En el taller: un <strong>archivo de hojas prefabricadas</strong>. No todas llegan igual a tu programa. Las hojas de arranque (como <code>crt1.o</code>, §8) el encuadernador (<code>ld</code>) las <strong>copia</strong> a tu cuaderno. Las de libc normalmente no: libc es una <strong>biblioteca compartida</strong>, y el encuadernador solo anota «este cuaderno necesita libc». Al correr el programa, <strong>el dueño</strong> la trae al almacén y la conecta.</p>
+  <div class="aside">
+    <span class="label">Compilar no es encuadernar</span>
+    «Compiladas» es un término técnico, no una metáfora. Compilar es lo que hace el escriba (<code>gcc</code>): convierte un borrador en C en hoja. En rigor el escriba produce el <code>.s</code> y el mecanógrafo lo pasa a bytes, pero en el uso común «compilar» nombra todo ese tramo, de <code>.c</code> a hojas sueltas <code>.o</code>. Así que una biblioteca son hojas ya compiladas: alguien escribió el borrador en C, el escriba y el mecanógrafo lo convirtieron en bytes hace tiempo, y quedaron guardadas en la bodega. Tu programa no las vuelve a compilar: solo se unen a las tuyas (las de arranque, el encuadernador; las compartidas, como libc, el dueño al correr el programa). Compilar es escribir la hoja; encuadernar es juntar hojas. Son dos pasos distintos.
+  </div>
+
+  <h2><span class="marker">§ 8</span>La hoja de arranque</h2>
+  <p><strong>Concepto: la hoja de arranque.</strong> El dueño siempre pone el dedo en <code>_start</code>, igual que en Fase 1. En C, tú no escribes <code>_start</code>: viene en una hoja suelta prefabricada, <code>crt1.o</code>, que acompaña a libc. El encuadernador la une a tu <code>main</code> sin que se lo pidas. Esa hoja prepara el taller y luego manda el dedo a tu <code>main</code>.</p>
+  <div class="correccion">
+    <span class="label"><code>main</code> no está en <code>crt1.o</code></span>
+    <p><code>main</code> es tu función: la que escribes en tu <code>.c</code> (<code>int main(void){ return 7; }</code>). Termina en tus hojas sueltas, no en las prefabricadas. Lo que hay en <code>crt1.o</code> es <code>_start</code>.</p>
+  </div>
+  <p>Entonces, ¿por qué <code>_start</code> va primero? Porque el encuadernador anota en el ejecutable en qué estante empieza (el punto de entrada), y anota el de <code>_start</code>. El dueño pone el dedo ahí. Es la misma regla que en Fase 1. Lo único que cambió es quién escribió <code>_start</code>: antes tú (<code>mt2.asm</code>), ahora <code>crt1.o</code>.</p>
+
+  <h3>¿Quién toca la puerta del dueño con el 7?</h3>
+  <ol class="pasos">
+    <li>El dueño pone el dedo en <code>_start</code> (de <code>crt1.o</code>, no tuyo).</li>
+    <li>Tras preparar el taller, el dedo llega a tu <code>main</code>.</li>
+    <li><code>main</code> deja el 7 en <code>eax</code> y hace <code>ret</code>: el dedo vuelve a las hojas de libc.</li>
+    <li>Libc toca la puerta: <code>syscall</code> con <code>rax = 60</code> y el 7 en <code>rdi</code>.</li>
+  </ol>
+  <div class="respuesta">
+    <span class="label">Tu respuesta</span>
+    <p>El primer renglón que ejecuta el carpintero no es tuyo: es el de <code>_start</code>, en <code>crt1.o</code>. En la Fase 1 tú eras <code>_start</code> y tocabas la puerta tú mismo; en C te dan un arranque prefabricado y tú solo escribes la función que él llama.</p>
+  </div>
+</section>
+
+<div class="footnote">Fuente: plan de la Fase 2 (estudio/fases/fase-2.md), aprobado el 2026-11-23, y las sesiones del tema 1 (2026-12-08 y 2026-12-10).</div>
 
 </div>
 
