@@ -28,6 +28,8 @@
 
 ## 2026-12-08 · Fase 2, tema 1 (lección nueva o intro de Fase 2): el compilador como escriba
 
+- **Atendido 2026-12-10:** pestaña IV «Tema 1 · De C a Assembly» de Fase 2 (v0.3), unida a `main` con aprobación del estudiante; sin desplegar.
+
 - **Qué cambiar:** abrir la lección de C con esta frase, que el estudiante pidió conservar tal cual (EN; dar
   su versión ES): «In Phase 1 you wrote the instruction sheet yourself, line by line. In C you write
   something shorter, and a scribe (the compiler, gcc) writes the sheet for you.» Aclarar qué es «la hoja»
@@ -48,6 +50,8 @@
 - **Por qué:** sesión 2026-12-08 (Tutor, Fase 2 tema 1): el estudiante dijo que esa línea le ayudó mucho.
 
 ## 2026-12-10 · Fase 2, tema 1 (misma lección que la entrada anterior): biblioteca, compilar vs. encuadernar, hoja de arranque
+
+- **Atendido 2026-12-10:** pestaña IV «Tema 1 · De C a Assembly» de Fase 2 (v0.3), unida a `main` con aprobación del estudiante; sin desplegar.
 
 - **Qué cambiar:** añadir estos tres párrafos, que el estudiante pidió conservar tal cual (ES; dar su versión EN):
   1. «**Concepto: biblioteca (library).** Una biblioteca es un conjunto de hojas que otros ya escribieron,
@@ -78,3 +82,12 @@
 - **Por qué:** sesión 2026-12-10 (Tutor, Fase 2 tema 1): el estudiante preguntó quién llama a `main`; los
   pidió para el sitio (el 4 y el 5 corrigen que creyera que `main` vive en `crt1.o`). Metáfora nueva: el **archivo de hojas prefabricadas** (biblioteca) y la **hoja de
   arranque** (`crt1.o`), para `lenguaje-compartido.md`.
+
+## 2026-12-10 · Fase 2, tema 1 (`temas/fase-2/leccion.html`, §8): el número del trámite de salida de libc
+
+- **Qué cambiar:** el cuarto paso de «¿Quién toca la puerta del dueño con el 7?» dice que libc hace `syscall`
+  con `rax = 60`. En glibc, `exit` termina con el trámite `exit_group` (`rax = 231`), que cierra todos los hilos
+  del proceso; el 60 es el `exit` que el estudiante usó en Fase 1. Matizar: «el mismo tipo de trámite que en
+  Fase 1 (glibc usa el número 231, `exit_group`; lo verás en Fase 3)», o quitar el número. En `.html` y `.en.html`.
+- **Por qué:** imprecisión del Tutor detectada por el Escriba al cierre de la sesión 2026-12-10
+  (`sesiones/2026-12-10-f2-t1-arranque.md`). Puede comprobarse con `strace ./siete` cuando `strace` esté presentado.

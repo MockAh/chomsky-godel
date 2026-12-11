@@ -97,7 +97,7 @@
 | Compilar (como término técnico) vs encuadernar | | ● | 2026-12-10 |
 | Biblioteca; libc | archivo de hojas prefabricadas | ● | 2026-12-10 |
 | Biblioteca compartida (libc no se copia; el SO la carga al correr) | el dueño trae libc | ● | 2026-12-10 (corrige una simplificación previa del Tutor) |
-| Hoja de arranque `crt1.o`; `_start` en un programa de C | la hoja de arranque | ✔ | 2026-12-10: respondió bien que el primer renglón no es suyo |
+| Hoja de arranque `crt1.o`; `_start` en un programa de C | la hoja de arranque | ✔ | 2026-12-10 (`sesiones/2026-12-10-f2-t1-arranque.md`): respondió bien que el primer renglón no es suyo |
 | `main` es tu función, en tus hojas (no en `crt1.o`) | | ● | 2026-12-10 (creía que estaba en `crt1.o`; corregido) |
 | Punto de entrada (lo anota `ld` en el ejecutable) | el estante donde el dueño pone el dedo | ● | 2026-12-10 |
 | `objdump -d`: lee el ejecutable sin correrlo y lo desensambla | el mecanógrafo al revés | ● | 2026-12-10 |

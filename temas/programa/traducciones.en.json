@@ -111,7 +111,6 @@
  "2026-12-10 (corrige una simplificación previa del Tutor)": "2026-12-10 (corrects an earlier simplification by the Tutor)",
  "Hoja de arranque `crt1.o`; `_start` en un programa de C": "Startup sheet `crt1.o`; `_start` in a C program",
  "la hoja de arranque": "the startup sheet",
- "2026-12-10: respondió bien que el primer renglón no es suyo": "2026-12-10: correctly answered that the first line isn't the student's own",
  "`main` es tu función, en tus hojas (no en `crt1.o`)": "`main` is your function, in your sheets (not in `crt1.o`)",
  "2026-12-10 (creía que estaba en `crt1.o`; corregido)": "2026-12-10 (thought it was in `crt1.o`; corrected)",
  "Punto de entrada (lo anota `ld` en el ejecutable)": "Entry point (written into the executable by `ld`)",
@@ -285,5 +284,6 @@
  "XSS y CSRF": "XSS and CSRF",
  "Primer CTF": "First CTF",
  "Fase 7 · Bifurcación": "Phase 7 · Branching",
- "Se mapea al elegir la rama (ofensiva o defensiva).": "Mapped when the branch is chosen (offensive or defensive)."
+ "Se mapea al elegir la rama (ofensiva o defensiva).": "Mapped when the branch is chosen (offensive or defensive).",
+ "2026-12-10 (`sesiones/2026-12-10-f2-t1-arranque.md`): respondió bien que el primer renglón no es suyo": "2026-12-10 (`sesiones/2026-12-10-f2-t1-arranque.md`): correctly answered that the first line isn't the student's own"
 }

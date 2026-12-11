@@ -6,12 +6,16 @@
 
 ## Estado actual
 
-- **Fase actual:** 2 — El lenguaje del sistema: C. Plan aprobado el 2026-11-23 (`fases/fase-2.md`).
-- **Último tema:** Fase 2, tema 1 iniciado (sesión 2026-12-08, en inglés): el compilador como escriba,
-  cadena `.c` → `.s` → `.o` → ejecutable, retorno en `rax`, `-O0` vs `-O2` (clase de equivalencia de hojas).
-- **Siguiente sesión:** seguir el tema 1. Retomar la pregunta pendiente: si `main` termina en `ret`, ¿quién
-  toca la puerta del dueño con el 7? (el código de arranque y libc). Luego `objdump` sobre el ejecutable.
-  Escritorio (WSL); `gcc` y `objdump` instalados (verificado 2026-12-08).
+- **Fase actual:** 2 — El lenguaje del sistema: C. Plan aprobado el 2026-11-23 (`fases/fase-2.md`); ampliado
+  el 2026-12-10 (interludio A: terminal y shell; tema 8: `make` y git). Temario general ampliado el mismo día
+  (`plan-general.md`; el anterior en `archivo/plan-general-original.md`).
+- **Último tema:** Fase 2, tema 1 (sesión 2026-12-10): quién llama a `main`. Biblioteca y libc (compartida),
+  compilar vs. encuadernar, la hoja de arranque `crt1.o` y `_start`, punto de entrada, `objdump -d` y la tabla
+  de símbolos.
+- **Siguiente sesión:** (1) presentar **«función en C»** (deuda desde 2026-12-08); (2) la pregunta pendiente de
+  `strip`: tras `strip siete`, ¿sigue saliendo con 7? ¿qué muestra `objdump -d siete | grep '>:'`?; (3) cerrar el
+  tema 1 y pasar al **interludio A** (terminal y shell) antes del tema 2. Antes de cada cápsula, revisar
+  `conceptos.md` (regla de prerrequisitos, 2026-12-10). Ejercicio en `retos/fase-2/tema-1/siete.c`.
 - **Nivel de dificultad actual:** alto al cierre de Fase 1 (escribe solo un bucle con indirección).
 
 ## Fases cerradas
@@ -33,6 +37,14 @@
 
 ### Para vigilar en Fase 2
 
+- **Falla del Tutor: conceptos sin presentar** (2026-12-10): preguntó o se apoyó en libc/biblioteca,
+  `crt1.o`, `objdump` (pidió predecir su salida) y la tabla de símbolos antes de presentarlos; usa «función en
+  C» sin presentarla desde el 2026-12-08. Lo señaló el estudiante. Medida: `conceptos.md` y la regla de
+  prerrequisitos en las skills. **Deuda abierta:** función en C.
+- **`main` vs. `_start`** (2026-12-10): creía que `gcc` traduce `main` a `_start` y que `main` vive en
+  `crt1.o`. Corregido: `_start` es de la hoja de arranque; `main` es suya y `_start` la llama (vía libc).
+- **Nombre vs. bytes** (2026-12-10): predijo que `main` no aparecería en `objdump`; aparece por la tabla de
+  símbolos. Se cierra con la pregunta de `strip` (pendiente).
 - **Convención de retorno** (2026-12-08): predijo que `main` deja el 7 en `rbx`; es `rax`/`eax`. Recién vista;
   reforzar en el tema 4 (`call`/`ret`).
 - **Quién carga qué** (2026-12-08): creía que el encuadernador (`ld`) pone los bytes en el almacén; corregido
@@ -88,6 +100,10 @@
 - Fase 2, tema 1 (2026-12-08): pidió estudiar en inglés y «nice and easy». Le sirvieron mucho las
   frases cortas que fijan qué es cada cosa («la hoja = los bytes; el `.asm` es el borrador»); pidió guardarlas
   para el sitio. La clase de equivalencia de hojas le cerró la idea de que un `.c` no determina una sola hoja.
+
+- Fase 2, tema 1 (2026-12-10): exige que cada término se defina antes de usarse; cuando el Tutor no lo
+  hizo, lo detectó y lo pidió explícitamente. Pide reformular las preguntas ambiguas. Sigue pidiendo guardar
+  para el sitio los párrafos que le cierran una idea.
 
 ## Registro de sesiones
 
