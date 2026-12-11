@@ -33,12 +33,15 @@ otro chat, en ese resumen):
    de la sesión: si alguno pidió algo que no estaba presentado, anótalo en la bitácora y en `progreso.md`
    como falla del Tutor (qué se preguntó y qué faltaba). Un concepto solo pasa a `✔` con evidencia
    concreta (microtarea resuelta solo, o explicación propia correcta).
+   Luego regenera el Mapa del programa del sitio (P-42): agrega a `temas/programa/traducciones.en.json` el
+   inglés de cada texto nuevo de `conceptos.md` (el script lista los que faltan) y corre
+   `sitio/.venv/bin/python sitio/armar_mapa_programa.py`. Incluye `temas/programa/` en el commit. No despliegues.
 3. **Lenguaje compartido:** si se extendió la metáfora, agrégalo a `estudio/lenguaje-compartido.md`.
 4. **Pendientes de contenido:** si un concepto quedó consolidado y una lección del sitio debería
    reflejarlo —sobre todo el Mapa de la CPU (`temas/cpu/…`) y la ALU (`temas/alu/…`)—, agrega una
    entrada a `estudio/pendientes-contenido.md`: fecha, archivo del sitio, qué cambiar y por qué, citando
    la sesión. No edites el sitio tú.
-5. **Commit:** haz commit solo de los archivos de `estudio/` que tocaste, con el mensaje
+5. **Commit:** haz commit solo de los archivos de `estudio/` que tocaste (y del mapa regenerado en `temas/programa/`), con el mensaje
    `estudio: sesión AAAA-MM-DD <tema-corto>`. Si el repo tiene remoto, haz push de la rama actual.
 6. Responde con un resumen de **3–5 líneas**: qué quedó registrado y cuál es el siguiente paso.
 

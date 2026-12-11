@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="__LANG__">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>__TITULO_DOC__</title>
+<!-- Generado por sitio/armar_mapa_programa.py desde estudio/conceptos.md: no editar a mano (P-42). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f3ece0; --paper-deep: #ebe2d2; --ink: #1c1610; --ink-soft: #3d342a; --ink-faint: #7a6f5e;
+    --rule: #c9bda7; --accent: #8b1e1e; --accent-soft: #b14a3a; --gold: #a8862a; --ok: #2f6b3a;
+    --grid: rgba(139, 30, 30, 0.06);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    background-color: var(--paper);
+    background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 28px 28px; color: var(--ink); font-family: 'Crimson Pro', Georgia, serif;
+    font-size: 17px; line-height: 1.55; min-height: 100vh; overflow-x: hidden;
+  }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 28px 18px 80px; }
+  header { border-bottom: 1px solid var(--rule); padding-bottom: 20px; margin-bottom: 22px; }
+  .eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--accent); display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .eyebrow::after { content: ""; height: 1px; background: var(--accent); flex: 1; opacity: 0.5; }
+  h1 { font-family: 'Fraunces', serif; font-weight: 300; font-size: clamp(34px, 9vw, 52px); line-height: 1.02; letter-spacing: -0.02em; }
+  h1 em { font-style: italic; font-weight: 600; color: var(--accent); }
+  .subtitle { font-style: italic; font-size: 15px; color: var(--ink-faint); margin-top: 8px; }
+  .colophon { font-family: 'JetBrains Mono', monospace; font-size: 9.5px; letter-spacing: 0.18em; color: var(--ink-faint); margin-top: 14px; text-transform: uppercase; }
+
+  code { font-family: 'JetBrains Mono', monospace; font-size: 0.84em; background: var(--paper-deep); padding: 0 5px; border-radius: 2px; }
+  strong { font-weight: 600; color: var(--accent); }
+
+  /* Marcas de estado */
+  .m { display: inline-flex; align-items: center; justify-content: center; width: 1.5em; flex: none;
+    font-family: 'Segoe UI Symbol', 'DejaVu Sans', 'Noto Sans Symbols 2', system-ui, sans-serif; font-weight: 700; }
+  .m.comprendido { color: var(--ok); } .m.presentado { color: var(--gold); }
+  .m.mencionado { color: var(--accent-soft); } .m.por-ver { color: var(--ink-faint); }
+
+  /* Leyenda y filtro */
+  .leyenda { display: grid; grid-template-columns: 1fr; gap: 8px; margin: 0 0 18px; }
+  .ley { display: flex; gap: 8px; align-items: baseline; font-size: 15px; color: var(--ink-soft); }
+  .ley b { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink); white-space: nowrap; }
+  .ley .n { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--ink-faint); margin-left: auto; padding-left: 10px; }
+  @media (min-width: 640px) { .leyenda { grid-template-columns: 1fr 1fr; column-gap: 26px; } }
+
+  .regla { border-left: 2px solid var(--accent); padding: 4px 0 4px 14px; margin: 0 0 22px; font-style: italic; color: var(--ink-soft); font-size: 16px; }
+  .regla span { display: block; font-family: 'JetBrains Mono', monospace; font-style: normal; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
+
+  .filtro { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 0 0 22px; position: sticky; top: 0; z-index: 3;
+    background: var(--paper); padding: 8px 0; border-bottom: 1px solid var(--rule); }
+  .filtro .lbl { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-faint); margin-right: 4px; }
+  .filtro button { font: inherit; font-family: 'JetBrains Mono', monospace; font-size: 12px; background: transparent; border: 1px solid var(--rule);
+    color: var(--ink); padding: 4px 9px; cursor: pointer; border-radius: 2px; }
+  .filtro button[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+  /* Fases */
+  details.fase { border-top: 2px solid var(--ink); margin: 0 0 6px; }
+  details.fase > summary { list-style: none; cursor: pointer; padding: 12px 2px 10px; display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; }
+  details.fase > summary::-webkit-details-marker { display: none; }
+  details.fase > summary::before { content: "▸"; color: var(--accent); font-size: 14px; transition: transform 0.2s; }
+  details.fase[open] > summary::before { transform: rotate(90deg); }
+  .fase-titulo { font-family: 'Fraunces', serif; font-size: 20px; line-height: 1.2; flex: 1 1 60%; }
+  .cuenta { font-family: 'JetBrains Mono', monospace; font-size: 12px; display: flex; gap: 10px; flex-wrap: wrap; }
+  .cuenta span { white-space: nowrap; }
+  .nota { font-style: italic; color: var(--ink-faint); font-size: 15px; margin: 0 0 10px 22px; }
+  .bloque { margin: 4px 0 16px; }
+  .bloque h3 { font-family: 'Fraunces', serif; font-style: italic; font-weight: 600; font-size: 17px; color: var(--ink-soft); margin: 14px 0 6px; }
+  ul.filas { list-style: none; }
+  ul.filas li { display: flex; gap: 6px; padding: 7px 0; border-bottom: 1px dashed var(--rule); }
+  ul.filas li:last-child { border-bottom: none; }
+  .txt { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .taller { display: block; font-style: italic; color: var(--ink-soft); font-size: 15px; }
+  .evid { display: block; font-size: 13.5px; color: var(--ink-faint); }
+  .vacio { font-style: italic; color: var(--ink-faint); font-size: 15px; padding: 6px 0 12px 22px; }
+  .oculto { display: none !important; }
+  .footnote { margin-top: 34px; padding-top: 16px; border-top: 1px solid var(--rule); font-size: 13.5px; font-style: italic; color: var(--ink-faint); text-align: center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="eyebrow">__EYEBROW__</div>
+  <h1>__TITULO__</h1>
+  <div class="subtitle">__SUBTITULO__</div>
+  <div class="colophon">__COLOFON__</div>
+</header>
+<div class="leyenda" id="leyenda"></div>
+<div class="regla" id="regla"></div>
+<div class="filtro" id="filtro"></div>
+<main id="fases"></main>
+<div class="footnote" id="fuente"></div>
+</div>
+
+<script type="application/json" id="datos">__DATOS__</script>
+<script>
+  // Todo el texto viene ya escapado y convertido a HTML por el generador.
+  const { ui, fases } = JSON.parse(document.getElementById('datos').textContent);
+  const ORDEN = ['comprendido', 'presentado', 'mencionado', 'por-ver'];
+  const MARCA = { 'comprendido': '✔', 'presentado': '●', 'mencionado': '◐', 'por-ver': '○' };
+  const $ = (id) => document.getElementById(id);
+  const todas = fases.flatMap((f) => f.bloques.flatMap((b) => b.filas));
+  const contar = (filas) => Object.fromEntries(ORDEN.map((e) => [e, filas.filter((r) => r.estado === e).length]));
+
+  const total = contar(todas);
+  $('leyenda').innerHTML = ORDEN.map((e) =>
+    `<div class="ley"><span class="m ${e}">${MARCA[e]}</span><div><b>${ui.estados[e][0]}</b> — ${ui.estados[e][1]}</div><span class="n">${total[e]}</span></div>`).join('');
+  $('regla').innerHTML = `<span>${ui.regla_t}</span>${ui.regla}`;
+  $('fuente').textContent = ui.fuente;
+
+  $('fases').innerHTML = fases.map((f) => {
+    const filas = f.bloques.flatMap((b) => b.filas);
+    const c = contar(filas);
+    const cuenta = ORDEN.filter((e) => c[e]).map((e) => `<span><span class="m ${e}">${MARCA[e]}</span>${c[e]}</span>`).join('');
+    const bloques = f.bloques.map((b) => `<div class="bloque">${b.titulo ? `<h3>${b.titulo}</h3>` : ''}<ul class="filas">${
+      b.filas.map((r) => `<li data-estado="${r.estado}"><span class="m ${r.estado}">${MARCA[r.estado]}</span><span class="txt">${r.concepto}${
+        r.taller ? `<span class="taller">${r.taller}</span>` : ''}${r.evidencia ? `<span class="evid">${r.evidencia}</span>` : ''}</span></li>`).join('')
+    }</ul></div>`).join('');
+    return `<details class="fase" id="${f.id}"${f.abierta ? ' open' : ''}><summary><span class="fase-titulo">${f.titulo}</span><span class="cuenta">${cuenta}</span></summary>${
+      f.nota ? `<p class="nota">${f.nota}</p>` : ''}${bloques}<p class="vacio oculto">${ui.vacio}</p></details>`;
+  }).join('');
+
+  let filtro = 'todos';
+  function aplicar() {
+    document.querySelectorAll('ul.filas li').forEach((li) => li.classList.toggle('oculto', filtro !== 'todos' && li.dataset.estado !== filtro));
+    document.querySelectorAll('.bloque').forEach((b) => b.classList.toggle('oculto', !b.querySelector('li:not(.oculto)')));
+    document.querySelectorAll('details.fase').forEach((d) => {
+      const hay = !!d.querySelector('li:not(.oculto)');
+      d.querySelector('.vacio').classList.toggle('oculto', hay || !d.querySelector('li'));
+    });
+    document.querySelectorAll('#filtro button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.f === filtro)));
+  }
+  $('filtro').innerHTML = `<span class="lbl">${ui.filtro}</span><button data-f="todos">${ui.todos} · ${todas.length}</button>` +
+    ORDEN.map((e) => `<button data-f="${e}"><span class="m ${e}">${MARCA[e]}</span>${ui.estados[e][0]}</button>`).join('');
+  $('filtro').addEventListener('click', (ev) => {
+    const b = ev.target.closest('button'); if (!b) return;
+    filtro = b.dataset.f;
+    if (filtro !== 'todos') document.querySelectorAll('details.fase').forEach((d) => { if (d.querySelector(`li[data-estado="${filtro}"]`)) d.open = true; });
+    aplicar();
+  });
+  aplicar();
+</script>
+</body>
+</html>

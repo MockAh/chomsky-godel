@@ -66,6 +66,21 @@
       ]
     },
     {
+      "id": "programa",
+      "corto": "Programa",
+      "nombre": "Mapa del programa",
+      "en": {"corto": "Program", "nombre": "Program map"},
+      "grupo": "claude",
+      "secciones": [
+        {"id": "mapa", "nombre": "Mapa de conceptos", "en": {"nombre": "Concept map"}}
+      ],
+      "pestanas": [
+        {"id": "mapa", "etiqueta": "Mapa", "anotable": false,
+         "archivo": "temas/programa/mapa.html", "version": "v0.1",
+         "en": {"etiqueta": "Map", "archivo": "temas/programa/mapa.en.html"}}
+      ]
+    },
+    {
       "id": "fase-0",
       "corto": "Fase 0",
       "nombre": "El puente: de la matemática a la lógica de la máquina",

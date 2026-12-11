@@ -28,7 +28,8 @@ Formato por defecto en sesiones de estudio: respuestas cortas, aptas para pantal
 
 **Regla de prerrequisitos:** ningún tutor pregunta ni se apoya en un concepto que no se haya presentado.
 `estudio/conceptos.md` es el mapa del programa y el estado de cada concepto; el Tutor lo consulta antes de
-cada cápsula y el Escriba lo actualiza al cierre.
+cada cápsula y el Escriba lo actualiza al cierre. El sitio lo muestra como «Mapa del programa» (P-42), generado por
+`sitio/armar_mapa_programa.py` (no se edita a mano).
 
 ## Trabajo en el sitio
 
