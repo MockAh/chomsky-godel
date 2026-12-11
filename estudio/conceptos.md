@@ -110,6 +110,18 @@
 | `push rbp`, `mov rbp, rsp`, `pop rbp` (prólogo y epílogo) | | ◐ | salieron con `-O0`; son del tema 4 |
 | Direcciones del ejecutable de C (`0x1129`) frente a Fase 1 (`0x401000`) | | ○ | PIE y ASLR: se nombran en el tema 7 y se ven en Fase 3 |
 
+### Interludio A · La terminal y el shell
+
+| Concepto | Estado |
+|---|---|
+| Terminal y shell (el shell es otro programa) | ◐ |
+| Comando, argumentos y opciones | ◐ |
+| Directorios y rutas: `pwd`, `cd`, `ls`, `mkdir` | ◐ |
+| Archivos: `cat`, `mv`, `rm` | ◐ |
+| Permiso de ejecución; `./programa` | ◐ |
+| `echo $?` (código de salida del último programa) | ✔ |
+| `man` y `--help` | ○ |
+
 ### Tema 2 · Tipos y tamaños
 
 | Concepto | Estado |
@@ -168,55 +180,199 @@
 | Sobrescribir la dirección de retorno | ○ |
 | Defensas, solo nombradas: canario, NX, ASLR | ○ |
 
----
+### Tema 8 · Programas de varios archivos: `make` y git
 
-## Mapa de las fases siguientes (grano grueso; el Tutor lo afina al abrir cada fase)
-
-### Fase 3 · El sistema operativo
-
-| Bloque | Conceptos (todos `○`) |
+| Concepto | Estado |
 |---|---|
-| El kernel | kernel; modo usuario / modo kernel; syscalls en profundidad; interrupciones y excepciones |
-| Procesos | proceso, PID; espacio de direcciones; `fork`, `exec`, `wait`; señales; fallo de segmento |
-| Memoria virtual | dirección virtual vs física; páginas, tabla de páginas, MMU, TLB; permisos de página (NX) |
-| Carga y enlace dinámico | formato ELF; el cargador; `ld.so`; bibliotecas compartidas; PIE y ASLR |
-| Concurrencia | hilos; cambio de contexto; scheduling; condición de carrera; mutex; deadlock |
-| Archivos | sistema de archivos; inodos y directorios; descriptores de archivo; `read`/`write` |
-| Permisos | usuarios y grupos; `rwx`; `setuid`; privilegios mínimos |
-| Linux desde adentro | shell; pipes y redirección; `/proc`; `strace`; arranque (firmware, bootloader, init) |
-| Dispositivos | drivers; E/S; DMA |
+| Varios `.c` → varios `.o` → un ejecutable | ○ |
+| Declaración frente a definición; archivos de cabecera `.h` | ○ |
+| `make`: reglas y grafo de dependencias | ○ |
+| git: commit, historia, diff | ◐ |
+| git: ramas | ◐ |
 
-### Fase 4 · Las redes
+## Fase 3 · El sistema operativo
 
-| Bloque | Conceptos (todos `○`) |
+> Grano medio; el Tutor lo afina al abrir la fase.
+
+### El kernel y el hardware
+
+| Concepto | Estado |
 |---|---|
-| Modelos | capas; OSI vs TCP/IP; encapsulamiento |
-| Enlace | Ethernet, MAC, ARP, switch |
-| Red | IPv4/IPv6, subredes y CIDR, enrutamiento, ICMP, NAT |
-| Transporte | puertos; TCP (handshake, fiabilidad, control de flujo); UDP; sockets |
-| Aplicación | DNS; HTTP; TLS |
-| Observar | captura de tráfico; Wireshark; firewall |
+| Kernel; modo usuario y modo kernel | ○ |
+| Syscalls en profundidad (la puerta del dueño por dentro) | ○ |
+| Interrupciones y excepciones | ○ |
+| Entrada/salida, drivers, DMA | ○ |
+| Arranque: firmware, bootloader, init | ○ |
 
-### Fase 5 · Fundamentos de ciberseguridad
+### Procesos e hilos
 
-| Bloque | Conceptos (todos `○`) |
+| Concepto | Estado |
 |---|---|
-| Criptografía aplicada | cifrado simétrico; hash; MAC; cifrado asimétrico; firma digital; intercambio de claves |
-| Identidad | autenticación vs autorización; contraseñas con sal y hash lento; sesiones y tokens; MFA |
-| PKI | certificados; autoridades de certificación; cadena de confianza |
-| Vulnerabilidades | inyección (SQL, comandos); XSS; CSRF; modelo de amenazas |
-| Práctica | primer CTF |
+| Proceso, PID, estados de un proceso | ○ |
+| `fork`, `exec`, `wait` | ○ |
+| Señales; fallo de segmento | ○ |
+| Hilos; cambio de contexto | ○ |
+| Scheduling | ○ |
+| Concurrencia: condición de carrera, mutex, deadlock | ○ |
 
-### Fase 6 · Bifurcación
+### Memoria virtual
+
+| Concepto | Estado |
+|---|---|
+| Dirección virtual y dirección física | ○ |
+| Páginas, tabla de páginas, MMU, TLB | ○ |
+| Espacio de direcciones de un proceso | ○ |
+| Permisos de página; NX | ○ |
+
+### Del ejecutable al proceso
+
+| Concepto | Estado |
+|---|---|
+| Formato ELF: secciones y segmentos | ○ |
+| El cargador del SO | ○ |
+| Enlace dinámico: `ld.so`, PLT y GOT | ○ |
+| PIE y ASLR | ○ |
+
+### Archivos y permisos
+
+| Concepto | Estado |
+|---|---|
+| Sistema de archivos: inodos, directorios, enlaces | ○ |
+| Descriptores de archivo; `open`, `read`, `write` | ○ |
+| Usuarios y grupos; permisos `rwx`; `setuid` | ○ |
+| Principio de privilegio mínimo | ○ |
+
+### Linux desde adentro
+
+| Concepto | Estado |
+|---|---|
+| Pipes y redirección | ○ |
+| Variables de entorno | ○ |
+| `/proc`; `strace` | ○ |
+| Gestión de paquetes y servicios | ○ |
+
+### Virtualización y contenedores
+
+| Concepto | Estado |
+|---|---|
+| Máquina virtual e hipervisor (ancla: WSL) | ○ |
+| Contenedores: namespaces y cgroups | ○ |
+| Imagen y contenedor; Docker | ○ |
+
+## Puente 3→4 · El taller automatizado
+
+### Bash
+
+| Concepto | Estado |
+|---|---|
+| Scripts de shell: variables, condicionales, bucles | ○ |
+| Códigos de salida y `set -e` | ○ |
+
+### Python
+
+| Concepto | Estado |
+|---|---|
+| Intérprete frente a compilador | ○ |
+| Tipos, listas, diccionarios, funciones | ○ |
+| Bytes y cadenas; codificaciones | ○ |
+| Archivos y módulos de la biblioteca estándar | ○ |
+
+## Fase 4 · Las redes
+
+### Modelos
+
+| Concepto | Estado |
+|---|---|
+| Capas; OSI frente a TCP/IP; encapsulamiento | ○ |
+
+### Enlace y red
+
+| Concepto | Estado |
+|---|---|
+| Ethernet, dirección MAC, switch | ○ |
+| ARP | ○ |
+| IPv4 e IPv6; subredes y CIDR | ○ |
+| Enrutamiento; ICMP | ○ |
+| NAT | ○ |
+
+### Transporte
+
+| Concepto | Estado |
+|---|---|
+| Puertos | ○ |
+| TCP: handshake, fiabilidad, control de flujo | ○ |
+| UDP | ○ |
+| Sockets: cliente y servidor mínimos | ○ |
+
+### Aplicación y observación
+
+| Concepto | Estado |
+|---|---|
+| DNS | ○ |
+| HTTP: métodos, cabeceras, códigos de estado | ○ |
+| TLS | ○ |
+| Captura de tráfico; Wireshark | ○ |
+| Firewall | ○ |
+
+## Fase 5 · El software y los datos
+
+### Arquitectura de software
+
+| Concepto | Estado |
+|---|---|
+| Módulos, interfaces y APIs | ○ |
+| Cliente-servidor | ○ |
+| Capas de una aplicación web (front, servidor, datos) | ○ |
+| APIs HTTP y JSON | ○ |
+| Pruebas automáticas | ○ |
+
+### Bases de datos
+
+| Concepto | Estado |
+|---|---|
+| Modelo relacional (ancla: álgebra relacional) | ○ |
+| SQL: consultas, joins | ○ |
+| Índices | ○ |
+| Transacciones y ACID | ○ |
+| Bases documentales (ancla: Firestore) | ○ |
+
+### La nube
+
+| Concepto | Estado |
+|---|---|
+| Despliegue; imagen y servicio | ○ |
+| Servicios gestionados (ancla: Cloud Run) | ○ |
+| Secretos y configuración | ○ |
+
+## Fase 6 · Fundamentos de ciberseguridad
+
+### Criptografía aplicada
+
+| Concepto | Estado |
+|---|---|
+| Cifrado simétrico | ○ |
+| Funciones hash; MAC | ○ |
+| Cifrado asimétrico; firma digital | ○ |
+| Intercambio de claves | ○ |
+
+### Identidad
+
+| Concepto | Estado |
+|---|---|
+| Autenticación frente a autorización | ○ |
+| Contraseñas con sal y hash lento | ○ |
+| Sesiones y tokens; MFA | ○ |
+| PKI: certificados y cadena de confianza | ○ |
+
+### Vulnerabilidades y práctica
+
+| Concepto | Estado |
+|---|---|
+| Modelo de amenazas | ○ |
+| Inyección (SQL, comandos) | ○ |
+| XSS y CSRF | ○ |
+| Primer CTF | ○ |
+
+## Fase 7 · Bifurcación
 
 Se mapea al elegir la rama (ofensiva o defensiva).
-
-## Huecos posibles del plan general (propuesta del 2026-12-10, **por decidir**)
-
-Para que la arquitectura de sistemas quede completa, el plan general (`plan-general.md`) no nombra todavía
-estos componentes. Guillermo decide si se agregan y en qué fase:
-
-- **Arquitectura de software:** cómo se organiza un programa grande (módulos, bibliotecas, APIs), cliente-servidor.
-- **Bases de datos:** qué guardan, SQL mínimo (lo pide la inyección SQL de Fase 5).
-- **Virtualización y contenedores:** máquinas virtuales, contenedores, la nube (el propio sitio corre en Cloud Run).
-- **Herramientas de construcción:** `make`, control de versiones con git.
