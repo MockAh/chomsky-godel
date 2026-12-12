@@ -92,7 +92,7 @@
 | `as` (ensamblador de la cadena de `gcc`) | el mecanógrafo | ● | 2026-12-08 |
 | Archivo objeto `.o` | hojas sueltas con huecos | ● | 2026-12-08 |
 | Ejecutable: vive en el disco y el SO lo carga en la RAM | la bodega → el almacén | ● | 2026-12-08 (creía que `ld` lo pone en el almacén; corregido) |
-| Convención de retorno: la respuesta de una función va en `rax`/`eax` | | ● | 2026-12-08 (predijo `rbx`) |
+| Convención de retorno: la respuesta de una función va en `rax`/`eax` | | ✔ | 2026-12-12: escribió solo `mov eax, 12` para `twelve` (el 2026-12-08 predijo `rbx`) |
 | `-O0` vs `-O2`; un `.c` nombra una clase de equivalencia de hojas | | ✔ | 2026-12-08: predijo bien que fijando escriba y flags los bytes quedan determinados |
 | Compilar (como término técnico) vs encuadernar | | ● | 2026-12-10 |
 | Biblioteca; libc | archivo de hojas prefabricadas | ● | 2026-12-10 |
@@ -101,9 +101,11 @@
 | `main` es tu función, en tus hojas (no en `crt1.o`) | | ● | 2026-12-10 (creía que estaba en `crt1.o`; corregido) |
 | Punto de entrada (lo anota `ld` en el ejecutable) | el estante donde el dueño pone el dedo | ● | 2026-12-10 |
 | `objdump -d`: lee el ejecutable sin correrlo y lo desensambla | el mecanógrafo al revés | ● | 2026-12-10 |
-| Tabla de símbolos | el índice de nombres, aparte del cuerpo | ● | 2026-12-10 (predijo que `main` no aparecería) |
-| `strip` (borra la tabla de símbolos) | | ● | 2026-12-10; pregunta pendiente para la siguiente sesión |
-| Función en C (qué es, en mínimo) | | ◐ | se usa desde 2026-12-08 sin presentarla: **presentarla antes de seguir** |
+| Tabla de símbolos | el índice de nombres, aparte del cuerpo | ✔ | 2026-12-12: predijo bien que el programa no la necesita para ejecutarse |
+| `strip` (borra la tabla de símbolos) | | ✔ | 2026-12-12: predijo bien que sigue saliendo con 7 y que `main` ya no aparece |
+| Función en C (qué es, en mínimo) | una sección de la hoja con título propio | ✔ | 2026-12-12: escribió solo `int twelve(void) { return 12; }` |
+| Una instrucción como bytes y como texto (no es una biyección) | la hoja y el borrador | ● | 2026-12-12 |
+| Orden de los bytes en memoria (el byte menor primero) | | ◐ | se mencionó el 2026-12-12; es del tema 2 |
 | `__libc_start_main` | | ◐ | se nombró el 2026-12-10 sin presentarlo; no se pregunta |
 | PLT (`@plt`), `_init`, `_fini`, `*_tm_clones`, `frame_dummy` | | ◐ | salieron en `objdump` el 2026-12-10; «aún no vistos» |
 | `endbr64` | | ◐ | salió con `-O2` el 2026-12-08 |
@@ -114,7 +116,7 @@
 
 | Concepto | Estado |
 |---|---|
-| Terminal y shell (el shell es otro programa) | ◐ |
+| Terminal y shell (el shell es otro programa) | ● |
 | Comando, argumentos y opciones | ◐ |
 | Directorios y rutas: `pwd`, `cd`, `ls`, `mkdir` | ◐ |
 | Archivos: `cat`, `mv`, `rm` | ◐ |
@@ -127,7 +129,7 @@
 | Concepto | Estado |
 |---|---|
 | Variable, declaración, asignación | ○ |
-| `char`, `short`, `int`, `long`; `sizeof` | ○ |
+| `char`, `short`, `int`, `long`; `sizeof` | ◐ |
 | Con signo / sin signo como dos interpretaciones de ℤ/2ⁿℤ | ○ |
 | Overflow con y sin signo; SF, CF, OF en ejercicio propio | ○ |
 | Conversiones (ensanchar, truncar, extensión de signo) | ○ |

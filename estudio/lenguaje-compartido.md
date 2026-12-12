@@ -44,6 +44,8 @@
 | La **hoja de arranque** (2026-12-10) | `crt1.o`: trae `_start`, prepara el taller y manda el dedo a tu `main`; el encuadernador la une sin que se lo pidas |
 | El **índice de nombres** al final del cuaderno (2026-12-10) | La tabla de símbolos: nombres (`main`, `_start`) con su estante, aparte del cuerpo; el carpintero nunca la lee y `strip` la arranca |
 | El **mecanógrafo al revés** (2026-12-10) | `objdump -d`: lee el ejecutable en la bodega, sin correrlo, y devuelve un borrador legible |
+| La **ventanilla** (2026-12-12) | La terminal: pasa tus teclas y dibuja el texto que vuelve; no entiende comandos |
+| El **recepcionista** de la ventanilla (2026-12-12) | El shell (`bash`): lee tu línea, pide al dueño que arranque el programa y espera a que termine |
 | La **marca del dueño** (2026-11-22) | IF: la pone el SO («el taller acepta interrupciones»), no una cuenta |
 | Los **estantes de piezas** (2026-11-23) | `section .data`; la nota `piezas:` es el número del primer estante |
 | El **dedo de lectura** sobre los estantes (2026-11-23) | Un registro con una dirección (`rsi`); `inc`/`add` lo mueven sin tocar piezas, solo `[rsi]` llega a la pieza |

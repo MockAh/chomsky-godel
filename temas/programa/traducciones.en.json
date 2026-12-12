@@ -285,5 +285,15 @@
  "Primer CTF": "First CTF",
  "Fase 7 · Bifurcación": "Phase 7 · Branching",
  "Se mapea al elegir la rama (ofensiva o defensiva).": "Mapped when the branch is chosen (offensive or defensive).",
- "2026-12-10 (`sesiones/2026-12-10-f2-t1-arranque.md`): respondió bien que el primer renglón no es suyo": "2026-12-10 (`sesiones/2026-12-10-f2-t1-arranque.md`): correctly answered that the first line isn't the student's own"
+ "2026-12-10 (`sesiones/2026-12-10-f2-t1-arranque.md`): respondió bien que el primer renglón no es suyo": "2026-12-10 (`sesiones/2026-12-10-f2-t1-arranque.md`): correctly answered that the first line isn't the student's own",
+ "2026-12-12: escribió solo `mov eax, 12` para `twelve` (el 2026-12-08 predijo `rbx`)": "2026-12-12: wrote `mov eax, 12` for `twelve` unaided (on 2026-12-08 predicted `rbx`)",
+ "2026-12-12: predijo bien que el programa no la necesita para ejecutarse": "2026-12-12: correctly predicted that the program doesn't need it to run",
+ "2026-12-12: predijo bien que sigue saliendo con 7 y que `main` ya no aparece": "2026-12-12: correctly predicted that it still exits with 7 and that `main` no longer appears",
+ "una sección de la hoja con título propio": "a section of the sheet with its own title",
+ "2026-12-12: escribió solo `int twelve(void) { return 12; }`": "2026-12-12: wrote `int twelve(void) { return 12; }` unaided",
+ "Una instrucción como bytes y como texto (no es una biyección)": "An instruction as bytes and as text (not a bijection)",
+ "la hoja y el borrador": "the sheet and the draft",
+ "2026-12-12": "2026-12-12",
+ "Orden de los bytes en memoria (el byte menor primero)": "Byte order in memory (lowest byte first)",
+ "se mencionó el 2026-12-12; es del tema 2": "mentioned on 2026-12-12; belongs to topic 2"
 }

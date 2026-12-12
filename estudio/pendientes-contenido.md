@@ -91,3 +91,55 @@
   Fase 1 (glibc usa el número 231, `exit_group`; lo verás en Fase 3)», o quitar el número. En `.html` y `.en.html`.
 - **Por qué:** imprecisión del Tutor detectada por el Escriba al cierre de la sesión 2026-12-10
   (`sesiones/2026-12-10-f2-t1-arranque.md`). Puede comprobarse con `strace ./siete` cuando `strace` esté presentado.
+
+## 2026-12-12 · Fase 2, tema 1 (`temas/fase-2/leccion.html`, secciones nuevas tras §8): función en C, retorno y `strip`
+
+- **Qué cambiar:** añadir lo que sigue. 1, 2, 4 y 5 los pidió el estudiante (EN, conservar el texto; dar su
+  versión ES); 3 y 6 son añadidos del Tutor, que él autorizó («add anything that you consider relevant»).
+  1. **Definición completa:** «**Function in C.** A **function** is a block of instructions with a name. Others
+     can send the finger to it, and when it finishes, it leaves an answer and the finger returns to whoever
+     called it.»
+     Partes de `int main(void) { return 7; }`:
+     - «`int`: the kind of answer it gives, a whole number (exact sizes come in Topic 2).»
+     - «`main`: its name. In the sheet, this is a label, so a shelf number.»
+     - «`(void)`: what it receives. Here, nothing.»
+     - «`{ … }`: the body, meaning the work it does.»
+     - «`return 7;`: leave 7 as the answer and go back.»
+
+     «**In the workshop:** a section of the sheet with its own title. The finger jumps there, the work gets done,
+     the answer stays on the table, and the finger returns.»
+     «**Math connection:** the first line reads like a signature, `main : {∗} → int`. But a mathematical function
+     *is* its set of pairs, while a C function is a **procedure** that computes them. Two different bodies can give
+     the same mathematical function, much like your equivalence class of sheets.»
+  2. **Los tres ejemplos:**
+     ```c
+     int main(void)   { return 7; }
+     int nine(void)   { return 9; }
+     int twelve(void) { return 12; }
+     ```
+     Predicción y corrección: a `nine` la llamó `main`. El nombre es como los demás encuentran la función; `main`
+     es el que busca el arranque, y un programa tiene exactamente uno.
+  3. **Dónde queda la respuesta:** «Think of two workers who never meet: one wrote `nine`, the other wrote the code
+     that calls it. If each worker picked their own slot, the caller wouldn't know where to look. So everyone agreed
+     on one slot: a function leaves its whole-number answer in `rax`. For an `int`, that's `eax`, the lower 4 bytes
+     of `rax`.» Es una convención, no se deduce. `eax` no es otro hueco: si `rax` guarda x, `eax` es x mod 2³².
+     Respuesta del estudiante para `twelve`: `mov eax, 12`, la misma instrucción que escribió `gcc`.
+  4. **`strip`:** «The bytes of `main` are still at `0x1129`, identical. Only the name is gone, because the
+     carpenter follows shelf numbers and never reads names.» El estudiante pidió incluir también la aclaración
+     que iba delante: «(And yes, I meant looking at `siete` after stripping it.)»; en la lección, como
+     contexto: lo que se mira es `siete` después de `strip`. Acompañar con la tabla comprobada:
+
+     | | `siete` | tras `strip` |
+     |---|---|---|
+     | Código de salida | 7 | 7 |
+     | `main` en `objdump -d` | sí, en `0x1129` | no |
+     | Tamaño del archivo | 15 776 bytes | 14 336 bytes |
+
+     Su predicción, correcta en ambas: el índice no es necesario para que el programa se ejecute.
+  5. **Bytes y texto:** «One detail for a mathematician: it isn't a bijection. `c7 c0 0c 00 00 00` also means
+     `mov eax,0xc`. Several byte sequences can share one text, but each sequence has a single meaning.»
+  6. **Contexto para el 5:** `b8 0c 00 00 00` y `mov eax,0xc` son la misma instrucción en dos formas: los bytes son
+     la hoja (lo que lee la CPU) y el texto es el borrador. `nasm` va de texto a bytes; `objdump`, de bytes a texto.
+     `b8` = «pon esto en `eax`»; `0c 00 00 00` = el 12. Ambas codificaciones se comprobaron con `objdump`.
+- **Al hacerlo:** presentar la función antes de la primera vez que la lección usa la palabra, o enlazarla desde ahí.
+- **Por qué:** sesión 2026-12-12 (`sesiones/2026-12-12-f2-t1-funcion-strip.md`); cierra la deuda «función en C».

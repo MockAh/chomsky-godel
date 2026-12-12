@@ -9,13 +9,12 @@
 - **Fase actual:** 2 — El lenguaje del sistema: C. Plan aprobado el 2026-11-23 (`fases/fase-2.md`); ampliado
   el 2026-12-10 (interludio A: terminal y shell; tema 8: `make` y git). Temario general ampliado el mismo día
   (`plan-general.md`; el anterior en `archivo/plan-general-original.md`).
-- **Último tema:** Fase 2, tema 1 (sesión 2026-12-10): quién llama a `main`. Biblioteca y libc (compartida),
-  compilar vs. encuadernar, la hoja de arranque `crt1.o` y `_start`, punto de entrada, `objdump -d` y la tabla
-  de símbolos.
-- **Siguiente sesión:** (1) presentar **«función en C»** (deuda desde 2026-12-08); (2) la pregunta pendiente de
-  `strip`: tras `strip siete`, ¿sigue saliendo con 7? ¿qué muestra `objdump -d siete | grep '>:'`?; (3) cerrar el
-  tema 1 y pasar al **interludio A** (terminal y shell) antes del tema 2. Antes de cada cápsula, revisar
-  `conceptos.md` (regla de prerrequisitos, 2026-12-10). Ejercicio en `retos/fase-2/tema-1/siete.c`.
+- **Último tema:** Fase 2, tema 1, completo (sesión 2026-12-12): función en C, retorno en `eax`, `strip` y la tabla
+  de símbolos, una instrucción como bytes y como texto. Se abrió el **interludio A** (terminal y shell, presentados).
+- **Siguiente sesión:** interludio A. (1) Repasar en una línea terminal y shell, y retomar la pregunta pendiente:
+  al escribir `./siete`, ¿quién lleva la hoja a la RAM, quién dibuja las letras y quién entiende la línea
+  (terminal, shell o dueño)?; (2) comando, argumentos y opciones; después, el tema 2. Antes de cada cápsula,
+  revisar `conceptos.md`.
 - **Nivel de dificultad actual:** alto al cierre de Fase 1 (escribe solo un bucle con indirección).
 
 ## Fases cerradas
@@ -40,13 +39,13 @@
 - **Falla del Tutor: conceptos sin presentar** (2026-12-10): preguntó o se apoyó en libc/biblioteca,
   `crt1.o`, `objdump` (pidió predecir su salida) y la tabla de símbolos antes de presentarlos; usa «función en
   C» sin presentarla desde el 2026-12-08. Lo señaló el estudiante. Medida: `conceptos.md` y la regla de
-  prerrequisitos en las skills. **Deuda abierta:** función en C.
+  prerrequisitos en las skills. Función en C: **saldada 2026-12-12** (la escribió solo).
 - **`main` vs. `_start`** (2026-12-10): creía que `gcc` traduce `main` a `_start` y que `main` vive en
   `crt1.o`. Corregido: `_start` es de la hoja de arranque; `main` es suya y `_start` la llama (vía libc).
 - **Nombre vs. bytes** (2026-12-10): predijo que `main` no aparecería en `objdump`; aparece por la tabla de
-  símbolos. Se cierra con la pregunta de `strip` (pendiente).
-- **Convención de retorno** (2026-12-08): predijo que `main` deja el 7 en `rbx`; es `rax`/`eax`. Recién vista;
-  reforzar en el tema 4 (`call`/`ret`).
+  símbolos. **Resuelto 2026-12-12:** predijo bien el efecto de `strip`.
+- **Convención de retorno** (2026-12-08): predijo que `main` deja el 7 en `rbx`; es `rax`/`eax`. El 2026-12-12
+  no la recordaba; tras explicarla escribió solo `mov eax, 12`. Reforzar en el tema 4 (`call`/`ret`).
 - **Quién carga qué** (2026-12-08): creía que el encuadernador (`ld`) pone los bytes en el almacén; corregido
   (escribe el ejecutable en la bodega y el dueño lo carga).
 - **Estante vs. pieza (dirección vs. contenido)** (2026-11-23): en la mini-tarea 5 ignoró los `inc` y luego
@@ -104,6 +103,9 @@
 - Fase 2, tema 1 (2026-12-10): exige que cada término se defina antes de usarse; cuando el Tutor no lo
   hizo, lo detectó y lo pidió explícitamente. Pide reformular las preguntas ambiguas. Sigue pidiendo guardar
   para el sitio los párrafos que le cierran una idea.
+
+- Fase 2, tema 1 (2026-12-12): de nuevo en inglés. El ejercicio equivalente tras una corrección volvió a
+  funcionar (`nine` → `twelve`). Pregunta por su cuenta cómo se corresponden bytes y texto.
 
 ## Registro de sesiones
 
