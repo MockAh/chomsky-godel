@@ -143,3 +143,69 @@
      `b8` = «pon esto en `eax`»; `0c 00 00 00` = el 12. Ambas codificaciones se comprobaron con `objdump`.
 - **Al hacerlo:** presentar la función antes de la primera vez que la lección usa la palabra, o enlazarla desde ahí.
 - **Por qué:** sesión 2026-12-12 (`sesiones/2026-12-12-f2-t1-funcion-strip.md`); cierra la deuda «función en C».
+
+## 2026-12-13 · Fase 2, interludio A (lección nueva): la terminal, el shell y las partes de la línea
+
+- **Qué agregar** (textos que el estudiante pidió guardar; esta vez la clase fue en español, falta el inglés):
+  1. **El recorrido de `./siete`:** «tú → ventanilla (pasa las teclas) → recepcionista (entiende la línea) → dueño
+     (lleva la hoja de la bodega al almacén y pone el dedo en el primer renglón)». «En términos de lenguajes
+     formales, la terminal transporta **cadenas** y el shell les da **sintaxis y significado**.»
+  2. **El shell pide, no ordena:** «¿El shell procesa la lógica y le habla al dueño? Sí, con un matiz: no le da una
+     *instrucción*, le hace una **petición**. El dueño es quien manda, y puede negarse. El shell es un programa
+     común, sin privilegios especiales: toca la puerta con `syscall`, igual que tu programa de la Fase 1 cuando
+     pedía terminar con `rax = 60`.»
+  3. **Las partes de la línea (cápsula 2, completa):** «El recepcionista corta tu línea por los espacios, y obtiene
+     una lista de palabras: `objdump -d siete` → (`objdump`, `-d`, `siete`).»
+     - «**Comando** (`objdump`): la primera palabra; *qué* ejecutar.»
+     - «**Argumentos** (`-d`, `siete`): todas las demás; lo que se le entrega a ese programa.»
+     - «**Opción** (`-d`): un argumento que, por convención, empieza con guion y cambia *cómo* trabaja el programa.»
+
+     «El shell usa la primera palabra para saber a quién llamar. Las demás las entrega sin saber qué significan: es
+     `objdump` quien sabe qué quiere decir `-d`.»
+     «**Conexión:** la línea es una tupla (w₀, w₁, …, wₙ). w₀ nombra la función y el resto es su entrada. Las
+     opciones son un subconjunto de los argumentos.»
+
+     **Ejercicio:** separar `gcc -S -O2 siete.c` en comando, argumentos y opciones; y si se escribe `-Z9`, que no
+     existe, ¿quién se queja, el shell o `gcc`? **Solución:**
+
+     | w₀ | w₁ | w₂ | w₃ |
+     |---|---|---|---|
+     | `gcc` | `-S` | `-O2` | `siete.c` |
+     | comando | argumento (opción) | argumento (opción) | argumento |
+
+     Son tres argumentos, no uno; `-S-O2`, pegado, sería una sola palabra. Es `-O2` con la letra O, no con un cero.
+  4. **Quién firma el error:** «Un ajuste de palabra: `gcc` no *ejecuta* `-Z9`, lo **lee e interpreta**. Lo que se
+     ejecuta es `gcc`.» «**Regla práctica:** ante un error, mira quién firma. Eso te dice en qué parte de la línea
+     buscar.» Salidas comprobadas: `bash: line 1: hola: command not found` (falla w₀, firma el shell) y
+     `gcc: error: unrecognized command-line option '-Z9'` (falla w₁, firma `gcc`). En el Ubuntu del estudiante, para
+     `hola` el shell llama a un programa ayudante que redacta el mensaje y sugiere nombres parecidos.
+- **Por qué:** es la base del interludio A, y el estudiante pidió expresamente los cuatro puntos. Sesión `sesiones/2026-12-13-f2-ia-terminal-linea.md`.
+
+## 2026-12-18 · Fase 2, interludio A (misma lección): directorios, rutas y `cd`
+
+- **Qué agregar** (en español; falta el inglés). Al cerrar, el estudiante pidió incluir lo que corresponde para el
+  sitio, pero no pidió textos textuales esta vez: lo que sigue es una propuesta del Escriba, armada con lo dicho en
+  clase. Va después de los cuatro puntos de la entrada anterior.
+  1. **Contexto, antes de las rutas** (respuesta a su síntesis del 2026-12-13): el recorrido de `gcc -S siete.c` en
+     seis pasos. El shell corta la línea y encuentra la hoja de `gcc`. Pide al dueño que la arranque con las palabras
+     `-S` y `siete.c`. El dueño revisa que exista y que haya permiso. La carga en el almacén y pone el dedo. El
+     carpintero ejecuta. El shell espera y vuelve a atenderte. «`siete.c` no se ejecuta: es un dato, un borrador que
+     `gcc` lee.»
+  2. **Cápsula 3 · Directorios y rutas:** directorio (un lugar de la bodega con archivos y otros directorios), raíz
+     `/`, ruta, directorio actual (donde está parado el recepcionista; lo dice `pwd`), ruta absoluta (empieza con
+     `/`, significa lo mismo estés donde estés) y relativa (parte del directorio actual). Conexión: un árbol con
+     raíz.
+     **Ejercicio** con el árbol `fase-2/tema-1/{siete.c, build/siete}`: la ruta relativa de `siete` desde `tema-1`
+     (`build/siete`) y desde `fase-2` (`tema-1/build/siete`).
+  3. **La raíz no es la bodega:** «La bodega es el lugar completo donde se guardan los archivos (el disco). La raíz
+     `/` es el orden de esa bodega visto desde arriba: el pasillo principal del que salen todos los demás.» La raíz
+     es solo `/`; un prefijo compartido, como `/home/g/repo/`, es un ancestro común.
+  4. **La `/` inicial es una instrucción:** «olvida dónde estás y empieza arriba». Con `pwd` =
+     `/home/g/repo/fase-2/tema-1`, `build/siete` llega a tu ejecutable y `/build/siete` a otro archivo. Conexión: el
+     mismo vector leído desde un origen móvil (el directorio actual) o desde el origen fijo (`/`).
+  5. **Cápsula 4 · `cd`:** cambia el directorio actual. **Ejercicio:** desde `fase-2`, `cd tema-1/build`; `pwd`
+     muestra `/home/g/repo/fase-2/tema-1/build` y la ruta relativa más corta del ejecutable es `siete`.
+     **Al redactarlo, corregir lo que dijo el Tutor:** el shell no arranca ninguna hoja para `cd`, pero sí le pide el
+     trámite al dueño (`chdir`).
+- **Al hacerlo:** en los ejemplos, usar rutas genéricas (`/home/g/…`), nunca las reales de la máquina del estudiante.
+- **Por qué:** completa la lección del interludio A. Sesión `sesiones/2026-12-16-f2-ia-rutas-cd.md`.

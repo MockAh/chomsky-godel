@@ -9,12 +9,13 @@
 - **Fase actual:** 2 — El lenguaje del sistema: C. Plan aprobado el 2026-11-23 (`fases/fase-2.md`); ampliado
   el 2026-12-10 (interludio A: terminal y shell; tema 8: `make` y git). Temario general ampliado el mismo día
   (`plan-general.md`; el anterior en `archivo/plan-general-original.md`).
-- **Último tema:** Fase 2, tema 1, completo (sesión 2026-12-12): función en C, retorno en `eax`, `strip` y la tabla
-  de símbolos, una instrucción como bytes y como texto. Se abrió el **interludio A** (terminal y shell, presentados).
-- **Siguiente sesión:** interludio A. (1) Repasar en una línea terminal y shell, y retomar la pregunta pendiente:
-  al escribir `./siete`, ¿quién lleva la hoja a la RAM, quién dibuja las letras y quién entiende la línea
-  (terminal, shell o dueño)?; (2) comando, argumentos y opciones; después, el tema 2. Antes de cada cápsula,
-  revisar `conceptos.md`.
+- **Último tema:** Fase 2, interludio A, cápsulas 1 a 4 (sesiones 2026-12-13 y 2026-12-16): terminal y shell;
+  comando, argumentos y opciones; directorios y rutas, `pwd`; `cd`.
+- **Siguiente sesión:** interludio A. (0) Corrección del Tutor: `cd` no arranca ninguna hoja, pero el shell **sí**
+  le pide el trámite al dueño (la llamada `chdir`); el 2026-12-18 se dijo «lo hace el recepcionista mismo». (1) Un
+  ejercicio equivalente de comando y argumentos (la línea son palabras, no una cadena). (2) Cápsula 5: `ls` y
+  `mkdir`; luego archivos (`cat`, `mv`, `rm`), permiso de ejecución y `./`, `man` y `--help`; después, el tema 2.
+  Antes de cada cápsula, revisar `conceptos.md`.
 - **Nivel de dificultad actual:** alto al cierre de Fase 1 (escribe solo un bucle con indirección).
 
 ## Fases cerradas
@@ -36,6 +37,14 @@
 
 ### Para vigilar en Fase 2
 
+- **La línea son palabras, no una cadena** (2026-12-13): creía que `gcc` recibe `-S -O2 siete.c` como un solo
+  argumento; son tres. También escribió `-02` con cero (es la letra O). Sin ejercicio equivalente todavía.
+- **Raíz frente a ancestro común** (2026-12-16): llamó raíz a `/home/g/repo/`. Corregido: la raíz es solo `/`.
+  **Resuelto 2026-12-18:** en los ejercicios siguientes leyó bien las rutas absolutas.
+- **«Ejecutar» frente a «interpretar»** (2026-12-13): dijo que `gcc` ejecuta `-Z9`. Matizado: se ejecuta el
+  programa, y él lee sus argumentos.
+- **Corrección pendiente del Tutor** (2026-12-18): dijo que `cd` «lo hace el recepcionista mismo». Falta
+  precisar que el shell sí toca la puerta (`chdir`) aunque no arranque otra hoja.
 - **Falla del Tutor: conceptos sin presentar** (2026-12-10): preguntó o se apoyó en libc/biblioteca,
   `crt1.o`, `objdump` (pidió predecir su salida) y la tabla de símbolos antes de presentarlos; usa «función en
   C» sin presentarla desde el 2026-12-08. Lo señaló el estudiante. Medida: `conceptos.md` y la regla de
@@ -106,6 +115,11 @@
 
 - Fase 2, tema 1 (2026-12-12): de nuevo en inglés. El ejercicio equivalente tras una corrección volvió a
   funcionar (`nine` → `twelve`). Pregunta por su cuenta cómo se corresponden bytes y texto.
+
+- Interludio A (2026-12-13 y 2026-12-16): pide guardar para el sitio, textuales, los párrafos que le cierran una
+  idea («Note-Sites»). Hace preguntas de síntesis por su cuenta («entonces son los programas los que corren…»)
+  y las acierta. Los ejercicios equivalentes con árboles de directorios concretos funcionaron.
+  La sesión del 2026-12-13 no se cerró ese día; se registró el 2026-12-18 a partir de la transcripción.
 
 ## Registro de sesiones
 

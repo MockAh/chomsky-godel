@@ -114,15 +114,17 @@
 
 ### Interludio A · La terminal y el shell
 
-| Concepto | Estado |
-|---|---|
-| Terminal y shell (el shell es otro programa) | ● |
-| Comando, argumentos y opciones | ◐ |
-| Directorios y rutas: `pwd`, `cd`, `ls`, `mkdir` | ◐ |
-| Archivos: `cat`, `mv`, `rm` | ◐ |
-| Permiso de ejecución; `./programa` | ◐ |
-| `echo $?` (código de salida del último programa) | ✔ |
-| `man` y `--help` | ○ |
+| Concepto | Taller | Estado | Evidencia / nota |
+|---|---|---|---|
+| Terminal y shell (el shell es otro programa) | la ventanilla y el recepcionista | ✔ | 2026-12-13: dijo solo que el shell detecta `hola` y la terminal solo lo muestra; explicó quién pide y quién carga |
+| Comando, argumentos y opciones | el shell corta la línea en palabras | ● | 2026-12-13: comando y opciones bien; tomó `-S -O2 siete.c` como un solo argumento (son tres); `-Z9` bien |
+| Directorio, raíz, ruta absoluta y relativa; directorio actual y `pwd` | lugares y pasillos de la bodega; donde está parado el recepcionista | ✔ | 2026-12-16: resolvió solo rutas relativas y absolutas y el ejercicio equivalente (llamó raíz a un ancestro común; corregido) |
+| `cd` (lo hace el shell mismo, sin arrancar otra hoja) | el recepcionista cambia de lugar | ✔ | 2026-12-18: predijo bien `pwd` y la ruta relativa tras `cd`. Falta precisar que el shell sí pide el trámite al dueño (`chdir`) |
+| `ls`, `mkdir` | | ◐ | usados desde la Fase 1 sin presentar |
+| Archivos: `cat`, `mv`, `rm` | | ◐ | |
+| Permiso de ejecución; `./programa` | | ◐ | anunciado como cápsula propia el 2026-12-13 y el 2026-12-18 |
+| `echo $?` (código de salida del último programa) | | ✔ | B.2 |
+| `man` y `--help` | | ○ | |
 
 ### Tema 2 · Tipos y tamaños
 
@@ -200,11 +202,11 @@
 
 | Concepto | Estado |
 |---|---|
-| Kernel; modo usuario y modo kernel | ○ |
+| Kernel; modo usuario y modo kernel | ◐ |
 | Syscalls en profundidad (la puerta del dueño por dentro) | ○ |
 | Interrupciones y excepciones | ○ |
 | Entrada/salida, drivers, DMA | ○ |
-| Arranque: firmware, bootloader, init | ○ |
+| Arranque: firmware, bootloader, init | ◐ |
 
 ### Procesos e hilos
 

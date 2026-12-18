@@ -46,6 +46,12 @@
 | El **mecanógrafo al revés** (2026-12-10) | `objdump -d`: lee el ejecutable en la bodega, sin correrlo, y devuelve un borrador legible |
 | La **ventanilla** (2026-12-12) | La terminal: pasa tus teclas y dibuja el texto que vuelve; no entiende comandos |
 | El **recepcionista** de la ventanilla (2026-12-12) | El shell (`bash`): lee tu línea, pide al dueño que arranque el programa y espera a que termine |
+| La **cáscara** (2026-12-13) | El nombre *shell*: la capa que envuelve al dueño; tú tocas la cáscara, no el interior |
+| La ventanilla es **teclado y pantalla** (2026-12-13) | La terminal: el texto va en los dos sentidos |
+| **Quién firma el error** (2026-12-13) | El mensaje lleva el nombre de quien falló (`bash:` o `gcc:`); dice en qué palabra de la línea buscar |
+| Un **lugar de la bodega** con otros lugares dentro (2026-12-16) | Un directorio |
+| El **pasillo principal** de la bodega (2026-12-16) | La raíz `/`: no es otro lugar, es el punto de partida de todos los caminos |
+| **Donde está parado el recepcionista** (2026-12-16) | El directorio actual (`pwd`); con `cd`, el recepcionista cambia de lugar |
 | La **marca del dueño** (2026-11-22) | IF: la pone el SO («el taller acepta interrupciones»), no una cuenta |
 | Los **estantes de piezas** (2026-11-23) | `section .data`; la nota `piezas:` es el número del primer estante |
 | El **dedo de lectura** sobre los estantes (2026-11-23) | Un registro con una dirección (`rsi`); `inc`/`add` lo mueven sin tocar piezas, solo `[rsi]` llega a la pieza |
