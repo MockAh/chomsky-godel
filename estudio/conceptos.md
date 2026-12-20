@@ -106,6 +106,7 @@
 | Función en C (qué es, en mínimo) | una sección de la hoja con título propio | ✔ | 2026-12-12: escribió solo `int twelve(void) { return 12; }` |
 | Una instrucción como bytes y como texto (no es una biyección) | la hoja y el borrador | ● | 2026-12-12 |
 | Orden de los bytes en memoria (el byte menor primero) | | ◐ | se mencionó el 2026-12-12; es del tema 2 |
+| `cc1` (pieza interna de `gcc`) | | ◐ | firmó un error en una salida real el 2026-12-18 |
 | `__libc_start_main` | | ◐ | se nombró el 2026-12-10 sin presentarlo; no se pregunta |
 | PLT (`@plt`), `_init`, `_fini`, `*_tm_clones`, `frame_dummy` | | ◐ | salieron en `objdump` el 2026-12-10; «aún no vistos» |
 | `endbr64` | | ◐ | salió con `-O2` el 2026-12-08 |
@@ -117,11 +118,15 @@
 | Concepto | Taller | Estado | Evidencia / nota |
 |---|---|---|---|
 | Terminal y shell (el shell es otro programa) | la ventanilla y el recepcionista | ✔ | 2026-12-13: dijo solo que el shell detecta `hola` y la terminal solo lo muestra; explicó quién pide y quién carga |
-| Comando, argumentos y opciones | el shell corta la línea en palabras | ● | 2026-12-13: comando y opciones bien; tomó `-S -O2 siete.c` como un solo argumento (son tres); `-Z9` bien |
+| Comando, argumentos y opciones | el shell corta la línea en palabras | ✔ | 2026-12-18: en `objdump -d siete` dijo solo que hay dos argumentos y una opción, con la razón. Antes invirtió opciones y argumentos (2026-12-18) y tomó tres como uno (2026-12-13) |
 | Directorio, raíz, ruta absoluta y relativa; directorio actual y `pwd` | lugares y pasillos de la bodega; donde está parado el recepcionista | ✔ | 2026-12-16: resolvió solo rutas relativas y absolutas y el ejercicio equivalente (llamó raíz a un ancestro común; corregido) |
-| `cd` (lo hace el shell mismo, sin arrancar otra hoja) | el recepcionista cambia de lugar | ✔ | 2026-12-18: predijo bien `pwd` y la ruta relativa tras `cd`. Falta precisar que el shell sí pide el trámite al dueño (`chdir`) |
-| `ls`, `mkdir` | | ◐ | usados desde la Fase 1 sin presentar |
-| Archivos: `cat`, `mv`, `rm` | | ◐ | |
+| `cd` (lo hace el shell mismo, sin arrancar otra hoja) | el recepcionista cambia de lugar | ✔ | 2026-12-18: predijo bien `pwd` y la ruta relativa tras `cd`; el shell pide el trámite `chdir` (precisado el mismo día) |
+| `ls` (muestra los hijos de un nodo) | | ✔ | 2026-12-18: tres respuestas correctas, solo (contenido, otra ruta, hoja y no trámite) |
+| `mkdir` (crea un directorio vacío; no te mueve) | | ✔ | 2026-12-18: árbol y `ls` correctos; en `pwd` dio solo el nombre, no la ruta absoluta |
+| Trámite = llamada al sistema; su número en `rax` (60, 80 `chdir`, 82 `rename`, 83 `mkdir`) | el número de trámite | ● | 2026-12-18 |
+| `cat` (copia los bytes a la ventanilla, sin traducir) | | ✔ | 2026-12-18: el ejercicio equivalente (`.s` legible, `.o` no), con la razón; antes creyó que `cat` del ejecutable muestra Assembly |
+| `mv` (renombra o mueve; el destino relativo se lee desde el directorio actual) | | ● | 2026-12-18: confundió la ruta del archivo con la del directorio y con `pwd`; olvidó que el destino se lee desde `pwd` |
+| `rm` | | ◐ | |
 | Permiso de ejecución; `./programa` | | ◐ | anunciado como cápsula propia el 2026-12-13 y el 2026-12-18 |
 | `echo $?` (código de salida del último programa) | | ✔ | B.2 |
 | `man` y `--help` | | ○ | |
@@ -203,7 +208,7 @@
 | Concepto | Estado |
 |---|---|
 | Kernel; modo usuario y modo kernel | ◐ |
-| Syscalls en profundidad (la puerta del dueño por dentro) | ○ |
+| Syscalls en profundidad (la puerta del dueño por dentro) | ◐ |
 | Interrupciones y excepciones | ○ |
 | Entrada/salida, drivers, DMA | ○ |
 | Arranque: firmware, bootloader, init | ◐ |
@@ -232,7 +237,7 @@
 
 | Concepto | Estado |
 |---|---|
-| Formato ELF: secciones y segmentos | ○ |
+| Formato ELF: secciones y segmentos | ◐ |
 | El cargador del SO | ○ |
 | Enlace dinámico: `ld.so`, PLT y GOT | ○ |
 | PIE y ASLR | ○ |

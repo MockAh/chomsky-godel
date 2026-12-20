@@ -9,13 +9,13 @@
 - **Fase actual:** 2 — El lenguaje del sistema: C. Plan aprobado el 2026-11-23 (`fases/fase-2.md`); ampliado
   el 2026-12-10 (interludio A: terminal y shell; tema 8: `make` y git). Temario general ampliado el mismo día
   (`plan-general.md`; el anterior en `archivo/plan-general-original.md`).
-- **Último tema:** Fase 2, interludio A, cápsulas 1 a 4 (sesiones 2026-12-13 y 2026-12-16): terminal y shell;
-  comando, argumentos y opciones; directorios y rutas, `pwd`; `cd`.
-- **Siguiente sesión:** interludio A. (0) Corrección del Tutor: `cd` no arranca ninguna hoja, pero el shell **sí**
-  le pide el trámite al dueño (la llamada `chdir`); el 2026-12-18 se dijo «lo hace el recepcionista mismo». (1) Un
-  ejercicio equivalente de comando y argumentos (la línea son palabras, no una cadena). (2) Cápsula 5: `ls` y
-  `mkdir`; luego archivos (`cat`, `mv`, `rm`), permiso de ejecución y `./`, `man` y `--help`; después, el tema 2.
-  Antes de cada cápsula, revisar `conceptos.md`.
+- **Último tema:** Fase 2, interludio A, cápsulas 1 a 8 (sesiones 2026-12-13, 2026-12-16 y 2026-12-18): terminal y
+  shell; comando, argumentos y opciones; rutas y `pwd`; `cd`; `ls`; `mkdir`; `cat`; `mv`; trámite = llamada al sistema.
+- **Siguiente sesión:** interludio A. (1) Pregunta pendiente: ¿cómo renombrar `tema-2/borrador.c` a `tema-3` sin
+  sacarlo de `tema-2`? (`mv tema-2/borrador.c tema-2/tema-3`). (2) Un ejercicio más de `mv`: la ruta de un archivo
+  frente a la de su directorio y frente a `pwd`, y el destino relativo leído desde `pwd`. (3) Cápsulas que quedan:
+  `rm`; permiso de ejecución y `./`; `man` y `--help`. Después, el tema 2. Antes de cada cápsula, revisar
+  `conceptos.md`.
 - **Nivel de dificultad actual:** alto al cierre de Fase 1 (escribe solo un bucle con indirección).
 
 ## Fases cerradas
@@ -38,13 +38,21 @@
 ### Para vigilar en Fase 2
 
 - **La línea son palabras, no una cadena** (2026-12-13): creía que `gcc` recibe `-S -O2 siete.c` como un solo
-  argumento; son tres. También escribió `-02` con cero (es la letra O). Sin ejercicio equivalente todavía.
+  argumento; son tres. También escribió `-02` con cero (es la letra O). El 2026-12-18 contó bien las palabras, pero
+  dijo que `-O0-S siete.c twelve.c` era un solo argumento (son tres).
 - **Raíz frente a ancestro común** (2026-12-16): llamó raíz a `/home/g/repo/`. Corregido: la raíz es solo `/`.
   **Resuelto 2026-12-18:** en los ejercicios siguientes leyó bien las rutas absolutas.
 - **«Ejecutar» frente a «interpretar»** (2026-12-13): dijo que `gcc` ejecuta `-Z9`. Matizado: se ejecuta el
   programa, y él lee sus argumentos.
-- **Corrección pendiente del Tutor** (2026-12-18): dijo que `cd` «lo hace el recepcionista mismo». Falta
-  precisar que el shell sí toca la puerta (`chdir`) aunque no arranque otra hoja.
+- **Corrección del Tutor sobre `cd`** (2026-12-18): dijo que `cd` «lo hace el recepcionista mismo». **Saldada el
+  2026-12-18:** el shell sí toca la puerta (`chdir`), aunque no arranque otra hoja.
+- **Ruta del archivo frente a ruta del directorio y `pwd`** (2026-12-18): tras `mv` dio `pwd` como si él se hubiera
+  movido, y como ruta del archivo dio la de su directorio, sin el nombre. Tampoco leyó el destino relativo desde
+  `pwd`. `mv` quedó en `●`.
+- **Hoja frente a borrador, reincide** (2026-12-18): creyó que `cat` del ejecutable muestra Assembly (como el
+  2026-12-08). En el ejercicio equivalente distinguió bien bytes y texto.
+- **Opción frente a argumento** (2026-12-18): las invirtió una vez y luego las distinguió bien, con la razón. Escribe
+  `-O0` con cero (dos veces).
 - **Falla del Tutor: conceptos sin presentar** (2026-12-10): preguntó o se apoyó en libc/biblioteca,
   `crt1.o`, `objdump` (pidió predecir su salida) y la tabla de símbolos antes de presentarlos; usa «función en
   C» sin presentarla desde el 2026-12-08. Lo señaló el estudiante. Medida: `conceptos.md` y la regla de
@@ -120,6 +128,10 @@
   idea («Note-Sites»). Hace preguntas de síntesis por su cuenta («entonces son los programas los que corren…»)
   y las acierta. Los ejercicios equivalentes con árboles de directorios concretos funcionaron.
   La sesión del 2026-12-13 no se cerró ese día; se registró el 2026-12-18 a partir de la transcripción.
+
+- Interludio A (2026-12-18): pregunta con frecuencia por qué hay detrás de cada cosa (el trámite como término técnico,
+  si todo `cd` implica un `chdir`). Ver la salida real, como el error repetido una vez por archivo, le resolvió
+  cuántos argumentos había. Mostrar el `siete.c` real de su repo le corrigió el recuerdo.
 
 ## Registro de sesiones
 

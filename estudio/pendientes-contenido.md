@@ -209,3 +209,36 @@
      trámite al dueño (`chdir`).
 - **Al hacerlo:** en los ejemplos, usar rutas genéricas (`/home/g/…`), nunca las reales de la máquina del estudiante.
 - **Por qué:** completa la lección del interludio A. Sesión `sesiones/2026-12-16-f2-ia-rutas-cd.md`.
+
+## 2026-12-20 · Fase 2, interludio A (misma lección): `ls`, `mkdir`, `cat`, `mv` y el trámite
+
+- **Qué agregar** (en español; falta el inglés). El estudiante pidió «guarda y cierra» sin dictar textos textuales:
+  lo que sigue es una propuesta del Escriba, armada con lo dicho en clase. Va después de la entrada del 2026-12-18.
+  1. **`cd` y el trámite (sustituye la frase corregida):** `cd` no es una hoja de la bodega, así que el shell no
+     arranca ningún programa. Pero el lugar donde está parado lo anota el dueño, y para cambiarlo el shell toca la
+     puerta con el trámite `chdir`. «En los dos casos toca la misma puerta; lo que cambia es el trámite.»
+  2. **Opción frente a argumento:** la opción dice *cómo* trabajar; los demás argumentos dicen *sobre qué*, y no
+     siempre son archivos (`echo hola`). **Ejercicio:** `gcc -O0 -S siete.c twelve.c` (cinco palabras, cuatro
+     argumentos, dos opciones) y `gcc -O0-S siete.c twelve.c` (tres argumentos; el error sale dos veces, una por
+     archivo). Recordar: `-O0` lleva la letra O.
+  3. **`ls`:** los hijos de un nodo. Es una hoja, no un trámite del shell. La salida real va en orden alfabético y
+     sin `/`.
+  4. **`mkdir`:** crea un directorio vacío y no te mueve. Avisar que la hoja del árbol no es la hoja del taller.
+  5. **`cat`:** «`cat` muestra; `objdump` traduce». `cat siete.c` muestra el borrador; `cat siete` muestra `ELF` y
+     símbolos raros (ELF, aún no visto: Fase 3). **Ejercicio:** `cat siete.s` (legible) y `cat siete.o` (bytes; se
+     cuelan nombres como `main`, del índice de nombres).
+  6. **`mv`:** renombrar y mover son lo mismo, cambiar el camino desde la raíz, y los bytes no cambian. Un destino
+     que es un directorio existente recibe el archivo; si no existe, es el nombre nuevo. `mv` no crea carpetas, no
+     decide por la extensión y lee el destino relativo desde el directorio actual. **Ejercicio:** desde `fase-2`,
+     `mv tema-1/notas/borrador.c tema-2` y luego `mv tema-2/borrador.c tema-3` (`tema-3` queda en `fase-2`, como
+     archivo).
+  7. **El trámite, técnicamente:** una llamada al sistema. `syscall` la pide y el número en `rax` dice cuál:
+
+     | `rax` | Trámite |
+     |---|---|
+     | 60 | terminar el programa |
+     | 80 | cambiar de directorio (`chdir`) |
+     | 82 | cambiar una ruta (`rename`) |
+     | 83 | crear un directorio (`mkdir`) |
+- **Al hacerlo:** rutas genéricas (`/home/g/…`), y la corrección de `cd` en vez de la versión del 2026-12-16.
+- **Por qué:** completa la lección del interludio A. Sesión `sesiones/2026-12-18-f2-ia-ls-mkdir-cat-mv.md`.

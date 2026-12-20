@@ -52,6 +52,9 @@
 | Un **lugar de la bodega** con otros lugares dentro (2026-12-16) | Un directorio |
 | El **pasillo principal** de la bodega (2026-12-16) | La raíz `/`: no es otro lugar, es el punto de partida de todos los caminos |
 | **Donde está parado el recepcionista** (2026-12-16) | El directorio actual (`pwd`); con `cd`, el recepcionista cambia de lugar |
+| El **trámite** (2026-12-18) | Una llamada al sistema; el número de trámite en `rax` dice cuál (60 terminar, 80 `chdir`, 82 `rename`, 83 `mkdir`) |
+| **Hoja o trámite** (2026-12-18) | El shell pide «arranca esta hoja» (`ls`, `mkdir`, `mv`, `cat`, `gcc`) o hace un trámite directo (`cd`); las hojas piden sus propios trámites |
+| La **hoja del árbol** no es la hoja del taller (2026-12-18) | En los directorios, una hoja es un nodo sin hijos |
 | La **marca del dueño** (2026-11-22) | IF: la pone el SO («el taller acepta interrupciones»), no una cuenta |
 | Los **estantes de piezas** (2026-11-23) | `section .data`; la nota `piezas:` es el número del primer estante |
 | El **dedo de lectura** sobre los estantes (2026-11-23) | Un registro con una dirección (`rsi`); `inc`/`add` lo mueven sin tocar piezas, solo `[rsi]` llega a la pieza |
@@ -76,6 +79,8 @@
 - Lo caro es ir al almacén, no cargar: por eso cada viaje trae 64 bytes (línea de caché).
 - **El estante vecino no es tuyo** (2026-11-23): la máquina no sabe dónde termina un arreglo; leer o escribir
   un estante de más no da error (semilla de los buffer overflows).
+- **`cat` muestra; `objdump` traduce** (2026-12-18): `cat` copia los bytes a la ventanilla tal cual; solo el
+  mecanógrafo al revés convierte la hoja en un borrador legible.
 - **La máquina no tiene «?»** (2026-11-22): cada hueco de la mesa y cada marca de la libreta siempre valen
   algo; al abrir el taller, el dueño los deja en 0.
 
