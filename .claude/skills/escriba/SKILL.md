@@ -42,7 +42,10 @@ otro chat, en ese resumen):
    entrada a `estudio/pendientes-contenido.md`: fecha, archivo del sitio, qué cambiar y por qué, citando
    la sesión. No edites el sitio tú.
 5. **Commit:** haz commit solo de los archivos de `estudio/` que tocaste (y del mapa regenerado en `temas/programa/`), con el mensaje
-   `estudio: sesión AAAA-MM-DD <tema-corto>`. Si el repo tiene remoto, haz push de la rama actual.
+   `estudio: sesión AAAA-MM-DD <tema-corto>`. Luego súbelo a `main` en
+   GitHub como dice «Trabajar desde la nube» de `CLAUDE.md` (P-43), también si la sesión es en la nube. Si no se pudo
+   subir, dilo en el resumen y da el comando que falta (en el escritorio: `! git push origin main`). En la nube, si
+   falta `sitio/.venv`, el mapa se regenera con `python3 sitio/armar_mapa_programa.py`.
 6. Responde con un resumen de **3–5 líneas**: qué quedó registrado y cuál es el siguiente paso.
 
 ## A pedido

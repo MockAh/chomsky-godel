@@ -31,6 +31,23 @@ Formato por defecto en sesiones de estudio: respuestas cortas, aptas para pantal
 cada cápsula y el Escriba lo actualiza al cierre. El sitio lo muestra como «Mapa del programa» (P-42), generado por
 `sitio/armar_mapa_programa.py` (no se edita a mano).
 
+## Trabajar desde la nube (P-43)
+
+**La copia que manda es `main` en GitHub.** El escritorio y la nube (Claude Code en la nube, desde el teléfono) son copias de trabajo.
+
+- **Al abrir**, el hook `.claude/hooks/al-iniciar.sh` trae lo último y escribe líneas `SINCRONÍA:`. Si avisa de un choque, de
+  copias separadas o de que no hubo red, díselo al estudiante **antes de editar**. Nunca lo arregles con `push --force` ni `reset --hard`.
+- **Al terminar**, todo queda en GitHub: en la nube, lo que no se sube se puede perder.
+  - **Estudio** (`estudio/`, `retos/`, `temas/programa/`): va directo a `main`, también desde la nube, con
+    `git fetch origin main && git rebase origin/main && git push origin HEAD:main`. El estudiante lo autorizó así para que la siguiente
+    sesión, en cualquier equipo, lo encuentre. Si el rebase choca, `git rebase --abort`, sube la rama y avísale. Si el
+    `push` a `main` no se permite, sube la rama, abre un PR y dile que falta fusionarlo.
+  - **Todo lo demás** (sitio, lecciones, skills): en una rama con PR; entra a `main` cuando el estudiante lo apruebe.
+- **Ver cambios del sitio sin PC:** `bash sitio/preparar-nube.sh` y luego `sitio/.venv/bin/python sitio/vista.py <tema> <pestaña>`
+  (`--en`, `--texto "…"`, `--completa`). Enséñale las capturas en el chat; el `localhost` de la nube no se abre desde su teléfono.
+- **Producción se despliega solo desde el escritorio:** no pongas credenciales de `gcloud` en la nube.
+- En la nube no están `docs/bitacoras-estudio/`, `docs/notas-altas/`, `sitio/.env` ni la memoria local de Claude.
+
 ## Trabajo en el sitio
 
 - Pruebas: `cd sitio && .venv/bin/python -m pytest -q`.
@@ -64,7 +81,7 @@ herramientas de retos (paso 2) y Fase 1 del estudio cerrada (2026-11-23; sigue F
    `MockAh/chomsky-godel`, autor «Guillermo» + noreply (config local). P-22: el `push` usa un token clásico en
    `~/.git-credentials`; el estudiante decidió conservarlo y autoriza el `push` desde Claude (el modo automático de Claude Code lo
    bloquea: el estudiante corre `! git push origin main`). No usar `gh auth login`.
-2. **Paso 3b · Claude Code en la nube: descartado por ahora (P-29).** Se estudia en Claude Code en el escritorio;
+2. **Paso 3b · Claude Code en la nube: retomado el 2026-12-21 (P-43)**; falta la primera sesión de prueba desde el teléfono. Se estudia en Claude Code, en el escritorio o en la nube;
    el sitio es un «museo» de lo hecho y aprendido, no el lugar donde se aprende.
 3. **Paso 4 · Sitio en línea:** F4 y F5 hechas el 2026-11-23 (P-25, P-26); F6 el 2026-11-24 (P-27, imagen
    `sitio:1bc84ee`). F7: publicado el 2026-11-24 (`sitio-00001-mzc`, imagen `e829479`); invitación de admin creada (P-28), tester pendiente. Los comandos de `gcloud` llevan siempre `--project=chomsky-godel`: el
